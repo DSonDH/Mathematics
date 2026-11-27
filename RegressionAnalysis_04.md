@@ -1330,8 +1330,8 @@ $$
 2. 절편을 포함하면 $h_{ii}\ge1/n$이다.
 3. $\epsilon\sim N_n(0,\sigma^2I)$일 때
   $$
-  \operatorname{Var}(e_i)=\sigma^2(1-h_{ii}),\qquad
-  \operatorname{Cov}(e_i,e_j)=-\sigma^2h_{ij}\quad(i\ne j).
+  \text{Var}(e_i)=\sigma^2(1-h_{ii}),\qquad
+  \text{Cov}(e_i,e_j)=-\sigma^2h_{ij}\quad(i\ne j).
   $$
 4. $h_{ii}<1$이면
   $$
@@ -1356,7 +1356,7 @@ $$
 따라서 $0\le h_{ii}\le1$이다. 그리고 $H$의 계수는 $p$이므로
 
 $$
-\boxed{\sum_{i=1}^n h_{ii}=\operatorname{tr}(H)=p}.
+\boxed{\sum_{i=1}^n h_{ii}=\text{tr}(H)=p}.
 $$
 
 ② 절편을 포함하면 상수벡터의 열공간이 $\mathcal C(X)$에 포함되므로, $J=\frac1n\mathbf 1\mathbf 1^T$에 대해 $HJ=JH=J$이다. 따라서 $H-J$는 대칭 멱등행렬이다. 그러므로
@@ -1380,8 +1380,8 @@ $$
 공분산행렬의 대각 및 비대각 성분을 읽으면
 
 $$
-\boxed{\operatorname{Var}(e_i)=\sigma^2(1-h_{ii})},\qquad
-\boxed{\operatorname{Cov}(e_i,e_j)=-\sigma^2h_{ij}\quad(i\ne j)}.
+\boxed{\text{Var}(e_i)=\sigma^2(1-h_{ii})},\qquad
+\boxed{\text{Cov}(e_i,e_j)=-\sigma^2h_{ij}\quad(i\ne j)}.
 $$
 
 ④ 각 $e_i$의 주변분포는
@@ -1393,7 +1393,7 @@ $$
 이므로 $h_{ii}<1$일 때 요구한 표준정규분포가 성립한다. 그러나 $i\ne j$에 대해 표준화된 잔차들의 공분산은
 
 $$
-\operatorname{Cov}\left(
+\text{Cov}\left(
 \frac{e_i}{\sigma\sqrt{1-h_{ii}}},
 \frac{e_j}{\sigma\sqrt{1-h_{jj}}}
 \right)

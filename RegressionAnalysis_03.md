@@ -462,16 +462,16 @@ $$\mathrm{Var}(\mathbf{y}^T \mathbf{A} \mathbf{y}) = 2\mathrm{tr}[(\mathbf{A}\ma
 > \end{aligned}
 > $$
 >
-> **둘째 항**에서는 대각합의 순환 성질 $\operatorname{tr}(B_1B_2\cdots B_k)=\operatorname{tr}(B_2\cdots B_kB_1)$을 적용한다. 즉, 곱의 맨 앞 행렬을 맨 뒤로 옮기면
+> **둘째 항**에서는 대각합의 순환 성질 $\text{tr}(B_1B_2\cdots B_k)=\text{tr}(B_2\cdots B_kB_1)$을 적용한다. 즉, 곱의 맨 앞 행렬을 맨 뒤로 옮기면
 >
 > $$
 > \begin{aligned}
-> \operatorname{tr}(\mathbf C^2)
-> &=\operatorname{tr}(\mathbf V^{1/2}\mathbf A\mathbf V\mathbf A\mathbf V^{1/2})\\
-> &=\operatorname{tr}(\mathbf A\mathbf V\mathbf A
+> \text{tr}(\mathbf C^2)
+> &=\text{tr}(\mathbf V^{1/2}\mathbf A\mathbf V\mathbf A\mathbf V^{1/2})\\
+> &=\text{tr}(\mathbf A\mathbf V\mathbf A
 >   \underbrace{\mathbf V^{1/2}\mathbf V^{1/2}}_{\mathbf V})\\
-> &=\operatorname{tr}(\mathbf A\mathbf V\mathbf A\mathbf V)
-> =\operatorname{tr}[(\mathbf A\mathbf V)^2].
+> &=\text{tr}(\mathbf A\mathbf V\mathbf A\mathbf V)
+> =\text{tr}[(\mathbf A\mathbf V)^2].
 > \end{aligned}
 > $$
 >

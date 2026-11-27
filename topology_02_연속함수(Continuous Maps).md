@@ -24,7 +24,7 @@ $f: X \to Y$가 연속 $\Leftrightarrow$ 모든 $x \in X$에서 점별 연속이
 
 (여기서 $f$가 점 $x$에서 점별 연속이라는 것은, $f(x)$를 포함하는 모든 열린집합 $G$에 대해 $f(x) \in f(x) \in G$를 포함하는 $x$의 열린집합 $H$가 존재하여 $f(H) \subset G$인 것.)
 
-### 정의 2.3: 위상동형 (homeomorphism)
+### 정의 2.3: 위상동형 (homeomorphism, 위상적 동치)
 함수 $f: X \to Y$가 위상동형사상(homeomorphism)이라는 것은:
 1. $f$가 전단사이다.
 2. $f$와 $f^{-1}$ 모두 연속이다.

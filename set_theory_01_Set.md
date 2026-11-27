@@ -29,6 +29,10 @@ Set: 원소(element)라 불리는 대상의 모임.
 - 부분집합(subset): $A\subseteq B$이면 $A$는 $B$의 부분집합.  
 - 진부분집합(proper subset): $A\subsetneq B \iff A\subseteq B$이고 $A\neq B$.
 
+- 속하다(inclusion) vs 포함되다(containment):
+  - $x\in A$는 "$x$가 $A$에 속한다"라고 읽는다.  
+  - $A\subseteq B$는 "$A$가 $B$에 포함된다"라고 읽는다.
+
 TODO: 
 여집합  
 드모르간 법칙  

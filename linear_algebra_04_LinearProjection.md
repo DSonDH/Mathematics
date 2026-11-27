@@ -104,15 +104,15 @@ $\mathcal{L}(V,W)$라 하고,
    $([L(v_1)]_{B_W},\dots,[L(v_n)]_{B_W})$
    - $[L(v_1)]_{B_W}$는 칼럼벡터고, 그래서 쭉 hstack하면 행렬이 된다.
 
-## 증명 
-**증명 스케치**  
-f에 대해 선형사상 증명(additivity, homogeneity 증명)  
-f가 동형사상 증명 (injective, surjective 증명)  
-g에 대해 선형사상 증명(additivity, homogeneity 증명)  
-g가 동형사상 증명 (injective, surjective 증명  
-f와 g는 역사상 관계 증명 ($f\cdot g, g\cdot f$ 항등사상 증명)
-
-: 두 벡터공간 $V,W$ 가 $\dim V=\dim W=n$, 기저 $B_V=\{v_1,\dots,v_n\}$, $B_W=\{w_1,\dots,w_n\}$ 일 때 $f,g$ 를 동형사상으로 구성한다.
+**증명**  
+>**증명 스케치**  
+>f에 대해 선형사상 증명(additivity, homogeneity 증명)  
+>f가 동형사상 증명 (injective, surjective 증명)  
+>g에 대해 선형사상 증명(additivity, homogeneity 증명)  
+>g가 동형사상 증명 (injective, surjective 증명  
+>f와 g는 역사상 관계 증명 ($f\cdot g, g\cdot f$ 항등사상 증명)
+>
+>: 두 벡터공간 $V,W$ 가 $\dim V=\dim W=n$, 기저 $B_V=\{v_1,\dots,v_n\}$, $B_W=\{w_1,\dots,w_n\}$ 일 때 $f,g$ 를 동형사상으로 구성한다.
 
 **1. $f$가 선형사상:**  
 정의 $f(v_i)=w_i\ (1\le i\le n)$, 선형확장 $f(\sum a_i v_i)=\sum a_i w_i$.
@@ -139,42 +139,18 @@ $$
 
 (1) 단사(injective):  
 $f(v_1)=f(v_2)$ 라고 하자.  
-두 벡터를 기저에 대해 전개하면
+두 벡터를 기저에 대해 전개하면 $f\left(\sum a_i v_i\right) =f\left(\sum b_i v_i\right)$  
+즉 $\sum a_i w_i = \sum b_i w_i$
 
-$$
-f\left(\sum a_i v_i\right)
-=f\left(\sum b_i v_i\right)
-$$
+$W$의 기저 $\{w_i\}$ 가 선형독립이므로 $A_i = b_i \quad (1\le i\le n)$
 
-즉
-
-$$
-\sum a_i w_i = \sum b_i w_i
-$$
-
-$W$의 기저 $\{w_i\}$ 가 선형독립이므로
-
-$$
-
-A_i = b_i \quad (1\le i\le n)
-$$
-
-따라서
-
-$$
-\sum a_i v_i = \sum b_i v_i,
-
-$$
+따라서 $\sum a_i v_i = \sum b_i v_i$
 
 즉 $v_1=v_2$.  
 따라서 $f$는 단사이다.  
 
 (2) 전사(surjective):  
-임의의 $w\in W$ 대해 $w=\sum b_i w_i$ 이므로
-
-$$
-w=f\left(\sum b_i v_i\right)
-$$
+임의의 $w\in W$ 대해 $w=\sum b_i w_i$ 이므로 $w=f\left(\sum b_i v_i\right)$
 
 즉 $f(V)=W$.
 
@@ -198,21 +174,13 @@ $$
 
 **4. $g$가 동형사상:**  
 기저의 대응으로 $g(w_1)=v_1,\dots,g(w_n)=v_n$.  
-$f$와 동일한 방식으로  
-$g(v_1)=g(v_2) \Rightarrow v_1=v_2$ 로 단사,  
+$f$와 동일한 방식으로 $g(v_1)=g(v_2) \Rightarrow v_1=v_2$ 로 단사,  
 임의의 $v=\sum a_i v_i$ 를 $g(\sum a_i w_i)$ 로 표현하여 전사.
 
 **5. $f,g$가 서로 역함수:**  
-기저에서  
-$$
-g(f(v_i))=g(w_i)=v_i,\qquad f(g(w_i))=f(v_i)=w_i
-$$
+기저에서  $g(f(v_i))=g(w_i)=v_i,\qquad f(g(w_i))=f(v_i)=w_i$
 
-선형확장으로 모든 $v\in V$, $w\in W$ 대해
-
-$$
-g(f(v))=v,\qquad f(g(w))=w
-$$
+선형확장으로 모든 $v\in V$, $w\in W$ 대해 $g(f(v))=v,\quad f(g(w))=w$
 
 즉 $g\circ f=I_V,\ f\circ g=I_W$.
 
@@ -230,7 +198,7 @@ $$
 - 정의역의 차원 = Rank(이미지의 차원) + Nullity(커널의 차원)
 - 변환을 통해 살아남는 공간의 크기와 0으로 무너지는 공간의 크기를 더하면 원래 공간의 크기가 된다는 정리
 
-### 증명
+**증명**  
 $B_V = \{v_1, \dots, v_n\}$
 
 $\ker L = \{v_1, \dots, v_k\}$
