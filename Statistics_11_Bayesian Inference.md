@@ -17,7 +17,7 @@ $$
 $$
 
 $$
-L(\theta;\mathbf{x})=pdf(\mathbf{x}|\theta)=\prod_{i=1}^{n}f(x_i|\theta)
+L(\theta;\mathbf{x})=\prod_{i=1}^{n}f(x_i|\theta)=pdf(\mathbf{x}|\theta)
 $$
 
 > 각주: 이 정리는 <정리 1.2.2>를 확률밀도함수의 경우로 나타낸 것이며, 이 장에서는 조건부 확률밀도함수인 것을 강조하는 뜻에서 모형의 확률밀도함수를 $f(x;\theta)$ 대신 $f(x|\theta)$로 나타내고, 확률변수 $\Theta$와 취하는 값 $\theta$를 구별하지 않고 모두 $\theta$로 나타내기로 한다.
@@ -58,7 +58,7 @@ $$
 
 #### 예 11.1.1 이항 가능도와 베타 사전분포
 
-베르누이 모집단 $\operatorname{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\operatorname{Beta}(\alpha,\beta)$, $\alpha>0$, $\beta>0$이면
+베르누이 모집단 $\text{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\text{Beta}(\alpha,\beta)$, $\alpha>0$, $\beta>0$이면
 
 $$
 \begin{aligned}
@@ -76,7 +76,7 @@ $$
 \theta^{t+\alpha-1}(1-\theta)^{n-t+\beta-1}I_{(0,1)}(\theta)
 $$
 
-따라서 $\theta$의 사후분포는 $\operatorname{Beta}(t+\alpha,n-t+\beta)$ $\left(t=\sum_{i=1}^{n}x_i\right)$임을 알 수 있다. 즉
+따라서 $\theta$의 사후분포는 $\text{Beta}(t+\alpha,n-t+\beta)$ $\left(t=\sum_{i=1}^{n}x_i\right)$임을 알 수 있다. 즉
 
 $$
 \pi(\theta|\mathbf{x})=
@@ -88,7 +88,7 @@ $$
 
 #### 예 11.1.2 포아송 가능도와 감마 사전분포
 
-포아송 모집단 $\operatorname{Poisson}(\theta)$, $\theta\geq0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\operatorname{Gamma}(\alpha,\beta)$, $\alpha>0$, $\beta>0$이면
+포아송 모집단 $\text{Poisson}(\theta)$, $\theta\geq0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\text{Gamma}(\alpha,\beta)$, $\alpha>0$, $\beta>0$이면
 
 $$
 \begin{aligned}
@@ -107,7 +107,7 @@ $$
 I_{[0,+\infty)}(\theta)
 $$
 
-따라서 $\theta$의 사후분포는 $\operatorname{Gamma}(t+\alpha,(n+\beta^{-1})^{-1})$ $\left(t=\sum_{i=1}^{n}x_i\right)$임을 알 수 있다. 즉
+따라서 $\theta$의 사후분포는 $\text{Gamma}(t+\alpha,(n+\beta^{-1})^{-1})$ $\left(t=\sum_{i=1}^{n}x_i\right)$임을 알 수 있다. 즉
 
 $$
 \pi(\theta|\mathbf{x})=
@@ -119,7 +119,7 @@ $$
 
 #### 예 11.1.3 지수분포 가능도와 감마 사전분포
 
-지수분포 모집단 $\operatorname{Exp}(\theta)$, $\theta>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\lambda=1/\theta$의 사전분포가 $\operatorname{Gamma}(\alpha,\beta)$, $\alpha>0$, $\beta>0$이면
+지수분포 모집단 $\text{Exp}(\theta)$, $\theta>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\lambda=1/\theta$의 사전분포가 $\text{Gamma}(\alpha,\beta)$, $\alpha>0$, $\beta>0$이면
 
 $$
 \begin{aligned}
@@ -139,7 +139,7 @@ $$
 I_{(0,+\infty)}(\lambda)
 $$
 
-따라서 $\lambda=1/\theta$의 사후분포는 $\operatorname{Gamma}(n+\alpha,(t+\beta^{-1})^{-1})$ $\left(t=\sum_{i=1}^{n}x_i\right)$임을 알 수 있다. 즉
+따라서 $\lambda=1/\theta$의 사후분포는 $\text{Gamma}(n+\alpha,(t+\beta^{-1})^{-1})$ $\left(t=\sum_{i=1}^{n}x_i\right)$임을 알 수 있다. 즉
 
 $$
 \pi(\lambda|\mathbf{x})=
@@ -153,7 +153,7 @@ $$
 
 $$
 \left.\frac{t+\beta^{-1}}{\theta}\right|_{\mathbf{X}=\mathbf{x}}
-\sim\operatorname{Gamma}(n+\alpha,1),
+\sim\text{Gamma}(n+\alpha,1),
 \quad t=\sum_{i=1}^{n}x_i
 $$
 
@@ -176,7 +176,7 @@ $$
 
 #### 예 11.1.4 정규분포 가능도와 정규 사전분포(분산을 아는 경우)
 
-정규분포 모집단 $\operatorname{N}(\theta,\sigma^2)$, $-\infty<\theta<+\infty$에서 분산 $\sigma^2$을 알고 있는 경우에 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\operatorname{N}(\mu_0,\sigma_0^2)$이면
+정규분포 모집단 $\text{N}(\theta,\sigma^2)$, $-\infty<\theta<+\infty$에서 분산 $\sigma^2$을 알고 있는 경우에 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\text{N}(\mu_0,\sigma_0^2)$이면
 
 $$
 \begin{aligned}
@@ -232,20 +232,20 @@ $$
 
 $$
 \theta|_{\mathbf{X}=\mathbf{x}}
-\sim\operatorname{N}(\mu(\mathbf{x}),\sigma^2(\mathbf{x}))
+\sim\text{N}(\mu(\mathbf{x}),\sigma^2(\mathbf{x}))
 $$
 
 
-이제까지의 예에서 공통점은 사전분포와 사후분포의 함수 형태가 같다는 것이다. 이와 같이 사후분포가 사전분포와 같은 함수 형태로 주어지는 경우의 사전분포를 켤레 사전분포(conjugate prior distribution)라고 부른다.
+이제까지의 예에서 공통점은 사전분포와 사후분포의 함수 형태가 같다는 것이다. 이와 같이 **사후분포가 사전분포와 같은 함수 형태로 주어지는 경우의 사전분포를 켤레 사전분포(conjugate prior distribution)라고 부른다.**
 
 ### 정리 11.1.2 정규분포 가능도와 켤레 사전분포
 
-정규분포 모집단 $\operatorname{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라 하고 $\boldsymbol{\theta}=(\mu,\sigma^2)^t$의 사전분포가
+정규분포 모집단 $\text{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라 하고 $\boldsymbol{\theta}=(\mu,\sigma^2)^t$의 사전분포가
 
 $$
 \begin{cases}
 (\sigma^2\text{이 주어진 조건에서 }\mu\text{의 조건부분포})\\
-\qquad \mu|_{\sigma^2}\sim\operatorname{N}(\mu_0,\sigma^2/\kappa_0)\\[6pt]
+\qquad \mu|_{\sigma^2}\sim\text{N}(\mu_0,\sigma^2/\kappa_0)\\[6pt]
 (\sigma^2\text{의 역수의 분포})\\
 \qquad \nu_0\sigma_0^2/\sigma^2\sim\chi^2(\nu_0)
 \end{cases}
@@ -256,14 +256,8 @@ $$
 $$
 \kappa_n=n+\kappa_0,\quad
 \nu_n=n+\nu_0,\quad
-s^2=\sum_{i=1}^{n}(x_i-\bar{x})^2/(n-1)
-$$
-
-$$
-\mu_n(\mathbf{x})=(n+\kappa_0)^{-1}(n\bar{x}+\kappa_0\mu_0),
-$$
-
-$$
+s^2=\sum_{i=1}^{n}(x_i-\bar{x})^2/(n-1) \\
+\mu_n(\mathbf{x})=(n+\kappa_0)^{-1}(n\bar{x}+\kappa_0\mu_0), \\
 \nu_n\sigma_n^2(\mathbf{x})=
 \nu_0\sigma_0^2+(n-1)s^2+
 (\kappa_0^{-1}+n^{-1})^{-1}(\bar{x}-\mu_0)^2
@@ -277,7 +271,7 @@ $$
 \begin{cases}
 (\mathbf{X}=\mathbf{x}\text{와 }\sigma^2\text{이 주어진 조건에서 }\mu\text{의 조건부분포})\\
 \qquad \mu|_{\sigma^2,\mathbf{x}}
-\sim\operatorname{N}(\mu_n(\mathbf{x}),\sigma^2/\kappa_n)\\[6pt]
+\sim\text{N}(\mu_n(\mathbf{x}),\sigma^2/\kappa_n)\\[6pt]
 (\mathbf{X}=\mathbf{x}\text{가 주어진 조건에서 }\sigma^2\text{의 역수의 분포})\\
 \qquad \displaystyle
 \left.\frac{\nu_n\sigma_n^2(\mathbf{x})}{\sigma^2}\right|_{\mathbf{x}}
@@ -351,14 +345,10 @@ $$
 
 $$
 \kappa_n=n+\kappa_0,\quad
-\mu_n(\mathbf{x})=(n+\kappa_0)^{-1}(n\bar{x}+\kappa_0\mu_0),
-$$
-
-$$
+\mu_n(\mathbf{x})=(n+\kappa_0)^{-1}(n\bar{x}+\kappa_0\mu_0), \\
 \nu_n=n+\nu_0,\quad
 \nu_n\sigma_n^2(\mathbf{x})=
-\nu_0\sigma_0^2+(n-1)s^2+
-(\kappa_0^{-1}+n^{-1})^{-1}(\bar{x}-\mu_0)^2
+\nu_0\sigma_0^2+(n-1)s^2 + (\kappa_0^{-1}+n^{-1})^{-1}(\bar{x}-\mu_0)^2
 $$
 
 라고 하면 다음과 같은 비례식을 얻게 되어 (a)의 사후분포가 성립하는 것을 알 수 있다.
@@ -388,7 +378,7 @@ $$
 \left.
 \frac{\mu-\mu_n(\mathbf{x})}{\sigma/\sqrt{\kappa_n}}
 \right|_{\sigma^2,\mathbf{x}}
-\sim\operatorname{N}(0,1)
+\sim\text{N}(0,1)
 $$
 
 임을 알 수 있다. 따라서, $\mathbf{X}=\mathbf{x}$인 조건에서 $\dfrac{\mu-\mu_n(\mathbf{x})}{\sigma/\sqrt{\kappa_n}}$와 $\dfrac{\nu_n\sigma_n^2(\mathbf{x})}{\sigma^2}$은 서로 독립이고
@@ -397,7 +387,7 @@ $$
 \left.
 \frac{\mu-\mu_n(\mathbf{x})}{\sigma/\sqrt{\kappa_n}}
 \right|_{\mathbf{x}}
-\sim\operatorname{N}(0,1),
+\sim\text{N}(0,1),
 \quad
 \left.
 \frac{\nu_n\sigma_n^2(\mathbf{x})}{\sigma^2}
@@ -433,11 +423,11 @@ $$
 
 #### 예 11.2.1 정규분포 가능도와 정규 사전분포(분산을 아는 경우) 모형에서 베이지안 추정
 
-정규분포 모집단 $\operatorname{N}(\theta,\sigma^2)$, $-\infty<\theta<+\infty$에서 분산 $\sigma^2$을 알고 있는 경우에 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\operatorname{N}(\mu_0,\sigma_0^2)$이면 사후분포가
+정규분포 모집단 $\text{N}(\theta,\sigma^2)$, $-\infty<\theta<+\infty$에서 분산 $\sigma^2$을 알고 있는 경우에 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\text{N}(\mu_0,\sigma_0^2)$이면 사후분포가
 
 $$
 \theta|_{\mathbf{X}=\mathbf{x}}
-\sim\operatorname{N}(\mu(\mathbf{x}),\sigma^2(\mathbf{x}))
+\sim\text{N}(\mu(\mathbf{x}),\sigma^2(\mathbf{x}))
 $$
 
 $$
@@ -459,7 +449,7 @@ $$
 을 생각할 수 있다. 이 추정값은 사전분포의 평균 $\mu_0$와 표본평균 $\bar{x}$의 가중평균으로서 가중치가 사전분포의 정밀도를 나타내는 $\sigma_0^{-2}$와 표본의 정밀도를 나타내는 $n\sigma^{-2}$로 주어지는 것을 알 수 있다. 또한, 이 경우에 사후분포로부터
 
 $$
-\operatorname{P}\left\{
+\text{P}\left\{
 |\theta-\hat{\theta}|\leq z_{\alpha/2}\sigma(\mathbf{x})
 \mid\mathbf{X}=\mathbf{x}
 \right\}=1-\alpha
@@ -477,12 +467,12 @@ $$
 
 #### 예 11.2.2 정규분포 가능도와 켤레 사전분포 모형에서 베이지안 추정
 
-정규분포 모집단 $\operatorname{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라 하고 $\boldsymbol{\theta}=(\mu,\sigma^2)^t$의 사전분포가
+정규분포 모집단 $\text{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라 하고 $\boldsymbol{\theta}=(\mu,\sigma^2)^t$의 사전분포가
 
 $$
 \begin{cases}
 (\sigma^2\text{이 주어진 조건에서 }\mu\text{의 조건부분포})\quad
-\mu|_{\sigma^2}\sim\operatorname{N}(\mu_0,\sigma^2/\kappa_0)\\
+\mu|_{\sigma^2}\sim\text{N}(\mu_0,\sigma^2/\kappa_0)\\
 (\sigma^2\text{의 역수의 분포})\quad
 \nu_0\sigma_0^2/\sigma^2\sim\chi^2(\nu_0)
 \end{cases}
@@ -520,7 +510,7 @@ $$
 을 생각할 수 있으며, 이 경우에도 이 추정값은 사전분포의 평균 $\mu_0$와 표본평균 $\bar{x}$의 가중평균으로 주어지는 것을 알 수 있다. 또한, 이 경우에 $\mu$의 사후분포로부터
 
 $$
-\operatorname{P}\left\{
+\text{P}\left\{
 |\mu-\hat{\mu}|
 \leq t_{\alpha/2}(\nu_n)\sigma_n(\mathbf{x})/\sqrt{\kappa_n}
 \mid\mathbf{X}=\mathbf{x}
@@ -551,9 +541,9 @@ $$
 $$
 \begin{aligned}
 \widehat{\sigma^2}^{mean}
-&=\operatorname{E}(\sigma^2|\mathbf{X}=\mathbf{x})\\
+&=\text{E}(\sigma^2|\mathbf{X}=\mathbf{x})\\
 &=\nu_n\sigma_n^2(\mathbf{x})
-\operatorname{E}(Y^{-1}|\mathbf{X}=\mathbf{x})\\
+\text{E}(Y^{-1}|\mathbf{X}=\mathbf{x})\\
 &=\frac{\nu_n}{\nu_n-2}\sigma_n^2(\mathbf{x}),
 \quad \nu_n>2
 \end{aligned}
@@ -563,13 +553,13 @@ $$
 
 $$
 \begin{aligned}
-&\operatorname{P}\left\{
+&\text{P}\left\{
 \sigma^2\leq
 \frac{\nu_n}{\chi_{0.5}^2(\nu_n)}
 \sigma_n^2(\mathbf{x})
 \mid\mathbf{X}=\mathbf{x}
 \right\}\\
-&=\operatorname{P}\left\{
+&=\text{P}\left\{
 \nu_n\sigma_n^2(\mathbf{x})/\sigma^2
 \geq\chi_{0.5}^2(\nu_n)
 \mid\mathbf{X}=\mathbf{x}
@@ -605,7 +595,7 @@ $$
 한편 $\sigma^2$의 사후분포로부터
 
 $$
-\operatorname{P}\left\{
+\text{P}\left\{
 \chi_{1-\alpha/2}^2(\nu_n)
 \leq\nu_n\sigma_n^2(\mathbf{x})/\sigma^2
 \leq\chi_{\alpha/2}^2(\nu_n)
@@ -631,11 +621,11 @@ $$
 
 #### 예 11.2.3 이항 가능도와 베타 사전분포 모형에서 베이지안 추정
 
-베르누이 모집단 $\operatorname{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\operatorname{Beta}(\alpha_1,\alpha_2)$, $\alpha_1>0$, $\alpha_2>0$인 경우에 사후분포는
+베르누이 모집단 $\text{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\text{Beta}(\alpha_1,\alpha_2)$, $\alpha_1>0$, $\alpha_2>0$인 경우에 사후분포는
 
 $$
 \theta|_{\mathbf{X}=\mathbf{x}}
-\sim\operatorname{Beta}(t+\alpha_1,n-t+\alpha_2),
+\sim\text{Beta}(t+\alpha_1,n-t+\alpha_2),
 \quad t=\sum_{i=1}^{n}x_i
 $$
 
@@ -644,7 +634,7 @@ $$
 $$
 \begin{aligned}
 \hat{\theta}^{mean}
-&=\operatorname{E}(\theta|\mathbf{X}=\mathbf{x})\\
+&=\text{E}(\theta|\mathbf{X}=\mathbf{x})\\
 &=\frac{t+\alpha_1}{n+\alpha_1+\alpha_2}\\
 &=\frac{n}{n+\alpha_1+\alpha_2}\frac{t}{n}
 +\frac{\alpha_1+\alpha_2}{n+\alpha_1+\alpha_2}
@@ -679,7 +669,7 @@ $$
 한편, $\theta$의 사후분포인 베타분포의 상방 $p$ 분위수를 $B_p(t+\alpha_1,n-t+\alpha_2)$로 나타내면
 
 $$
-\operatorname{P}\left\{
+\text{P}\left\{
 B_{1-\alpha/2}(t+\alpha_1,n-t+\alpha_2)
 \leq\theta\leq
 B_{\alpha/2}(t+\alpha_1,n-t+\alpha_2)
@@ -711,10 +701,10 @@ $$
 >
 >$$
 >\sqrt{\nu}(\chi^2(\nu)/\nu-1)
->\approx\operatorname{N}(0,2),\quad\nu\to\infty
+>\approx\text{N}(0,2),\quad\nu\to\infty
 >$$
 >
->이므로 서로 독립인 $\chi^2(\nu_1)$, $\chi^2(\nu_2)$에 대하여 $\nu_1\to\infty$, $\nu_2\to\infty$, $\dfrac{\nu_1}{\nu_1+\nu_2}\to\gamma$ $(0<\gamma<1)$일 때
+>이므로 서로 독립인 $\chi^2(\nu_1)$, $\chi^2(\nu_2)$에 대하여 $\nu_1\to\infty, \quad \nu_2\to\infty, \quad \dfrac{\nu_1}{\nu_1+\nu_2}\to\gamma$ $(0<\gamma<1)$일 때
 >
 >$$
 >\sqrt{\nu_1+\nu_2}
@@ -730,7 +720,7 @@ $$
 >\end{pmatrix}
 >\right\}
 >\approx
->\operatorname{N}\left(
+>\text{N}\left(
 >\mathbf{0},
 >\begin{pmatrix}
 >2/\gamma&0\\
@@ -742,7 +732,7 @@ $$
 >한편 베타분포의 대의적 정의로부터 다음이 성립한다.
 >
 >$$
->\operatorname{Beta}(r_1,r_2)
+>\text{Beta}(r_1,r_2)
 >\overset{d}{=}
 >\frac{\chi^2(2r_1)}
 >{\chi^2(2r_1)\oplus\chi^2(2r_2)},
@@ -753,7 +743,7 @@ $$
 >따라서 $Z_i=\sqrt{\nu_1+\nu_2}(\chi^2(\nu_i)/\nu_i-1)$, $\nu_i=2r_i$ $(i=1,2)$라고 하면
 >
 >$$
->\operatorname{Beta}(r_1,r_2)
+>\text{Beta}(r_1,r_2)
 >\overset{d}{\approx}
 >\frac{\nu_1}{\nu_1+\nu_2}
 >+\frac{1}{\sqrt{\nu_1+\nu_2}}\gamma(1-\gamma)(Z_1-Z_2)
@@ -761,8 +751,8 @@ $$
 >
 >$$
 >\therefore\quad
->\operatorname{Beta}(r_1,r_2)
->\approx\operatorname{N}\left(
+>\text{Beta}(r_1,r_2)
+>\approx\text{N}\left(
 >r_1/(r_1+r_2),\gamma(1-\gamma)/(r_1+r_2)
 >\right)
 >$$
@@ -770,7 +760,7 @@ $$
 
 $$
 \theta|_{\mathbf{X}=\mathbf{x}}
-\approx\operatorname{N}\left(
+\approx\text{N}\left(
 \hat{\theta},
 \hat{\theta}(1-\hat{\theta})/(n+\alpha_1+\alpha_2)
 \right),
@@ -796,50 +786,42 @@ H_0:\theta\in\Omega_0
 H_1:\theta\in\Omega_1
 $$
 
-을 검정할 때에는 각 가설의 사후확률 $\operatorname{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})$과 $\operatorname{P}(\theta\in\Omega_1|\mathbf{X}=\mathbf{x})$을 비교하여 판단하게 된다. 이를 요약하여 두 가설의 사후확률의 비인
+을 검정할 때에는 각 가설의 사후확률 $\text{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})$과 $\text{P}(\theta\in\Omega_1|\mathbf{X}=\mathbf{x})$을 비교하여 판단하게 된다. 이를 요약하여 두 가설의 사후확률의 비인
 
 $$
-\frac{\operatorname{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
-{\operatorname{P}(\theta\in\Omega_1|\mathbf{X}=\mathbf{x})}
+\frac{\text{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
+{\text{P}(\theta\in\Omega_1|\mathbf{X}=\mathbf{x})}
 =
-\frac{\operatorname{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
-{1-\operatorname{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
+\frac{\text{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
+{1-\text{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
 $$
 
 를 검정을 위한 요약 통계량으로 제시하기도 하며 이를 가설 $H_0$의 사후승산비(事後勝算比, posterior odds ratio)라고 부른다.
 
 #### 예 11.2.4 단순 가설의 베이지안 검정
 
-두 단순 가설
+두 단순 가설 $H_0:\theta=\theta_0 \quad vs\quad H_1:\theta=\theta_1$ 에 대한 사전확률이
 
 $$
-H_0:\theta=\theta_0
-\quad vs\quad
-H_1:\theta=\theta_1
-$$
-
-에 대한 사전확률이
-
-$$
-\pi_0=\operatorname{P}(\theta=\theta_0),\quad
-\pi_1=\operatorname{P}(\theta=\theta_1)
-=1-\operatorname{P}(\theta=\theta_0)
+\pi_0=\text{P}(\theta=\theta_0),\quad
+\pi_1=\text{P}(\theta=\theta_1)
+=1-\text{P}(\theta=\theta_0)
 $$
 
 라고 하면, 랜덤표본 $\mathbf{X}=(X_1,\cdots,X_n)^t=\mathbf{x}$가 주어진 조건에서 각 가설의 사후확률은 베이즈 정리로부터 다음 비례식에 의하여 정해진다.
 
 $$
-\operatorname{P}(\theta=\theta_0|\mathbf{X}=\mathbf{x})
+\text{P}(\theta=\theta_0|\mathbf{X}=\mathbf{x})
 \propto pdf(\mathbf{x}|\theta_0)\pi_0,\quad
-\operatorname{P}(\theta=\theta_1|\mathbf{X}=\mathbf{x})
+\text{P}(\theta=\theta_1|\mathbf{X}=\mathbf{x})
 \propto pdf(\mathbf{x}|\theta_1)\pi_1
 $$
 
 따라서 가설 $H_0$의 사후승산비는
 
 $$
-\frac{\operatorname{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
-{1-\operatorname{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
+\frac{\text{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
+{1-\text{P}(\theta\in\Omega_0|\mathbf{X}=\mathbf{x})}
 =
 \frac{pdf(\mathbf{x}|\theta_0)\pi_0}
 {pdf(\mathbf{x}|\theta_1)\pi_1}
@@ -849,20 +831,10 @@ $$
 
 #### 예 11.2.5 정규분포 모형에서 단순 가설의 베이지안 검정
 
-정규분포 $\operatorname{N}(\mu,1)$에서의 랜덤표본을 이용하여 단순 가설
+정규분포 $\text{N}(\mu,1)$에서의 랜덤표본을 이용하여 단순 가설 $H_0:\mu=\mu_0 \quad vs\quad H_1:\mu=\mu_1$ 을 검정하는 경우에 사전확률이
 
 $$
-H_0:\mu=\mu_0
-\quad vs\quad
-H_1:\mu=\mu_1
-$$
-
-을 검정하는 경우에 사전확률이
-
-$$
-\pi_0=\operatorname{P}(\mu=\mu_0),\quad
-\pi_1=\operatorname{P}(\mu=\mu_1)
-=1-\operatorname{P}(\mu=\mu_0)
+\pi_0=\text{P}(\mu=\mu_0),\quad \pi_1=\text{P}(\mu=\mu_1) =1-\text{P}(\mu=\mu_0)
 $$
 
 라고 하면, 가설 $H_0$의 사후승산비는
@@ -882,12 +854,12 @@ $$
 
 #### 예 11.2.6 정규분포 가능도와 켤레 사전분포 모형에서 베이지안 검정
 
-정규분포 모집단 $\operatorname{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라 하고 $\boldsymbol{\theta}=(\mu,\sigma^2)^t$의 사전분포가
+정규분포 모집단 $\text{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라 하고 $\boldsymbol{\theta}=(\mu,\sigma^2)^t$의 사전분포가
 
 $$
 \begin{cases}
 (\sigma^2\text{이 주어진 조건에서 }\mu\text{의 조건부분포})\quad
-\mu|_{\sigma^2}\sim\operatorname{N}(\mu_0,\sigma^2/\kappa_0)\\
+\mu|_{\sigma^2}\sim\text{N}(\mu_0,\sigma^2/\kappa_0)\\
 (\sigma^2\text{의 역수의 분포})\quad
 \nu_0\sigma_0^2/\sigma^2\sim\chi^2(\nu_0)
 \end{cases}
@@ -918,27 +890,19 @@ $$
 따라서 가설 $H_0:\mu\leq\mu_0$의 사후확률을 $t(\nu_n)$분포의 누적분포함수를 사용하여
 
 $$
-\operatorname{P}(\mu\leq\mu_0|\mathbf{X}=\mathbf{x})
+\text{P}(\mu\leq\mu_0|\mathbf{X}=\mathbf{x})
 =cdf_{t(\nu_n)}\left(
 \frac{\mu_0-\mu_n(\mathbf{x})}
 {\sigma_n(\mathbf{x})/\sqrt{\kappa_n}}
 \right)
 $$
 
-와 같이 나타낼 수 있다. 그러므로 가설
-
-$$
-H_0:\mu\leq\mu_0
-\quad vs\quad
-H_1:\mu>\mu_0
-$$
-
-을 검정할 때 가설 $H_0$의 사후승산비는
+와 같이 나타낼 수 있다. 그러므로 가설 $H_0:\mu\leq\mu_0 \quad vs\quad H_1:\mu>\mu_0$ 을 검정할 때 가설 $H_0$의 사후승산비는
 
 $$
 \begin{aligned}
-&\frac{\operatorname{P}(\mu\leq\mu_0|\mathbf{X}=\mathbf{x})}
-{1-\operatorname{P}(\mu\leq\mu_0|\mathbf{X}=\mathbf{x})}\\
+&\frac{\text{P}(\mu\leq\mu_0|\mathbf{X}=\mathbf{x})}
+{1-\text{P}(\mu\leq\mu_0|\mathbf{X}=\mathbf{x})}\\
 &=
 cdf_{t(\nu_n)}\left(
 \frac{\mu_0-\mu_n(\mathbf{x})}
@@ -958,11 +922,11 @@ $$
 
 #### 예 11.2.7 이항 가능도와 베타 사전분포 모형에서 베이지안 검정
 
-베르누이 모집단 $\operatorname{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\operatorname{Beta}(\alpha_1,\alpha_2)$, $\alpha_1>0$, $\alpha_2>0$인 경우에 사후분포는
+베르누이 모집단 $\text{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\text{Beta}(\alpha_1,\alpha_2)$, $\alpha_1>0$, $\alpha_2>0$인 경우에 사후분포는
 
 $$
 \theta|_{\mathbf{X}=\mathbf{x}}
-\sim\operatorname{Beta}(t+\alpha_1,n-t+\alpha_2),
+\sim\text{Beta}(t+\alpha_1,n-t+\alpha_2),
 \quad t=\sum_{i=1}^{n}x_i
 $$
 
@@ -971,15 +935,15 @@ $$
 따라서 가설 $H_0:\theta\leq\theta_0$의 사후확률을 베타분포의 누적분포함수를 사용하여
 
 $$
-\operatorname{P}(\theta\leq\theta_0|\mathbf{X}=\mathbf{x})
+\text{P}(\theta\leq\theta_0|\mathbf{X}=\mathbf{x})
 =
-cdf_{\operatorname{Beta}(t+\alpha_1,n-t+\alpha_2)}(\theta_0)
+cdf_{\text{Beta}(t+\alpha_1,n-t+\alpha_2)}(\theta_0)
 $$
 
 와 같이 나타낼 수 있고, 이러한 누적확률은
 
 $$
-\operatorname{Beta}(r_1,r_2)
+\text{Beta}(r_1,r_2)
 \overset{d}{=}
 \frac{(r_1/r_2)F(2r_1,2r_2)}
 {1+(r_1/r_2)F(2r_1,2r_2)}
@@ -991,7 +955,7 @@ $$
 
 $$
 \theta|_{\mathbf{X}=\mathbf{x}}
-\approx\operatorname{N}\left(
+\approx\text{N}\left(
 \hat{\theta},
 \hat{\theta}(1-\hat{\theta})/(n+\alpha_1+\alpha_2)
 \right),
@@ -1002,7 +966,7 @@ $$
 로부터 가설 $H_0:\theta\leq\theta_0$의 사후확률을 근사할 수 있다. 즉 표준정규분포의 누적분포함수를 $\Phi$라고 하면 가설 $H_0:\theta\leq\theta_0$의 사후확률을
 
 $$
-\operatorname{P}(\theta\leq\theta_0|\mathbf{X}=\mathbf{x})
+\text{P}(\theta\leq\theta_0|\mathbf{X}=\mathbf{x})
 \simeq
 \Phi\left(
 \frac{\theta_0-\hat{\theta}}
@@ -1010,15 +974,7 @@ $$
 \right)
 $$
 
-와 같이 근사할 수 있고, 이로부터 가설
-
-$$
-H_0:\theta\leq\theta_0
-\quad vs\quad
-H_1:\theta>\theta_0
-$$
-
-을 검정하기 위한 가설 $H_0$의 사후승산비를 근사 계산할 수 있다.
+와 같이 근사할 수 있고, 이로부터 가설 $H_0:\theta\leq\theta_0 \quad vs\quad H_1:\theta>\theta_0$ 을 검정하기 위한 가설 $H_0$의 사후승산비를 근사 계산할 수 있다.
 
 
 ## 베이즈추정량과 최소최대추정량 *(Bayes Estimators and Minimax Estimators)*
@@ -1030,7 +986,7 @@ $$
 $$
 \begin{aligned}
 MSE(\hat{\theta},\theta)
-&=\operatorname{E}[(\hat{\theta}-\theta)^2|\theta]\\
+&=\text{E}[(\hat{\theta}-\theta)^2|\theta]\\
 &=
 \begin{cases}
 \displaystyle\int(\hat{\theta}(\mathbf{x})-\theta)^2
@@ -1045,16 +1001,15 @@ $$
 
 가 그와 같은 평가 기준 중의 하나이다.
 
-> 각주
->
->[^141]: 이와 같이 확률을 반복되는 실험에서의 도수로만 해석하여 통계적 방법의 의미를 찾는다는 뜻에서 비(非)베이지안(non-Bayesian) 추론의 관점을 빈도적(頻度的, frequentist's) 관점이라고도 한다.
->
->[^142]: 이제까지의 $\operatorname{E}_{\theta}[(\hat{\theta}-\theta)^2]$와 같은 표현 대신 베이지안 관점에서는 $\theta$가 주어진 조건에서 $\mathbf{X}$의 분포에 대한 기댓값을 뜻하므로 조건부 기댓값을 나타내는 기호로서 $\operatorname{E}[(\hat{\theta}-\theta)^2|\theta]$와 같은 표현을 사용하기로 한다.
+> 각주 [^141]: 이와 같이 확률을 반복되는 실험에서의 도수로만 해석하여 통계적 방법의 의미를 찾는다는 뜻에서 비(非)베이지안(non-Bayesian) 추론의 관점을 빈도적(頻度的, frequentist's) 관점이라고도 한다.
+
+>각주 [^142]: 이제까지의 $\text{E}_{\theta}[(\hat{\theta}-\theta)^2]$와 같은 표현 대신 베이지안 관점에서는 $\theta$가 주어진 조건에서 $\mathbf{X}$의 분포에 대한 기댓값을 뜻하므로 조건부 기댓값을 나타내는 기호로서 $\text{E}[(\hat{\theta}-\theta)^2|\theta]$와 같은 표현을 사용하기로 한다.
+
 이러한 평균제곱오차를 이용하여 추정량의 비교 기준으로서 베이지안평균제곱오차[^143]
 
 $$
 r(\pi,\hat{\theta})=
-\int_\Omega\operatorname{E}[(\hat{\theta}-\theta)^2|\theta]
+\int_\Omega\text{E}[(\hat{\theta}-\theta)^2|\theta]
 \pi(\theta)d\theta
 $$
 
@@ -1062,18 +1017,16 @@ $$
 
 $$
 \sup_{\theta\in\Omega}
-\operatorname{E}[(\hat{\theta}-\theta)^2|\theta]
+\text{E}[(\hat{\theta}-\theta)^2|\theta]
 $$
 
 가 보편적으로 사용되는 것은 8장에서 소개되었다. 이러한 비교 기준에서 최적의 추정량을 각각 베이즈추정량, 최소최대추정량이라고 한다.
 
->각주
->
->[^143]: 베이지안평균제곱오차 $r(\pi,\hat{\theta})$가 관측 자료 $\mathbf{X}$와 $\theta$에 대한 기댓값이라는 것을 강조하기 위하여
+>각주 [^143]: 베이지안평균제곱오차 $r(\pi,\hat{\theta})$가 관측 자료 $\mathbf{X}$와 $\theta$에 대한 기댓값이라는 것을 강조하기 위하여
 >
 >    $$
 >    r(\pi,\hat{\theta})
->    =\operatorname{E}^{(\mathbf{X},\theta)}
+>    =\text{E}^{(\mathbf{X},\theta)}
 >    [(\hat{\theta}(\mathbf{X})-\theta)^2]
 >    $$
 >
@@ -1081,8 +1034,8 @@ $$
 >
 >    $$
 >    r(\pi,\hat{\theta})
->    =\operatorname{E}^{\pi}
->    \{\operatorname{E}[(\hat{\theta}-\theta)^2|\theta]\}
+>    =\text{E}^{\pi}
+>    \{\text{E}[(\hat{\theta}-\theta)^2|\theta]\}
 >    $$
 >
 >    와 같이 나타내기도 한다.
@@ -1100,20 +1053,20 @@ $$
 
 $$
 \sup_{\theta\in\Omega}
-\operatorname{E}[(\hat{\theta}^{m}-\theta)^2|\theta]
+\text{E}[(\hat{\theta}^{m}-\theta)^2|\theta]
 =
 \inf_{\hat{\theta}}\sup_{\theta\in\Omega}
-\operatorname{E}[(\hat{\theta}-\theta)^2|\theta]
+\text{E}[(\hat{\theta}-\theta)^2|\theta]
 $$
 
 ### 정리 11.3.1 베이즈추정량
 
-확률밀도함수가 $f(x|\theta)$, $\theta\in\Omega\subseteq\mathbb{R}^1$인 모집단에서의 랜덤표본이 $X_1,\cdots,X_n$이고 모수 $\theta$의 사전확률밀도함수가 $\pi(\theta)$일 때, $\theta$의 베이즈추정량은 사후평균제곱오차(posterior mean squared error), 즉 $\mathbf{X}=(X_1,\cdots,X_n)^t=\mathbf{x}$가 주어진 조건에서 제곱오차의 기댓값
+확률밀도함수가 $f(x|\theta), \quad \theta\in\Omega\subseteq\mathbb{R}^1$인 모집단에서의 랜덤표본이 $X_1,\cdots,X_n$이고 모수 $\theta$의 사전확률밀도함수가 $\pi(\theta)$일 때, $\theta$의 베이즈추정량은 사후평균제곱오차(posterior mean squared error), 즉 $\mathbf{X}=(X_1,\cdots,X_n)^t=\mathbf{x}$가 주어진 조건에서 제곱오차의 기댓값
 
 > 각주: 이 정리에서는 이러한 평균제곱오차의 기댓값이 항상 실수로 주어지는 것을 전제로 하고 있다.
 
 $$
-\operatorname{E}\{(\hat{\theta}(\mathbf{X})-\theta)^2
+\text{E}\{(\hat{\theta}(\mathbf{X})-\theta)^2
 \mid\mathbf{X}=\mathbf{x}\}
 $$
 
@@ -1122,9 +1075,9 @@ $$
 $$
 \hat{\theta}^{\pi}(\mathbf{x})
 =\underset{\hat{\theta}}{\arg\min}
-\operatorname{E}\{(\hat{\theta}-\theta)^2
+\text{E}\{(\hat{\theta}-\theta)^2
 \mid\mathbf{X}=\mathbf{x}\}
-=\operatorname{E}(\theta|\mathbf{X}=\mathbf{x})
+=\text{E}(\theta|\mathbf{X}=\mathbf{x})
 $$
 
 - 정리 11.3.1에는 추정량이 실수 전체에서 값을 취할 수 있다는 조건도 필요하다. 추정량의 값이 비볼록집합으로 제한되는 경우에는 사후평균이 허용되는 추정값의 범위에 속하지 않을 수 있다.
@@ -1135,7 +1088,7 @@ $$
 
 $$
 r(\pi,\hat{\theta})
-=\operatorname{E}^{(\mathbf{X},\theta)}
+=\text{E}^{(\mathbf{X},\theta)}
 [(\hat{\theta}(\mathbf{X})-\theta)^2]
 $$
 
@@ -1144,30 +1097,22 @@ $$
 $$
 \begin{aligned}
 r(\pi,\hat{\theta})
-&=\operatorname{E}^{(\mathbf{X},\theta)}
+&=\text{E}^{(\mathbf{X},\theta)}
 [(\hat{\theta}(\mathbf{X})-\theta)^2]\\
-&=\operatorname{E}[
-\operatorname{E}\{(\hat{\theta}(\mathbf{X})-\theta)^2
+&=\text{E}[
+\text{E}\{(\hat{\theta}(\mathbf{X})-\theta)^2
 \mid\mathbf{X}\}]
 \end{aligned}
 $$
 
-임을 알 수 있다. 따라서 $\hat{\theta}^{*}(\mathbf{x})$를
+임을 알 수 있다. 따라서 $\hat{\theta}^{*}(\mathbf{x})$를 
+$\hat{\theta}^{*}(\mathbf{x}) =\underset{\hat{\theta}}{\arg\min} \text{E}\{(\hat{\theta}-\theta)^2 \mid\mathbf{X}=\mathbf{x}\}$ 라고 정의하면
 
 $$
-\hat{\theta}^{*}(\mathbf{x})
-=\underset{\hat{\theta}}{\arg\min}
-\operatorname{E}\{(\hat{\theta}-\theta)^2
-\mid\mathbf{X}=\mathbf{x}\}
-$$
-
-라고 정의하면
-
-$$
-\operatorname{E}\{(\hat{\theta}(\mathbf{X})-\theta)^2
+\text{E}\{(\hat{\theta}(\mathbf{X})-\theta)^2
 \mid\mathbf{X}=\mathbf{x}\}
 \geq
-\operatorname{E}\{(\hat{\theta}^{*}(\mathbf{X})-\theta)^2
+\text{E}\{(\hat{\theta}^{*}(\mathbf{X})-\theta)^2
 \mid\mathbf{X}=\mathbf{x}\},
 \quad\forall\hat{\theta}
 $$
@@ -1176,11 +1121,11 @@ $$
 \begin{aligned}
 \therefore\quad
 r(\pi,\hat{\theta})
-&=\operatorname{E}[
-\operatorname{E}\{(\hat{\theta}(\mathbf{X})-\theta)^2
+&=\text{E}[
+\text{E}\{(\hat{\theta}(\mathbf{X})-\theta)^2
 \mid\mathbf{X}\}]\\
-&\geq\operatorname{E}[
-\operatorname{E}\{(\hat{\theta}^{*}(\mathbf{X})-\theta)^2
+&\geq\text{E}[
+\text{E}\{(\hat{\theta}^{*}(\mathbf{X})-\theta)^2
 \mid\mathbf{X}\}]\\
 &=r(\pi,\hat{\theta}^{*}),\quad\forall\hat{\theta}
 \end{aligned}
@@ -1198,7 +1143,7 @@ $$
 \hat{\theta}^{\pi}(\mathbf{x})
 =\hat{\theta}^{*}(\mathbf{x})
 =\underset{\hat{\theta}}{\arg\min}
-\operatorname{E}\{(\hat{\theta}-\theta)^2
+\text{E}\{(\hat{\theta}-\theta)^2
 \mid\mathbf{X}=\mathbf{x}\}
 $$
 
@@ -1206,9 +1151,9 @@ $$
 
 $$
 \underset{\hat{\theta}}{\arg\min}
-\operatorname{E}\{(\theta-\hat{\theta})^2
+\text{E}\{(\theta-\hat{\theta})^2
 \mid\mathbf{X}=\mathbf{x}\}
-=\operatorname{E}(\theta|\mathbf{X}=\mathbf{x})
+=\text{E}(\theta|\mathbf{X}=\mathbf{x})
 $$
 
 <정리 11.3.1>은 $\boldsymbol{\theta}=(\mu,\sigma)^t$인 경우의 $(\hat{\mu}-\mu)^2/\sigma^2$, $(\hat{\sigma}/\sigma-1)^2$ 등과 같이 $\boldsymbol{\theta}$가 다차원 모수이고 추정 대상이 모수의 실수값 함수 $\eta=\eta(\boldsymbol{\theta})$일 때 추정 오차를 반영하는 일반적인 손실함수(損失函數, loss function) $L(\boldsymbol{\theta},\hat{\eta})$의 경우에도 사후기대손실을 최소화하는 원리가 성립한다.
@@ -1219,10 +1164,10 @@ $$
 \begin{aligned}
 r(\pi,\hat{\eta})
 &=\int_\Omega
-\operatorname{E}[L(\boldsymbol{\theta},\hat{\eta}(\mathbf{X}))
+\text{E}[L(\boldsymbol{\theta},\hat{\eta}(\mathbf{X}))
 \mid\boldsymbol{\theta}]
 \pi(\boldsymbol{\theta})d\boldsymbol{\theta}\\
-&=\operatorname{E}^{(\mathbf{X},\boldsymbol{\theta})}
+&=\text{E}^{(\mathbf{X},\boldsymbol{\theta})}
 [L(\boldsymbol{\theta},\hat{\eta}(\mathbf{X}))]
 \end{aligned}
 $$
@@ -1234,12 +1179,12 @@ r(\pi,\hat{\eta}^{\pi})
 =\min_{\hat{\eta}}r(\pi,\hat{\eta})
 $$
 
-이러한 베이즈추정량은 <정리 11.3.1>에서와 같이 사후기대손실(事後期待損失, posterior expected loss) $\operatorname{E}\{L(\boldsymbol{\theta},\hat{\eta})|\mathbf{X}=\mathbf{x}\}$을 최소로 하는 추정량으로 주어진다. 즉
+이러한 베이즈추정량은 <정리 11.3.1>에서와 같이 사후기대손실(事後期待損失, posterior expected loss) $\text{E}\{L(\boldsymbol{\theta},\hat{\eta})|\mathbf{X}=\mathbf{x}\}$을 최소로 하는 추정량으로 주어진다. 즉
 
 $$
 \hat{\eta}^{\pi}(\mathbf{x})
 =\underset{\hat{\eta}}{\arg\min}
-\operatorname{E}\{L(\boldsymbol{\theta},\hat{\eta})
+\text{E}\{L(\boldsymbol{\theta},\hat{\eta})
 \mid\mathbf{X}=\mathbf{x}\}
 $$
 
@@ -1247,63 +1192,43 @@ $$
 
 $$
 \sup_{\boldsymbol{\theta}\in\Omega}
-\operatorname{E}[L(\boldsymbol{\theta},\hat{\eta}^{m})
+\text{E}[L(\boldsymbol{\theta},\hat{\eta}^{m})
 \mid\boldsymbol{\theta}]
 =
 \inf_{\hat{\eta}}
 \sup_{\boldsymbol{\theta}\in\Omega}
-\operatorname{E}[L(\boldsymbol{\theta},\hat{\eta})
+\text{E}[L(\boldsymbol{\theta},\hat{\eta})
 \mid\boldsymbol{\theta}]
 $$
 
 #### 예 11.3.1 이항 가능도와 베타 사전분포 모형에서 베이즈추정량
 
-베르누이 모집단 $\operatorname{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\operatorname{Beta}(\alpha_1,\alpha_2)$, $\alpha_1>0$, $\alpha_2>0$이고 손실함수가 제곱오차인
-
-$$
-L(\theta,\hat{\theta})=(\hat{\theta}-\theta)^2
-$$
-
-인 경우의 베이즈추정량은 <정리 11.3.1>로부터 사후평균 $\operatorname{E}(\theta|\mathbf{X}=\mathbf{x})$로 주어진다. 따라서 <예 11.1.1>과 <예 11.2.3>으로부터 이 경우의 베이즈추정량은
+베르누이 모집단 $\text{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라고 할 때, $\theta$의 사전분포가 $\text{Beta}(\alpha_1,\alpha_2)$, $\alpha_1>0$, $\alpha_2>0$이고 손실함수가 제곱오차인 $L(\theta,\hat{\theta})=(\hat{\theta}-\theta)^2$ 인 경우의 베이즈추정량은 <정리 11.3.1>로부터 사후평균 $\text{E}(\theta|\mathbf{X}=\mathbf{x})$로 주어진다. 따라서 <예 11.1.1>과 <예 11.2.3>으로부터 이 경우의 베이즈추정량은
 
 $$
 \hat{\theta}^{\pi}
-=\operatorname{E}(\theta|\mathbf{X}=\mathbf{x})
+=\text{E}(\theta|\mathbf{X}=\mathbf{x})
 =\frac{t+\alpha_1}{n+\alpha_1+\alpha_2},
 \quad t=\sum_{i=1}^{n}x_i
 $$
 
 #### 예 11.3.2 정규분포 가능도와 켤레 사전분포 모형에서 모평균의 베이즈추정량
 
-정규분포 모집단 $\operatorname{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라 하고 $\boldsymbol{\theta}=(\mu,\sigma^2)^t$의 사전분포가
+정규분포 모집단 $\text{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본을 $\mathbf{X}=(X_1,\cdots,X_n)^t$이라 하고 $\boldsymbol{\theta}=(\mu,\sigma^2)^t$의 사전분포가
 
 $$
 \begin{cases}
 (\sigma^2\text{이 주어진 조건에서 }\mu\text{의 조건부분포})\quad
-\mu|_{\sigma^2}\sim\operatorname{N}(\mu_0,\sigma^2/\kappa_0)\\[4pt]
+\mu|_{\sigma^2}\sim\text{N}(\mu_0,\sigma^2/\kappa_0)\\[4pt]
 (\sigma^2\text{의 역수의 분포})\quad
 \nu_0\sigma_0^2/\sigma^2\sim\chi^2(\nu_0)
 \end{cases}
 $$
 
-이고 손실함수가
+이고 손실함수가 $L(\boldsymbol{\theta},\hat{\mu})=(\hat{\mu}-\mu)^2/\sigma^2$ 인 경우에 $\mu$의 베이즈추정량은 사후기대손실 $\text{E}[(\hat{\mu}-\mu)^2/\sigma^2 \mid\mathbf{X}=\mathbf{x}]$ 을 최소로 하는 추정량 $\hat{\mu}$으로 주어진다. 따라서 베이즈추정량은
 
 $$
-L(\boldsymbol{\theta},\hat{\mu})
-=(\hat{\mu}-\mu)^2/\sigma^2
-$$
-
-인 경우에 $\mu$의 베이즈추정량은 사후기대손실
-
-$$
-\operatorname{E}[(\hat{\mu}-\mu)^2/\sigma^2
-\mid\mathbf{X}=\mathbf{x}]
-$$
-
-을 최소로 하는 추정량 $\hat{\mu}$으로 주어진다. 따라서 베이즈추정량은
-
-$$
-\operatorname{E}[2(\hat{\mu}^{\pi}-\mu)/\sigma^2
+\text{E}[2(\hat{\mu}^{\pi}-\mu)/\sigma^2
 \mid\mathbf{X}=\mathbf{x}]=0,
 $$
 
@@ -1311,8 +1236,8 @@ $$
 
 $$
 \hat{\mu}^{\pi}
-=\operatorname{E}(\mu\sigma^{-2}|\mathbf{X}=\mathbf{x})/
-\operatorname{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})
+=\text{E}(\mu\sigma^{-2}|\mathbf{X}=\mathbf{x})/
+\text{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})
 $$
 
 로 주어진다.
@@ -1322,7 +1247,7 @@ $$
 $$
 \begin{cases}
 \mu|_{\sigma^2,\mathbf{x}}
-\sim\operatorname{N}(\mu_n(\mathbf{x}),\sigma^2/\kappa_n)\\[6pt]
+\sim\text{N}(\mu_n(\mathbf{x}),\sigma^2/\kappa_n)\\[6pt]
 \left.\nu_n\sigma_n^2(\mathbf{x})/\sigma^2\right|_{\mathbf{x}}
 \sim\chi^2(\nu_n)
 \end{cases}
@@ -1349,25 +1274,25 @@ $$
 
 $$
 \begin{aligned}
-\operatorname{E}(\mu\sigma^{-2}|\mathbf{X}=\mathbf{x})
-&=\operatorname{E}[
-\operatorname{E}(\mu\sigma^{-2}|\sigma^2,\mathbf{X}=\mathbf{x})
+\text{E}(\mu\sigma^{-2}|\mathbf{X}=\mathbf{x})
+&=\text{E}[
+\text{E}(\mu\sigma^{-2}|\sigma^2,\mathbf{X}=\mathbf{x})
 \mid\mathbf{X}=\mathbf{x}]\\
-&=\operatorname{E}[
-\sigma^{-2}\operatorname{E}(\mu|\sigma^2,\mathbf{X}=\mathbf{x})
+&=\text{E}[
+\sigma^{-2}\text{E}(\mu|\sigma^2,\mathbf{X}=\mathbf{x})
 \mid\mathbf{X}=\mathbf{x}]\\
-&=\operatorname{E}(\sigma^{-2}\mu_n(\mathbf{x})
+&=\text{E}(\sigma^{-2}\mu_n(\mathbf{x})
 \mid\mathbf{X}=\mathbf{x})\\
 &=\mu_n(\mathbf{x})
-\operatorname{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})
+\text{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
 \therefore\quad\hat{\mu}^{\pi}
-&=\operatorname{E}(\mu\sigma^{-2}|\mathbf{X}=\mathbf{x})/
-\operatorname{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})\\
+&=\text{E}(\mu\sigma^{-2}|\mathbf{X}=\mathbf{x})/
+\text{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})\\
 &=\mu_n(\mathbf{x})\\
 &=(n+\kappa_0)^{-1}(n\bar{x}+\kappa_0\mu_0)
 \end{aligned}
@@ -1377,32 +1302,14 @@ $$
 
 <예 11.3.2>에서 손실함수가 다음과 같을 때 $\sigma^2$의 베이즈추정량에 대하여 생각해 보자.
 
-$$
-L(\boldsymbol{\theta},\widehat{\sigma^2})
-=(\widehat{\sigma^2}/\sigma^2-1)^2
-$$
+$L(\boldsymbol{\theta},\widehat{\sigma^2})=(\widehat{\sigma^2}/\sigma^2-1)^2$ 이 경우에 $\sigma^2$의 베이즈추정량은 사후기대손실 $\text{E}[(\widehat{\sigma^2}/\sigma^2-1)^2 \mid\mathbf{X}=\mathbf{x}]$ 을 최소로 하는 추정량 $\widehat{\sigma^2}$으로 주어진다. 
 
-이 경우에 $\sigma^2$의 베이즈추정량은 사후기대손실
-
-$$
-\operatorname{E}[(\widehat{\sigma^2}/\sigma^2-1)^2
-\mid\mathbf{X}=\mathbf{x}]
-$$
-
-을 최소로 하는 추정량 $\widehat{\sigma^2}$으로 주어진다. 따라서 베이즈추정량은
-
-$$
-\operatorname{E}[
-2(\widehat{\sigma^2}^{\pi}/\sigma^2-1)\sigma^{-2}
-\mid\mathbf{X}=\mathbf{x}]=0,
-$$
-
-즉
+따라서 베이즈추정량은 $\text{E}[2(\widehat{\sigma^2}^{\pi}/\sigma^2-1)\sigma^{-2}\mid\mathbf{X}=\mathbf{x}]=0,$ 즉
 
 $$
 \widehat{\sigma^2}^{\pi}
-=\operatorname{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})/
-\operatorname{E}(\sigma^{-4}|\mathbf{X}=\mathbf{x})
+=\text{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})/
+\text{E}(\sigma^{-4}|\mathbf{X}=\mathbf{x})
 $$
 
 한편 <정리 11.1.2>로부터 $\sigma^2$의 사후분포는
@@ -1426,8 +1333,8 @@ $$
 $$
 \begin{aligned}
 \therefore\quad\widehat{\sigma^2}^{\pi}
-&=\operatorname{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})/
-\operatorname{E}(\sigma^{-4}|\mathbf{X}=\mathbf{x})\\
+&=\text{E}(\sigma^{-2}|\mathbf{X}=\mathbf{x})/
+\text{E}(\sigma^{-4}|\mathbf{X}=\mathbf{x})\\
 &=\nu_n\sigma_n^2(\mathbf{x})\nu_n/(2\nu_n+\nu_n^2)\\
 &=\frac{\nu_n}{\nu_n+2}\sigma_n^2(\mathbf{x})
 \end{aligned}
@@ -1439,9 +1346,9 @@ $$
 
 모수 $\theta\in\Omega$에 의존하는 모집단에서의 랜덤표본 $\mathbf{X}=(X_1,\cdots,X_n)^t$을 이용한 $\eta=\eta(\theta)$의 추정량 $\hat{\eta}=\hat{\eta}(\mathbf{X})$에 대하여 손실함수가 $L(\theta,\hat{\eta})$이라고 할 때, 다음 두 조건을 만족하는 추정량 $\hat{\eta}^{*}$는 최소최대추정량이다.
 
-(a) (상수의 위험함수)[^145] 평균손실 $R_{\hat{\eta}^{*}}(\theta)=\operatorname{E}[L(\theta,\hat{\eta}^{*})|\theta]$이 $\theta$의 함수로서 상수 함수이다. 즉
+(a) (상수의 위험함수)[^145] 평균손실 $R_{\hat{\eta}^{*}}(\theta)=\text{E}[L(\theta,\hat{\eta}^{*})|\theta]$이 $\theta$의 함수로서 상수 함수이다. 즉
 
-> 각주: 일반적으로 추정량 $\hat{\eta}$에 대하여 평균손실 $R_{\hat{\eta}}(\theta)=\operatorname{E}[L(\theta,\hat{\eta})|\theta]$을 $\theta$의 함수로서 $\hat{\eta}$의 위험함수(危險函數, risk function)라고 한다.
+> 각주: 일반적으로 추정량 $\hat{\eta}$에 대하여 평균손실 $R_{\hat{\eta}}(\theta)=\text{E}[L(\theta,\hat{\eta})|\theta]$을 $\theta$의 함수로서 $\hat{\eta}$의 위험함수(危險函數, risk function)라고 한다.
 $$
 R_{\hat{\eta}^{*}}(\theta)
 =R_{\hat{\eta}^{*}}(\theta_0)
@@ -1490,8 +1397,7 @@ $$
 
 $$
 \sup_{\theta\in\Omega}R_{\hat{\eta}^{*}}(\theta)
-=
-\inf_{\hat{\eta}}\sup_{\theta\in\Omega}R_{\hat{\eta}}(\theta)
+= \inf_{\hat{\eta}}\sup_{\theta\in\Omega}R_{\hat{\eta}}(\theta)
 $$
 
 >- 정리 11.3.2 및 정리 11.3.3의 증명에서 마지막 등식은 최소최대위험의 정의에 의하여 항상 성립하는 다음 부등식을 함께 적용한 결과이다.
@@ -1504,15 +1410,9 @@ $$
 
 #### 예 11.3.4 이항분포 모형에서 최소최대추정량
 
-베르누이 모집단 $\operatorname{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본 $\mathbf{X}=(X_1,\cdots,X_n)^t$을 이용하여 $\theta$를 추정할 때 제곱오차 손실함수
+베르누이 모집단 $\text{Bernoulli}(\theta)$, $0\leq\theta\leq1$에서의 랜덤표본 $\mathbf{X}=(X_1,\cdots,X_n)^t$을 이용하여 $\theta$를 추정할 때 제곱오차 손실함수 $L(\theta,\hat{\theta})=(\hat{\theta}-\theta)^2$ 에 대한 최소최대추정량을 구하여라.
 
-$$
-L(\theta,\hat{\theta})=(\hat{\theta}-\theta)^2
-$$
-
-에 대한 최소최대추정량을 구하여라.
-
-**[풀이]** $\theta$의 사전분포가 $\operatorname{Beta}(\alpha_1,\alpha_2)$인 경우에 <예 11.3.1>로부터 베이즈추정량은 사후평균으로서 다음과 같이 주어지는 것을 알고 있다.
+**[풀이]** $\theta$의 사전분포가 $\text{Beta}(\alpha_1,\alpha_2)$인 경우에 <예 11.3.1>로부터 베이즈추정량은 사후평균으로서 다음과 같이 주어지는 것을 알고 있다.
 
 $$
 \begin{aligned}
@@ -1528,7 +1428,7 @@ $$
 한편 $a\hat{\theta}+b$ $\left(0<a<1,b>0,\hat{\theta}=\dfrac{t}{n}\right)$꼴의 추정량에 대하여 위험함수가
 
 $$
-\operatorname{E}[((a\hat{\theta}+b)-\theta)^2|\theta]
+\text{E}[((a\hat{\theta}+b)-\theta)^2|\theta]
 =a^2\theta(1-\theta)/n+(b+(a-1)\theta)^2
 $$
 
@@ -1553,7 +1453,7 @@ $$
 +\frac{\sqrt{n}/2}{n+\sqrt{n}}
 $$
 
-은 사전분포가 $\operatorname{Beta}(\sqrt{n}/2,\sqrt{n}/2)$일 때의 베이즈추정량으로서 상수의 위험함수를 가진다. 그러므로 <정리 11.3.2>로부터 이 추정량이 제곱오차 손실함수에 대한 최소최대추정량이다.[^146]
+은 사전분포가 $\text{Beta}(\sqrt{n}/2,\sqrt{n}/2)$일 때의 베이즈추정량으로서 상수의 위험함수를 가진다. 그러므로 <정리 11.3.2>로부터 이 추정량이 제곱오차 손실함수에 대한 최소최대추정량이다.[^146]
 
 > 각주: 이 최소최대추정량과 최대가능도추정량의 비교를 위하여는 연습문제 (8.1)을 참조하기 바란다.
 
@@ -1604,7 +1504,7 @@ $$
 
 #### 예 11.3.5 정규분포 모형에서 모평균의 최소최대추정량
 
-정규분포 모집단 $\operatorname{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본 $\mathbf{X}=(X_1,\cdots,X_n)^t$을 이용하여 $\mu$를 추정할 때 손실함수
+정규분포 모집단 $\text{N}(\mu,\sigma^2)$, $-\infty<\mu<+\infty$, $\sigma^2>0$에서의 랜덤표본 $\mathbf{X}=(X_1,\cdots,X_n)^t$을 이용하여 $\mu$를 추정할 때 손실함수
 
 $$
 L(\boldsymbol{\theta},\hat{\mu})
@@ -1624,13 +1524,13 @@ $$
 
 $$
 \mu|_{\sigma^2,\mathbf{x}}
-\sim\operatorname{N}(\mu_n(\mathbf{x}),\sigma^2/\kappa_n),
+\sim\text{N}(\mu_n(\mathbf{x}),\sigma^2/\kappa_n),
 \quad\kappa_n=n+\kappa_0
 $$
 
 $$
 \therefore\quad
-\operatorname{E}[(\mu-\hat{\mu}^{\pi})^2/\sigma^2
+\text{E}[(\mu-\hat{\mu}^{\pi})^2/\sigma^2
 \mid\sigma^2,\mathbf{X}=\mathbf{x}]
 =1/(n+\kappa_0)
 $$
@@ -1640,10 +1540,10 @@ $$
 $$
 \begin{aligned}
 r(\pi,\hat{\mu}^{\pi})
-&=\operatorname{E}^{(\mathbf{X},\boldsymbol{\theta})}
+&=\text{E}^{(\mathbf{X},\boldsymbol{\theta})}
 [(\hat{\mu}^{\pi}-\mu)^2/\sigma^2]\\
-&=\operatorname{E}[
-\operatorname{E}[(\mu-\hat{\mu}^{\pi})^2/\sigma^2
+&=\text{E}[
+\text{E}[(\mu-\hat{\mu}^{\pi})^2/\sigma^2
 \mid\sigma^2,\mathbf{X}]]\\
 &=1/(n+\kappa_0)
 \end{aligned}
@@ -1653,7 +1553,7 @@ $$
 
 $$
 \begin{cases}
-\mu|_{\sigma^2}\sim\operatorname{N}(\mu_0,\sigma^2/\kappa_0)\\
+\mu|_{\sigma^2}\sim\text{N}(\mu_0,\sigma^2/\kappa_0)\\
 \nu_0\sigma_0^2/\sigma^2\sim\chi^2(\nu_0)
 \end{cases}
 $$
@@ -1669,7 +1569,7 @@ $$
 한편 표본평균 $\hat{\mu}^{*}=\bar{X}$에 대하여 위험함수가
 
 $$
-\operatorname{E}[(\hat{\mu}^{*}-\mu)^2/\sigma^2
+\text{E}[(\hat{\mu}^{*}-\mu)^2/\sigma^2
 \mid\boldsymbol{\theta}]
 =\frac{1}{n},
 \quad\forall\boldsymbol{\theta}\in\Omega
@@ -1680,7 +1580,7 @@ $$
 $$
 \therefore\quad
 \sup_{\boldsymbol{\theta}\in\Omega}
-\operatorname{E}[(\hat{\mu}^{*}-\mu)^2/\sigma^2
+\text{E}[(\hat{\mu}^{*}-\mu)^2/\sigma^2
 \mid\boldsymbol{\theta}]
 =\frac{1}{n}
 \leq\lim_{k\to\infty}r(\pi_k,\hat{\mu}^{\pi_k})

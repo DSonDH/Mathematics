@@ -2257,6 +2257,293 @@ $$
 
 * 실무 연결: 랜덤워크, MCMC(메트로폴리스-헤이스팅스 등), 큐잉, 신뢰성 모델
 
+---
+
+MCMC(Markov Chain Monte Carlo, 마르코프 연쇄 몬테카를로)는 **직접 표본을 추출하기 어려운 확률분포로부터 마르코프 연쇄를 이용해 표본을 생성하고, 이를 통해 적분 및 기댓값을 근사하는 방법**이다.
+
+베이즈 통계학에서 MCMC가 필요한 이유부터 설명하겠다.
+
+1. 베이즈 통계학에서의 문제
+
+베이즈 정리에 의하여 사후확률밀도함수는
+
+$$
+\pi(\theta\mid\mathbf x)
+= \frac{L(\theta;\mathbf x)\pi(\theta)} {\int_\Omega L(t;\mathbf x)\pi(t)\,dt}
+$$
+
+편의상 $g(\theta)=L(\theta;\mathbf x)\pi(\theta),\quad Z=\int_\Omega g(\theta)\,d\theta$ 라고 정의하면 $\pi(\theta\mid\mathbf x)=\frac{g(\theta)}{Z}$ 이다.
+
+문제는 다음 두 가지이다.
+
+- 정규화 상수 $Z$를 해석적으로 계산하기 어려울 수 있다.
+- 사후분포에 대한 기댓값 및 확률을 계산하려면 추가적인 적분이 필요하다.
+
+예를 들어 제곱오차 손실함수 아래에서의 베이즈 추정량은
+
+$$
+\hat\theta_B
+= E[\Theta\mid\mathbf x]
+= \frac{\int_\Omega \theta g(\theta)\,d\theta}
+{\int_\Omega g(\theta)\,d\theta}
+$$
+
+특히 $\theta\in\mathbb R^d$이고 $d$가 크면 수치적분 자체가 매우 어려워진다.  
+MCMC는 이러한 적분 문제를 표본 생성 문제로 전환한다.
+
+2. Monte Carlo 적분 (MC 연쇄랑 다름)
+
+확률변수 $X$의 확률밀도함수가 $p(x)$이고, 다음 적분을 계산하고 싶다고 하자. $I=\int_\Omega h(x)p(x)\,dx =E[h(X)]$
+
+만약 $p(x)$로부터 독립적으로 표본을 생성할 수 있다면 $X_1,\ldots,X_N\overset{\mathrm{i.i.d.}}{\sim}p(x)$  
+대수의 법칙에 의하여
+
+$$
+\boxed{
+\frac{1}{N}\sum_{i=1}^N h(X_i)
+\xrightarrow{\mathrm{a.s.}}
+E[h(X)]
+}
+$$
+
+이다. 단, $E[|h(X)|]<\infty$라고 가정한다. 따라서 적분을 직접 계산하는 대신 표본평균으로 근사할 수 있다. 이것이 Monte Carlo 적분의 기본 원리이다.
+
+| 계산 대상 | Monte Carlo 근사 |
+|---|---|
+| $E[X]$ | $\frac1N\sum_i X_i$ |
+| $E[X^2]$ | $\frac1N\sum_i X_i^2$ |
+| $P(X\in A)$ | $\frac1N\sum_i \mathbf1_A(X_i)$ |
+| $E[h(X)]$ | $\frac1N\sum_i h(X_i)$ |
+
+그러나 목표분포 $p(x)$로부터 직접 독립표본을 생성할 수 없다면 어떻게 해야 하는가?
+
+이를 해결하기 위해 마르코프 연쇄를 사용한다.
+
+3. Markov Chain
+
+확률과정 $X_0,X_1,X_2,\ldots$ 이 다음 조건을 만족하면 마르코프 연쇄라고 한다.
+
+$$
+P(X_{t+1}\in A\mid X_0,\ldots,X_t)
+=P(X_{t+1}\in A\mid X_t)
+$$
+
+즉, 다음 상태의 조건부분포가 현재 상태에 의해서만 결정된다.
+
+연속 상태공간에서 전이밀도함수를 $k(y\mid x)$ 라고 정의하면, 이는 현재 상태 $x$에서 다음 상태 $y$로 이동하는 확률분포의 밀도함수이다.
+
+현재 상태의 밀도함수가 $p_t(x)$라면 다음 상태의 밀도함수는 전확률법칙에 의하여
+
+$$
+p_{t+1}(y) = \int_\Omega k(y\mid x)p_t(x)\,dx
+$$
+
+3.1. 정상분포
+
+어떤 확률밀도함수 $\pi(x)$가
+
+$$
+\boxed{
+\pi(y) = \int_\Omega k(y\mid x)\pi(x)\,dx
+}
+$$
+
+를 만족하면 $\pi$를 마르코프 연쇄의 정상분포(stationary distribution)라고 한다.  
+즉, $X_t\sim\pi \quad\Longrightarrow\quad X_{t+1}\sim\pi$ 이다.
+
+정상분포에 도달하면 상태 자체는 계속 변하지만 상태의 확률분포는 변하지 않는다.
+
+3.2. 정상분포로의 수렴
+
+적절한 기약성(irreducibility), 비주기성(aperiodicity), 양의 해리스 재귀성 등의 조건을 만족하는 마르코프 연쇄에서는 초기분포에서 출발하더라도 정상분포로 수렴하는 성질을 확보할 수 있다.
+
+$$
+\mathcal L(X_t)\longrightarrow\pi
+$$
+
+또한 에르고딕 정리(ergodic theorem)에 의해 적절한 적분가능성 조건에서
+
+$$
+\boxed{
+\frac1N\sum_{t=1}^Nh(X_t)
+\xrightarrow{\mathrm{a.s.}}
+\int_\Omega h(x)\pi(x)\,dx
+}
+$$
+
+가 성립한다.  
+표본이 서로 독립적이지 않더라도 기댓값을 근사할 수 있다는 것이 핵심이다.
+
+4. MCMC의 기본 아이디어
+
+MCMC는 목표분포 $\pi$가 정상분포가 되도록 전이확률을 설계한다.
+
+```mermaid
+flowchart TD
+    A["목표분포 π"] --> B["전이확률 설계"]
+    B --> C["마르코프 연쇄 생성"]
+    C --> D["정상분포로 수렴"]
+    D --> E["표본평균으로 적분 근사"]
+```
+
+베이즈 통계학에서는 목표분포가 사후분포이다. $\pi(\theta\mid\mathbf x) \propto L(\theta;\mathbf x)\pi(\theta)$
+
+여기서 중요한 것은 정규화 상수를 모르더라도 마르코프 연쇄를 설계할 수 있다는 점이다.
+
+5. Metropolis-Hastings 알고리즘
+
+대표적인 MCMC 알고리즘이다. 목표분포를 $p(\theta)=\frac{g(\theta)}{Z}$ 라고 하자. 현재 상태가 $\theta_t$일 때 다음과 같이 진행한다.
+
+>1. 제안분포 $q(\cdot\mid\theta_t)$에서 후보 $\theta^*$를 생성한다.
+>
+>2. 수락확률을 계산한다.
+>
+>$$
+>\alpha(\theta_t,\theta^*)
+>= \min\left\{
+>1,
+>\frac{p(\theta^*)q(\theta_t\mid\theta^*)}
+>{p(\theta_t)q(\theta^*\mid\theta_t)}
+>\right\}
+>$$
+>
+>3. $U\sim U(0,1)$을 생성한다.
+>
+>4. 다음 상태를 결정한다.
+>
+>$$
+>\theta_{t+1}
+>=
+>\begin{cases}
+>\theta^*,&U\leq\alpha\\
+>\theta_t,&U>\alpha
+>\end{cases}
+>$$
+
+5.1. 정규화 상수가 필요 없는 이유
+
+수락확률의 분수에 목표분포를 대입하면
+
+$$
+\begin{aligned}
+\frac{p(\theta^*)q(\theta_t\mid\theta^*)}
+{p(\theta_t)q(\theta^*\mid\theta_t)}
+&=
+\frac{g(\theta^*)/Z}{g(\theta_t)/Z}
+\frac{q(\theta_t\mid\theta^*)}
+{q(\theta^*\mid\theta_t)}\\
+&=
+\frac{g(\theta^*)q(\theta_t\mid\theta^*)}
+{g(\theta_t)q(\theta^*\mid\theta_t)}
+\end{aligned}
+$$
+
+이다.
+
+즉,
+
+$$
+\boxed{
+Z\text{를 계산할 필요가 없다.}
+}
+$$
+
+베이즈 통계학에서 MCMC가 특히 유용한 이유이다.
+
+6. Metropolis-Hastings가 성립하는 이유
+
+핵심은 상세균형조건(detailed balance condition)이다.
+
+전이커널 $K$가 $\pi(dx)K(x,dy)=\pi(dy)K(y,dx)$ 를 만족하면 $\pi$는 정상분포이다.
+
+Metropolis-Hastings의 서로 다른 상태 사이의 전이밀도는 $k(y\mid x)=q(y\mid x)\alpha(x,y)$ 이다.
+
+따라서
+
+$$
+\begin{aligned}
+p(x)k(y\mid x)
+&=p(x)q(y\mid x)
+\min\left\{
+1,
+\frac{p(y)q(x\mid y)}
+{p(x)q(y\mid x)}
+\right\}\\
+&=\min\left\{
+p(x)q(y\mid x),
+p(y)q(x\mid y)
+\right\}.
+\end{aligned}
+$$
+
+마찬가지로
+
+$$
+p(y)k(x\mid y)
+= \min\left\{
+p(y)q(x\mid y),
+p(x)q(y\mid x)
+\right\}
+$$
+
+이므로 $p(x)k(y\mid x)=p(y)k(x\mid y)$ 이다.
+
+후보를 거절하여 현재 상태에 머무르는 확률까지 포함한 전체 전이커널 역시 상세균형조건을 만족한다.
+
+따라서 전체 전이커널을 적분하면 $\int_\Omega p(dx)K(x,dy)=p(dy)$ 가 성립한다.
+
+즉, 그렇게 설계한 마르코프 연쇄의 정상분포는 처음부터 우리가 목표로 설정한 분포이다.
+
+다만 상세균형조건만으로 임의의 초기상태에서의 수렴까지 보장되는 것은 아니다. 별도의 에르고딕성 조건이 필요하다.
+
+7. 베이즈 추론에서의 최종 결과
+
+MCMC를 이용하여 다음 연쇄를 생성했다고 하자. $\theta^{(1)},\theta^{(2)},\ldots,\theta^{(N)}$
+
+목표분포는 $p(\theta)=\pi(\theta\mid\mathbf x)$ 이다.
+
+그러면 사후기댓값 $E[\Theta\mid\mathbf x] = \int_\Omega\theta\pi(\theta\mid\mathbf x)\,d\theta$ 을
+
+$$
+\boxed{
+\hat\theta_B\approx\frac1N\sum_{i=1}^N\theta^{(i)}
+}
+$$
+
+로 근사할 수 있다.
+
+마찬가지로 사후확률은
+
+$$
+P(\Theta\in A\mid\mathbf x)
+\approx
+\frac1N\sum_{i=1}^N\mathbf1_A(\theta^{(i)})
+$$
+
+로 계산한다.
+
+결국 MCMC는 베이즈 정리 자체를 근사하는 알고리즘이 아니라, **베이즈 정리로 정의된 사후분포에 대한 적분을 근사하기 위한 알고리즘**이다.
+
+8. 주요 MCMC 알고리즘
+
+| 알고리즘 | 표본 생성 방식 |
+|---|---|
+| Metropolis | 대칭적인 제안분포와 수락·거절 |
+| Metropolis-Hastings | 일반적인 제안분포와 수락·거절 |
+| Gibbs Sampling | 각 변수의 완전조건부분포에서 순차적으로 추출 |
+| Hamiltonian Monte Carlo | 로그밀도의 기울기와 해밀턴 역학 이용 |
+| NUTS | HMC의 궤적 길이를 자동으로 결정 |
+
+MCMC를 이론적으로 공부하려면 다음 네 가지가 핵심이다.
+
+- Monte Carlo 적분과 대수의 법칙
+- 마르코프 연쇄의 정상분포 및 수렴성
+- 상세균형조건과 가역성
+- 마르코프 연쇄의 에르고딕 정리 및 중심극한정리
+
+이 네 가지를 이해하면 MCMC가 단순한 난수 생성 알고리즘이 아니라, 확률과정론을 이용한 수치적분 방법이라는 사실을 이해할 수 있다.
+
+
 ### 11.11.3 놀람·불확실성·엔트로피(Surprise, Uncertainty, and Entropy)
 * 놀람(surprisal): 사건 $x$의 정보량
     
