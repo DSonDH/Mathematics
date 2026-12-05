@@ -1,419 +1,515 @@
-# 함수의 정의
-(by Dirichlet)
+# 함수 (Function)
 
-함수란 다음 조건을 만족하는 관계 $f:X\to Y$ 를 말한다.
+## 1. 함수의 정의
 
-- $\forall x\in X,\ \exists y\in Y$ such that $(x,y)\in f$
-- If $(x,y_1)\in f$ and $(x,y_2)\in f$ then $y_1=y_2$
+두 집합 $X,Y$ 사이의 함수(function) 또는 사상(map, mapping) $f:X\to Y$는 $X$의 각 원소에 $Y$의 원소를 정확히 하나 대응시키는 관계이다.
 
-즉, 각 $x\in X$에 대해 오직 하나의 $y\in Y$가 대응된다.  
-보통 $(x,y)\in f$를 $y=f(x)$로 쓴다.
+엄밀하게는 정의역 $X$, 공역 $Y$ 및 함수의 그래프 $\Gamma_f\subseteq X\times Y$를 지정하며, 그래프는 다음 조건을 만족한다.
 
-# 함수의 구성요소
-- $y=f(x)$일 때, $y$: $x$의 상(image)
-- $x$: $y$의 원상(preimage)
-- $X$: 정의역(domain), $\mathrm{Dom}(f)$
-- $Y$: 공역(codomain)
-- $\{f(x)\mid x\in X\}$: 치역(range), $\mathrm{Rng}(f)$
+1. 존재성: $\forall x\in X,\ \exists y\in Y,\ ((x,y)\in\Gamma_f)$이다.
+2. 유일성: $\forall x\in X,\ \forall y_1,y_2\in Y,\ (((x,y_1)\in\Gamma_f\land(x,y_2)\in\Gamma_f)\to y_1=y_2)$이다.
 
-**함수식이 같아도, domain이 다르면 다른함수임!**
+두 조건을 하나로 표현하면 다음과 같다.
 
-참고: 제한과 확대  
-$f:X\to Y$에서 $A\subset X$이면 제한함수(restriction)는
+$$\forall x\in X,\ \exists!y\in Y,\ ((x,y)\in\Gamma_f).$$
+
+이 유일한 $y$를 $f(x)$라고 표기한다. 따라서
+
+$$\Gamma_f=\{(x,f(x))\mid x\in X\}.$$
+
+$f:X\to Y$는 정의역과 공역을 지정하는 표기이며, $x\mapsto f(x)$는 원소의 대응을 나타내는 표기이다. 함수와 그래프를 동일시하는 집합론적 관례도 있으나, 여기서는 공역을 명시적으로 보존하기 위해 함수와 그래프를 구분한다.
+
+함수의 정의는 서로 다른 두 입력이 같은 출력에 대응하는 것을 금지하지 않으며, 공역의 모든 원소가 출력으로 등장할 것을 요구하지도 않는다. 이 두 조건은 각각 단사성과 전사성에 해당한다.
+
+### 함수의 구성요소
+
+| 용어 | 영어 | 정의 |
+|---|---|---|
+| 정의역 | Domain | $X$ |
+| 공역 | Codomain | $Y$ |
+| 함수값, 상 | Function value, image | $f(x)$ |
+| 치역 | Range, image | $f(X)=\{f(x)\mid x\in X\}$ |
+| 그래프 | Graph | $\Gamma_f=\{(x,f(x))\mid x\in X\}$ |
+| 역상, 원상 | Preimage, inverse image | $\{x\in X\mid f(x)\in B\}$ ($B\subseteq Y$) |
+
+원소 $y\in Y$에 대응하는 입력은 존재하지 않거나 여러 개 존재할 수 있다. 따라서 원상을 일반적으로 하나의 원소가 아닌 집합으로 취급한다.
+
+### 함수의 동일성
+
+두 함수 $f:X\to Y$와 $g:X'\to Y'$가 동일할 필요충분조건은 $X=X'$, $Y=Y'$이고 모든 $x\in X$에 대해 $f(x)=g(x)$인 것이다.
+
+예를 들어 $f:\mathbb R\to\mathbb R$, $f(x)=x^2$와 $g:\mathbb R\to[0,\infty)$, $g(x)=x^2$는 함수식과 그래프가 동일하지만 공역이 다르다. 따라서 $f$는 전사가 아니지만 $g$는 전사이다.
+
+### 제한과 확장 (Restriction and extension)
+
+- 제한: 기존 함수에서 일부 입력만 사용하도록 정의역을 좁히는 것
+- 확장: 기존 함수의 대응을 유지하면서 정의역을 넓히는 것
+
+$A\subseteq X$에 대한 제한함수는
+
+$$f|_A:A\to Y,\qquad x\mapsto f(x)$$
+
+이며, 그래프는 $\Gamma_{f|_A}=\Gamma_f\cap(A\times Y)$이다. $g=f|_A$이면 $f$는 $g$의 확장(extension)이다. 또한 $f(X)\subseteq B\subseteq Y$이면 공역을 $B$로 축소한 함수 $X\to B$를 정의할 수 있다(corestriction).
+
+## 2. 단사·전사·전단사
+
+함수 $f:X\to Y$에 대하여 다음과 같이 정의한다.
+
+| 성질 | 영어 | 필요충분조건 |
+|---|---|---|
+| 단사 | Injection, injective, one-to-one | $\forall x_1,x_2\in X,\ (f(x_1)=f(x_2)\to x_1=x_2)$ |
+| 전사 | Surjection, surjective, onto | $\forall y\in Y,\ \exists x\in X,\ (f(x)=y)$ |
+| 전단사 | Bijection, bijective | 단사이면서 전사이다. |
+
+전사성은 $f(X)=Y$와 동치이다. 단사성은 서로 다른 입력의 출력이 서로 다르다는 조건과 동치이다. 전단사성은 다음과 같이 표현할 수 있다.
+
+$$\forall y\in Y,\ \exists!x\in X,\ (f(x)=y).$$
+
+전단사가 존재한다는 관계를 $X\sim Y$ 또는 $|X|=|Y|$로 표기한다. $\sim$은 두 집합 사이의 등기수 관계이며 특정 함수 자체의 표준 기호는 아니다. 또한 into는 일반적으로 공역 안으로 대응한다는 의미이므로 단사의 동의어로 사용하지 않는다.
+
+예를 들어 $f:\mathbb R\to\mathbb R$, $f(x)=x^2$는 단사도 전사도 아니다. 정의역을 $[0,\infty)$로 제한하면 단사가 되고, 공역까지 $[0,\infty)$로 변경하면 전단사가 된다.
+
+## 3. 여러 가지 함수
+
+### 항등함수와 상수함수
+
+- 항등함수(identity function): $\operatorname{id}_X:X\to X$, $x\mapsto x$이다. 그래프는 항등관계 $\Delta_X$이다.
+- 상수함수(constant function): 어떤 $y_0\in Y$에 대해 모든 $x\in X$에서 $f(x)=y_0$인 함수이다.
+- 포함사상(inclusion map): $A\subseteq X$일 때 $\iota:A\hookrightarrow X$, $a\mapsto a$이다. $\iota=\operatorname{id}_X|_A$이며 단사이다.
+
+### 지시함수 (Indicator function, characteristic function)
+
+부분집합 $A\subseteq X$의 지시함수는
+
+$$\mathbf 1_A:X\to\{0,1\},\qquad\mathbf 1_A(x)=\begin{cases}1&x\in A,\\0&x\notin A.\end{cases}$$
+
+이다. 특성함수(characteristic function) 또는 $\chi_A$라고도 표기하지만, 확률론에서 특성함수는 확률변수의 푸리에 변환을 뜻하기도 하므로 지시함수라는 용어가 혼동을 줄인다.
+
+### 선택함수 (Choice function)
+
+첨수족 $(A_i)_{i\in I}$에 대해 선택함수는
+
+$$c:I\to\bigcup_{i\in I}A_i,\qquad\forall i\in I,\ (c(i)\in A_i)$$
+
+를 만족하는 함수이다. 즉, 첨수곱 $\prod_{i\in I}A_i$의 원소이다. 첨수 없는 집합족 $\mathcal F$의 경우 $c:\mathcal F\to\bigcup\mathcal F$와 $c(A)\in A$로 표현한다.
+
+모든 성분집합이 비공집합인 임의의 첨수족에 대해 선택함수의 존재를 보장하는 명제가 선택공리이다. 유한한 족에서는 선택공리 없이도 가능하다.
+
+예를 들어 $I=\{1,2\}$, $A_1=\{a,b\}$, $A_2=\{b,c\}$라 하자. $c(1)=a$, $c(2)=c$로 정한 함수 $c:I\to A_1\cup A_2$는 각 $i$에 대해 $c(i)\in A_i$이므로 선택함수이다. 반면 $d(1)=a$, $d(2)=a$로 정한 함수도 $I\to A_1\cup A_2$이지만, $d(2)=a\notin A_2$이므로 선택함수가 아니다.
+
+
+
+### 단조함수 (Monotone function)
+
+순서집합 $(X,\le_X)$, $(Y,\le_Y)$ 사이의 함수에 대해 다음을 정의한다.
+
+| 성질 | 영어 | 조건 (모든 $x_1,x_2\in X$) |
+|---|---|---|
+| 비감소 (순서보존) | Non-decreasing, order-preserving | $x_1\le_X x_2\to f(x_1)\le_Y f(x_2)$ |
+| 비증가 (순서반전) | Non-increasing, order-reversing | $x_1\le_X x_2\to f(x_2)\le_Y f(x_1)$ |
+| 엄격히 증가 | Strictly increasing | $x_1<_X x_2\to f(x_1)<_Y f(x_2)$ |
+| 엄격히 감소 | Strictly decreasing | $x_1<_X x_2\to f(x_2)<_Y f(x_1)$ |
+
+증가함수(increasing function)의 엄격성에 관한 용어 관례는 문헌마다 다르므로 비감소와 엄격히 증가를 명시적으로 구분한다. 실수함수에서는 비감소 또는 비증가인 함수를 단조함수라 한다.
+
+정의역이 전순서이면 엄격히 증가하거나 감소하는 함수는 단사이다. 서로 다른 두 입력 중 하나는 반드시 다른 하나보다 엄격히 작으므로 함수값도 다르기 때문이다. 일반 부분순서에서는 비교 불가능한 입력들이 존재하므로 이 결론은 성립하지 않을 수 있다. 예를 들어 서로 다른 두 원소가 비교 불가능한 집합에서 상수함수는 엄격한 순서보존 조건을 공허하게 만족한다.
+
+## 4. 합성함수 (Composition of functions)
+
+$f:X\to Y$, $g:Y\to Z$가 주어지면 합성함수는
+
+$$g\circ f:X\to Z,\qquad(g\circ f)(x)=g(f(x))$$
+
+로 정의한다. 관계의 합성과 동일한 순서를 사용하며, $\Gamma_{g\circ f}=\Gamma_g\circ\Gamma_f$이다.
+
+### 합성의 대수적 성질
+
+- 결합법칙: $h:Z\to W$에 대해 $h\circ(g\circ f)=(h\circ g)\circ f$이다. 양변을 $x$에 적용하면 모두 $h(g(f(x)))$이다.
+- 항등원 성질: $f\circ\operatorname{id}_X=\operatorname{id}_Y\circ f=f$이다.
+- 비가환성: 일반적으로 $g\circ f=f\circ g$는 성립하지 않는다. 두 합성의 정의역과 공역이 모두 맞는 경우에도 성립하지 않을 수 있다. 예를 들어 실수함수 $f(x)=x+1$, $g(x)=2x$에 대해 $(g\circ f)(x)=2x+2$, $(f\circ g)(x)=2x+1$이다.
+
+### 합성과 단사·전사
+
+**정리 1.** $f:X\to Y$, $g:Y\to Z$에 대해 다음 명제들이 성립한다.
+
+1. $f,g$가 모두 단사이면 $g\circ f$도 단사이다.
+2. $g\circ f$가 단사이면 $f$는 단사이다.
+3. $f,g$가 모두 전사이면 $g\circ f$도 전사이다.
+4. $g\circ f$가 전사이면 $g$는 전사이다.
+
+증명:
+
+1. $(g\circ f)(x_1)=(g\circ f)(x_2)$이면 $g$의 단사성으로 $f(x_1)=f(x_2)$이고, $f$의 단사성으로 $x_1=x_2$이다.
+2. $f(x_1)=f(x_2)$이면 $g(f(x_1))=g(f(x_2))$이다. 따라서 $g\circ f$의 단사성에 의해 $x_1=x_2$이다.
+3. 임의의 $z\in Z$에 대해 $g$의 전사성으로 $g(y)=z$인 $y\in Y$가 존재하고, $f$의 전사성으로 $f(x)=y$인 $x\in X$가 존재한다. 따라서 $(g\circ f)(x)=z$이다.
+4. 임의의 $z\in Z$에 대해 합성의 전사성으로 $g(f(x))=z$인 $x\in X$가 존재한다. $y=f(x)\in Y$이면 $g(y)=z$이므로 $g$는 전사이다.
+
+합성함수가 전단사이면 $f$는 단사이고 $g$는 전사이지만, 두 함수가 모두 전단사라는 결론은 성립하지 않는다. 예를 들어 $X=Z=\{0\}$, $Y=\{0,1\}$이고 $f(0)=0$, $g(0)=g(1)=0$이면 $g\circ f=\operatorname{id}_X$이지만 $f$는 전사가 아니고 $g$는 단사가 아니다.
+
+보다 정확히, $g\circ f$가 단사일 필요충분조건은 $f$가 단사이고 $g|_{f(X)}$가 단사라는 것이다. $g\circ f$가 전사일 필요충분조건은 $g(f(X))=Z$이다.
+
+## 5. 역함수와 역관계 (Inverse functions and relations)
+
+함수의 역관계는 그래프의 순서쌍을 교환한 집합이다.
+
+$$\Gamma_f^{-1}=\{(y,x)\in Y\times X\mid f(x)=y\}.$$
+
+이 관계가 정의역 $Y$, 공역 $X$인 함수의 그래프가 되면 그 함수를 역함수(inverse function)라 하고 $f^{-1}:Y\to X$로 표기한다.
+
+**정리 2.** 함수 $f:X\to Y$가 역함수를 가질 필요충분조건은 전단사라는 것이다.
+
+증명 ($\Rightarrow$): 역함수의 정의역은 $Y$이므로 모든 $y\in Y$에 대해 $f(x)=y$인 $x\in X$가 존재한다. 따라서 $f$는 전사이다. 또한 $f(x_1)=f(x_2)=y$라면 역함수의 유일성 조건에 의해 $x_1=x_2$이다. 따라서 단사이다.
+
+증명 ($\Leftarrow$): $f$가 전사이면 각 $y\in Y$에 대응하는 입력 $x$가 적어도 하나 존재하며, 단사이면 그 입력은 유일하다. 따라서 $f^{-1}(y)=x$로 정의하면 함수가 된다. 이때
+
+$$f^{-1}(y)=x\Leftrightarrow f(x)=y.$$
+
+다음 항등식이 성립한다.
+
+$$f^{-1}\circ f=\operatorname{id}_X,\qquad f\circ f^{-1}=\operatorname{id}_Y.$$
+
+단사함수는 공역을 치역 $f(X)$로 축소하면 전단사가 되므로 $f(X)\to X$인 역함수를 갖는다.
+
+### 합성함수의 역함수
+
+$f:X\to Y$, $g:Y\to Z$가 모두 전단사이면 $g\circ f$도 전단사이고
+
+$$(g\circ f)^{-1}=f^{-1}\circ g^{-1}$$
+
+이다. 이는 역관계의 합성법칙으로부터 따르며, 직접 합성해 양방향 항등함수임을 보여도 된다.
+
+### 왼쪽 역함수와 오른쪽 역함수
+
+함수 $f:X\to Y$에 대해 다음 조건을 정의한다.
+
+- 왼쪽 역함수(left inverse): $h:Y\to X$이고 $h\circ f=\operatorname{id}_X$이다. 존재하면 $f$는 단사이다.
+- 오른쪽 역함수(right inverse): $k:Y\to X$이고 $f\circ k=\operatorname{id}_Y$이다. 존재하면 $f$는 전사이다.
+
+이는 정리 1에서 항등함수가 단사와 전사라는 사실을 이용해 증명할 수 있다.
+
+역으로 단사함수는 $X\ne\varnothing$이면 왼쪽 역함수를 갖는다. 치역에서는 유일한 원상을 대응시키고 치역 밖에서는 고정된 $x_0\in X$를 대응시키면 된다. $X=\varnothing$, $Y\ne\varnothing$일 때는 단사이지만 왼쪽 역함수가 존재하지 않는다.
+
+전사함수는 각 $y\in Y$에 대해 원상에서 하나씩 원소를 선택할 수 있다면 오른쪽 역함수를 갖는다. 모든 전사함수가 오른쪽 역함수를 갖는다는 일반적인 명제는 ZF에서 선택공리와 동치이다.
+
+왼쪽과 오른쪽 역함수가 모두 존재하면 $h=h\circ(f\circ k)=(h\circ f)\circ k=k$이다. 이때 $f$는 전단사이며 두 함수는 역함수와 일치한다.
+
+### 취소법칙 (Cancellation laws)
+
+- $f$가 단사이면 적절한 함수 $u,v$에 대해 $f\circ u=f\circ v\Rightarrow u=v$이다(왼쪽 취소).
+- $f$가 전사이면 적절한 함수 $u,v$에 대해 $u\circ f=v\circ f\Rightarrow u=v$이다(오른쪽 취소).
+
+모든 적절한 $u,v$에 대해 위 조건이 성립한다면 각각 단사, 전사이다. 왼쪽·오른쪽 역함수의 존재와 취소법칙은 구분되는 개념이다.
+
+## 6. 부분집합의 상과 역상 (Direct image and inverse image)
+
+$f:X\to Y$, $A\subseteq X$, $B\subseteq Y$에 대해 다음을 정의한다.
+
+$$\begin{aligned}
+f(A)&=\{y\in Y\mid\exists x\in A,\ (f(x)=y)\}\\
+&=\{f(x)\mid x\in A\},\\
+f^{-1}(B)&=\{x\in X\mid f(x)\in B\}.
+\end{aligned}$$
+
+상은 입력집합의 원소들이 만들어 내는 출력집합이고, 역상은 지정된 출력집합으로 보내지는 입력들의 집합이다. 역상은 $f$가 단사나 전사가 아니더라도 항상 정의된다. $f^{-1}$라는 기호를 공유하지만 역함수와 역상 연산은 다른 개념이다.
+
+엄밀히는 다음과 같이 멱집합 사이의 두 함수를 유도한다.
+
+$$\begin{aligned}
+f_*:\mathcal P(X)&\to\mathcal P(Y),\quad A\mapsto f(A),\\
+f^*:\mathcal P(Y)&\to\mathcal P(X),\quad B\mapsto f^{-1}(B).
+\end{aligned}$$
+
+이를 각각 직접상 사상(direct image map)과 역상 사상(inverse image map)이라 한다. 일반적인 집합함수(set function)는 집합을 입력으로 받는 함수를 뜻하며 이 두 연산에 한정되지 않는다. 예를 들어 측도(measure)나 확률측도도 집합함수이다.
+
+### 기본 성질
+
+$$\begin{aligned}
+f(\varnothing)&=\varnothing, & f(\{x\})&=\{f(x)\},\\
+f(X)&\subseteq Y, & f^{-1}(Y)&=X,\\
+f^{-1}(\varnothing)&=\varnothing.&&
+\end{aligned}$$
+
+예를 들어 $y\in f(\{x\})\Leftrightarrow\exists t\in\{x\},\ (y=f(t))\Leftrightarrow y=f(x)$이므로 $f(\{x\})=\{f(x)\}$이다.
+
+상과 역상 연산은 포함관계에 대해 단조적이다.
+
+$$\begin{aligned}
+A_1\subseteq A_2&\Rightarrow f(A_1)\subseteq f(A_2),\\
+B_1\subseteq B_2&\Rightarrow f^{-1}(B_1)\subseteq f^{-1}(B_2).
+\end{aligned}$$
+
+이는 원래 함수 $f$가 순서에 대해 단조함수라는 조건과 무관하게 항상 성립한다.
+
+### 상과 역상의 합성
+
+**정리 3.** 모든 $A\subseteq X$와 $B\subseteq Y$에 대해
+
+$$A\subseteq f^{-1}(f(A)),\qquad f(f^{-1}(B))=B\cap f(X)\subseteq B.$$
+
+증명: $x\in A$이면 $f(x)\in f(A)$이므로 $x\in f^{-1}(f(A))$이다.  
+또한 임의의 $y\in Y$에 대해
 
 $$
-f|_A=\{(x,y)\in f\mid x\in A\}
+\begin{aligned}
+y\in f(f^{-1}(B))
+&\Leftrightarrow\exists x\in f^{-1}(B),\ f(x)=y\\
+&\Leftrightarrow\exists x\in X,\ (x\in f^{-1}(B)\land f(x)=y)\\
+&\Leftrightarrow\exists x\in X,\ (f(x)\in B\land f(x)=y)\\
+&\Leftrightarrow\exists x\in X,\ (y\in B\land f(x)=y)\\
+&\Leftrightarrow y\in B\land(\exists x\in X,\ f(x)=y)\\
+&\Leftrightarrow y\in B\land y\in f(X)\\
+&\Leftrightarrow y\in B\cap f(X).
+\end{aligned}
 $$
 
-만약 $g=f|_A$이면 $f$는 $g$의 확대함수(extension)이다.
+**정리 4.** 단사성과 전사성은 다음 조건들로 특징지어진다.
 
-# 함수의 성질
-함수 $f:X\to Y$에 대해
+$$\begin{aligned}
+f\text{가 단사}&\Leftrightarrow\forall A\subseteq X,\ (f^{-1}(f(A))=A),\\
+f\text{가 전사}&\Leftrightarrow\forall B\subseteq Y,\ (f(f^{-1}(B))=B).
+\end{aligned}$$
 
-- 전사(surjective, onto): $\mathrm{Rng}(f)=Y$
-- 단사(injective, into): $x_1,x_2\in X,\ f(x_1)=f(x_2)\Rightarrow x_1=x_2$
-- 전단사(bijective): 전사이면서 단사인 함수(일대일 대응).
-  - 전단사를 ~로 표기함; $f: X \sim \mathbb{N}$
+단사성 증명: $f$가 단사이고 $x\in f^{-1}(f(A))$이면 어떤 $a\in A$에 대해 $f(x)=f(a)$이다. 단사성에 의해 $x=a\in A$이므로 반대 포함관계도 성립한다. 역으로 모든 $A$에 대해 등호가 성립한다면, $f(x_1)=f(x_2)$일 때 $x_1\in f^{-1}(f(\{x_2\}))=\{x_2\}$이므로 $x_1=x_2$이다.
 
-# 여러 가지 함수
+전사성 증명: $f$가 전사이면 $f(X)=Y$이므로 정리 3의 항등식에서 $f(f^{-1}(B))=B$이다. 역으로 모든 $B$에 대해 등호가 성립하면 $B=Y$를 택하여 $f(X)=f(f^{-1}(Y))=Y$를 얻는다.
 
-(1) 고등학교 교육과정 내 함수들
+여기서 모든 부분집합에 대한 전칭조건은 필수적이다. 하나의 고정된 $A$ 또는 $B$에서 등호가 성립한다고 단사성이나 전사성을 결론낼 수 없다. 예를 들어 $A=\varnothing$과 $B=\varnothing$에서는 항상 등호가 성립한다.
 
-- 항등함수(identity function): $\forall x\in X,\ f(x)=x$인 함수. $I_X$로 표기하기도 함
-- 상수함수(constant function): $\exists y_0\in Y$ s.t. $\forall x\in X,\ f(x)=y_0$
-- 역함수(inverse function): 전단사 $f:X\to Y$에 대해 $f^{-1}:Y\to X$가 존재하며 $f^{-1}(y)=x\iff f(x)=y$
+### 상–역상 사이의 수반 관계
 
-- 단조함수(monotone function): 정의역과 공역이 순서집합일 때, 정의역의 순서를 보존하거나 반전하는 함수.
-  - 증가함수(increasing function, non-decreasing): $x_1\le x_2\Rightarrow f(x_1)\le f(x_2)$.
-    - 엄격히 증가(strictly increasing): $x_1<x_2\Rightarrow f(x_1)<f(x_2)$.
-  - 감소함수(decreasing function, non-increasing): $x_1\le x_2\Rightarrow f(x_1)\ge f(x_2)$.
-    - 엄격히 감소(strictly decreasing): $x_1<x_2\Rightarrow f(x_1)>f(x_2)$.
-  - 증가함수 또는 감소함수를 모두 단조함수라고 부르며, 엄격히 증가(감소)하면 반드시 단사이다.
+모든 $A\subseteq X$, $B\subseteq Y$에 대해 다음이 성립한다.
 
-- 합성함수(composite): $f:X\to Y,\ g:Y\to Z$에 대해 $(g\circ f)(x)=g(f(x))$
-    - 합성함수의 성질들
-        - $g\circ f \neq f\circ g$
-        - 결합법칙(associativity): $h\circ(g\circ f)=(h\circ g)\circ f$ (정의역·공역이 맞는 경우).
+$$f(A)\subseteq B\Leftrightarrow A\subseteq f^{-1}(B).$$
 
-        - 항등원: $I_X:X\to X$에 대해 $f\circ I_X=I_Y\circ f=f$
-        - $f^{-1}\circ f = I_X$
-        - 합성과 합집합·교집합
-            - $(g\circ f)\big(\bigcup_\alpha A_\alpha\big)=\bigcup_\alpha (g\circ f)(A_\alpha)$
-            - $(g\circ f)^{-1}\big(\bigcup_\alpha C_\alpha\big)=\bigcup_\alpha (g\circ f)^{-1}(C_\alpha)$, 그리고 교집합에 대해서도 전반적으로 전치가 성립함(원상은 교집합에 대해 포함 관계가 일반적으로 성립).
+양변 모두 $\forall x\in A,\ (f(x)\in B)$와 동치이기 때문이다. 이를 포함순서 위의 수반 관계(adjunction)라 하며 $f_*\dashv f^*$로 표기한다.
 
-        - 단사·전사 관련 성질
-            - 만약 $f,g$가 모두 단사이면 $g\circ f$도 단사.
-            - $g\circ f$가 단사이면 반드시 $f$는 단사(하지만 $g$는 아닐 수도 있음).
-            - 만약 $f,g$가 모두 전사이면 $g\circ f$도 전사.
-            - $g\circ f$가 전사이면 반드시 $g$는 전사(하지만 $f$는 아닐 수도 있음).
-            - 따라서 $g\circ f$가 전단사이면 $f$는 단사, $g$는 전사이다(양쪽이 전단사가 되려면 둘 다 전단사여야 함).
+## 7. 집합연산과 상·역상
 
-        - 역함수와의 관계
-            - 만약 $f,g$가 전단사(즉 각각 역함수를 가짐)이면 $g\circ f$도 전단사이고
+첨수족 $(A_i)_{i\in I}$의 각 $A_i\subseteq X$, $(B_i)_{i\in I}$의 각 $B_i\subseteq Y$라고 하자. 빈 교집합은 각각 기준 집합 $X,Y$로 정의한다.
 
-                $$
-                (g\circ f)^{-1}=f^{-1}\circ g^{-1}.
-                $$
+### 상 연산의 성질
 
-        - 치환·취소 관점
-            - 왼쪽 취소성: 어떤 $h$가 있어 $h\circ f=I$이면 $f$는 단사(왼쪽 역함수 존재).
-            - 오른쪽 취소성: 어떤 $k$가 있어 $f\circ k=I$이면 $f$는 전사(오른쪽 역함수 존재).
-- 
+$$\begin{aligned}
+f\left(\bigcup_{i\in I}A_i\right)&=\bigcup_{i\in I}f(A_i),\\
+f\left(\bigcap_{i\in I}A_i\right)&\subseteq\bigcap_{i\in I}f(A_i),\\
+f(A_1\setminus A_2)&\supseteq f(A_1)\setminus f(A_2).
+\end{aligned}$$
 
-(2) 고등학교 교육과정 외 함수들
-
-- 포함함수(inclusion): $i_A:A\to X$, $\forall x\in A,\ i_A(x)=x$
-  - 항등함수의 축소된 함수. $I_x|A$
-- 특성함수(characteristic function): $\chi_A:X\to\{0,1\}$로
-
+첫 번째 식의 증명: 임의의 $y\in Y$ 에 대해
 $$
-\chi_A(x)=\begin{cases}1,&x\in A\\0,&x\notin A\end{cases}
+\begin{aligned}
+y\in f\left(\bigcup_{i\in I}A_i\right)
+&\Leftrightarrow
+\exists x\in\bigcup_{i\in I}A_i,\ (y=f(x))\\
+&\Leftrightarrow
+\exists x\in X,\ \left(x\in\bigcup_{i\in I}A_i\land y=f(x)\right)\\
+&\Leftrightarrow
+\exists x\in X,\ \left((\exists i\in I,\ x\in A_i)\land y=f(x)\right)\\
+&\Leftrightarrow
+\exists x\in X,\ \exists i\in I,\ (x\in A_i\land y=f(x))\\
+&\Leftrightarrow
+\exists i\in I,\ \exists x\in X,\ (x\in A_i\land y=f(x))\\
+&\Leftrightarrow
+\exists i\in I,\ \exists x\in A_i,\ (y=f(x))\\
+&\Leftrightarrow
+\exists i\in I,\ (y\in f(A_i))\\
+&\Leftrightarrow
+y\in\bigcup_{i\in I}f(A_i).
+\end{aligned}
 $$
 
-- 선택함수(selection function): $X\neq\varnothing$인 집합의 부분집합족 $\{A_i\}$에 대해 각 $A_i$에서 하나씩 원소를 선택하는 함수 $f:\{A_i\}\to X$ (즉 $f(A_i)\in A_i$).
-![alt text](image-1.png) 
+두 번째 식의 증명: 모든 $j\in I$에 대해 $\bigcap_{i\in I}A_i\subseteq A_j$이고 상 연산의 단조성으로 $f(\bigcap_i A_i)\subseteq f(A_j)$이다. 따라서 우변의 교집합에 포함된다. $I=\varnothing$인 경우에도 $f(X)\subseteq Y$이다.
 
-# 주요 정리
-
-- **함수 $f$에 대해 역함수 $f^{-1}$가 존재하면 $f$는 전단사이다**
-1. 전사 증명
+임의의 $y\in Y$에 대해
 
 $$
-f^{-1} \text{ 존재} 
-\Rightarrow \forall y \in Y,\ \exists x \in X \text{ s.t. } (y,x) \in f^{-1} \\
-\Rightarrow \forall y \in Y,\ \exists x \in X \text{ s.t. } (x,y) \in f \\
-\Rightarrow \forall y \in Y,\ y \in \mathrm{Rng}(f) \\
-\Rightarrow Y \subseteq \mathrm{Rng}(f) \\
-\Rightarrow Y = \mathrm{Rng}(f) \quad (\because \mathrm{Rng}(f) \subseteq Y)
-$$    
-
-2. 단사 증명 
-
-$$
-f(x_1) = f(x_2) = y \\
-\Rightarrow (x_1, y) \in f \ \land\ (x_2, y) \in f \\
-\Rightarrow (y, x_1) \in f^{-1} \ \land\ (y, x_2) \in f^{-1} \\
-\Rightarrow x_1 = x_2
-$$
-
-- **$g\circ f$가 단사이면 $f$는 단사이다.**  
-
-  증명: 함수 $f : X \to Y$, $g : Y \to Z$라 하고, 임의의 $x_1, x_2 \in X$에 대하여 $f(x_1) = f(x_2)$ 라 하자.
-  
-  $$\Rightarrow g(f(x_1)) = g(f(x_2)) \\ \Rightarrow(g \circ f)(x_1) = (g \circ f)(x_2)$$
-
-  그런데 $(g \circ f)$가 단사이므로 $x_1 = x_2$
-
-- **$g\circ f$가 전사이면 $g$는 전사이다.**  
-
-  증명: $(g \circ f)$가 전사라고 하자.  
-  
-  $$ \forall z \in Z,\ \exists x \in X \text{ s.t. } (g \circ f)(x) = z\\
-  \Rightarrow \forall z \in Z,\ \exists x \in X \text{ s.t. } g(f(x)) = z$$
-
-  이때 $f(x) \in Y$이므로, 
-
-  $$\forall z \in Z,\ \exists y = f(x) \in Y \text{ s.t. } g(y) = z$$
-
-  따라서, $g$ 는 전사이다.
-    
-- **정수집합 $\mathbb{Z}$와 자연수집합 $\mathbb{N}$ 사이에는 일대일 대응이 존재한다.**
-
-  증명: 함수 $f : \mathbb{Z} \to \mathbb{N}$이 다음과 같이 정의되어 있다.
-  
-  $$ 
-  f(x) =
-  \begin{cases} 2x + 1, & x \ge 0 \\ -2x, & x < 0 \end{cases} 
-  $$
-
-  **Step1: $f$는 단사임을 증명**  
-
-  임의의 $x_1, x_2 \in \mathbb{Z}$에 대하여 $f(x_1)=f(x_2)$라고 하자.  
-
-  (Case 1) $x_1, x_2 \ge 0$일 때 
-  
-  $$
-  f(x_1) = f(x_2) \Rightarrow 2x_1 + 1 = 2x_2 + 1 \Rightarrow x_1 = x_2
-  $$
-
-  (Case 2) $x_1, x_2 < 0$일 때  
-  
-  $$
-  f(x_1) = f(x_2) \Rightarrow -2x_1 = -2x_2 \Rightarrow x_1 = x_2
-  $$
-
-  **Step2: $f$는 전사임을 증명**  
-
-  양의 **홀수 집합**을 $\mathbb{N}_o$, 양의 **짝수 집합**을 $\mathbb{N}_e$라 하자. 즉, $\mathbb{N} = \mathbb{N}_o \cup \mathbb{N}_e$  
-  (Case 1) 홀수
-
-  $$
-  \forall 2n + 1 \in \mathbb{N}_o,\ \exists n \in \mathbb{Z}\ \text{s.t.}\ f(n) = 2n + 1
-  $$
-  
-  (Case 2) 짝수
-  
-  $$
-  \forall 2m \in \mathbb{N}_e,\ \exists m \in \mathbb{Z}\ \text{s.t.}\ f(m) = -2m
-  $$
-
-
-# 집합의 함수 (Set Function)
-(1) 정의  
-함수 $f:X\to Y$에서 $A\subset X,\ B\subset Y$에 대해 다음이 성립한다.
-- 상(image): $f(A)=\{f(x)\in Y\mid x\in A\}$
-- 역상 (preimage, inverse image, 원상이라고도 함): $f^{-1}(B)=\{x\in X\mid f(x)\in B\}$
-![alt text](image-2.png)  
-* A와 B의 역상은 같다는 보장은 일반적으론 없음.  
-
-(2) 여러 가지 정리
-함수 $f: X \to Y$에서 $A \subset X$이고 $B \subset Y$일 때 다음 네가지가 성립한다.
-1. $f(\varnothing)=\varnothing$
-2. $\forall x\in X,\ f(\{x\})=\{f(x)\}$
-- ${x}$는 $X$의 원소 $x$를 포함하는 집합이므로, $f(\{x\})$는 $\{f(x)\}$와 같다.
-- 증명: $f(\{x\})=\{f(x)\}$는 $f(\{x\})\subseteq \{f(x)\}$와 $\{f(x)\}\subseteq f(\{x\})$가 모두 성립함을 보이는 것과 같다.  
-  1. $f(\{x\})\subseteq \{f(x)\}$
-
-  $$
-  \forall y \in f(\{x\}),\ \exists x' \in \{x\} \text{ s.t. } y = f(x') \\
-  \Rightarrow \forall y \in f(\{x\}),\ y = f(x) \\
-  \Rightarrow f(\{x\}) \subseteq \{f(x)\}
-  $$
-
-  2. $\{f(x)\}\subseteq f(\{x\})$
-
-  $$
-  f(x) \in f(\{x\}) \Rightarrow \{f(x)\} \subseteq f(\{x\})
-  $$
-
-3. $f^{-1}(f(A))=A\iff f$는 단사.  
-- (⇒) 방향 증명 : ($f^{-1}(f(A)) = A$ 이면 $f$가 단사
-
-    임의의 $x_1,x_2\in X$에 대해 $f(x_1)=f(x_2)$라고 하자. 이때
-
-    $$f(x_1)\in f(\{x_2\})$$
-
-    이므로
-
-    $$x_1\in f^{-1}(f(\{x_2\})).$$
-
-    가정에 따라 $f^{-1}(f(\{x_2\})) = \{x_2\}$이므로, $x_1\in\{x_2\}$이다.
-    따라서 $x_1=x_2$이고, $f$는 단사이다.
-
-  - (⇐) 방향 증명 : $f$가 단사이면 $f^{-1}(f(A)) = A$  
-    1. $f^{-1}(f(A)) \subseteq A$  
-    
-    $$
-    \forall x \in f^{-1}(f(A)),\ f(x) \in f(A) \\
-    \Rightarrow \exists x' \in A \text{ s.t. } f(x) = f(x') \\
-    \Rightarrow x = x' \quad (\because f \text{ 단사}) \\
-    \Rightarrow x \in A
-    $$
-    
-    2. $f^{-1}(f(A)) \supseteq A$
-    
-    $$
-    \forall x \in A,\ f(x) \in f(A) \\
-    \Rightarrow x \in f^{-1}(f(A)) \text{.}
-    $$
-    
-    - 따라서
-    
-    $$
-    f^{-1}(f(A)) \subseteq A \ \text{and}\ A \subseteq f^{-1}(f(A))
-    \Rightarrow f^{-1}(f(A)) = A \blacksquare
-    $$
-
-4. $f(f^{-1}(B))=B\iff f$는 전사.  
-  증명 
-  - (⇒) 방향: $f(f^{-1}(B)) = B \Rightarrow f$는 전사  
-  $Y = f(f^{-1}(Y)) = Y$이므로 모든 $y \in Y$에 대해 
-
-$$\exists x \in X \text{ s.t. } f(x) = y$$
-
-  즉 $f$는 전사
-
-  - (⇐) 방향: $f$가 전사이면 $f(f^{-1}(B)) = B$
-
-  i) $f(f^{-1}(B)) \subseteq B$
-
-  $$
-  \forall y \in f(f^{-1}(B)),\ 
-  \exists x \in f^{-1}(B)\ \text{s.t. } f(x)=y \\
-  \Rightarrow f(x)=y \text{ 이고 } f(x)\in B \\
-  \Rightarrow y \in B \\
-  \therefore f(f^{-1}(B)) \subseteq B
-  $$
-  
-  ii) $f(f^{-1}(B)) \supseteq B$
-  
-  $$
-  \forall y \in B,\ \exists x \in f^{-1}(B)\ \text{s.t. } f(x)=y \\
-  \Rightarrow f(x) \in f(f^{-1}(B)) \\
-  \Rightarrow y \in f(f^{-1}(B)) \\
-  \therefore f(f^{-1}(B)) \supseteq B
-  $$
-
-## 부분집합족에 대한 성질
-$f:X\to Y$이고 $\{A_\alpha \mid \alpha\in I \}$를 $X$의 부분집합족이면 다음 세가지가 성립한다:
-
-1. 
-
-$$f\big(\bigcup_{\alpha\in I}A_\alpha\big)=\bigcup_{\alpha\in I}f(A_\alpha)$$
-
->**증명**
->
->$$
->\begin{aligned}
->y &\in f\Big(\bigcup_{\alpha\in I}A_\alpha\Big) \\
->&\Leftrightarrow \exists x \in \bigcup_{\alpha\in I}A_\alpha \text{ s.t. } y = f(x) \\
->&\Leftrightarrow \exists \alpha \in I,\ x \in A_\alpha \land y = f(x) \\
->&\Leftrightarrow \exists \alpha \in I,\ f(x) \in f(A_\alpha) \\
->&\Leftrightarrow \exists \alpha \in I,\ y \in f(A_\alpha) \\
->&\Leftrightarrow y \in \bigcup_{\alpha\in I} f(A_\alpha)
->\end{aligned}
->$$
-
-2. 
-
-$$f\big(\bigcap_{\alpha\in I}A_\alpha\big)\subseteq\bigcap_{\alpha\in I}f(A_\alpha)$$
-
->**증명**
->
->$$
->\begin{aligned}
->&\forall \alpha \in I,\ \bigcap_{\alpha\in I} A_\alpha \subseteq A_\alpha \\
->&\therefore f\Big(\bigcap_{\alpha\in I} A_\alpha\Big) \subseteq f(A_\alpha) \text{ (함수의 단조성(monotonicity))}\\
->&\therefore f\Big(\bigcap_{\alpha\in I} A_\alpha\Big) \subseteq \bigcap_{\alpha\in I} f(A_\alpha) \text{ (모든 alpha에 대해 위 포함이 참이므로)}
->\end{aligned}
->$$
-
-3. 만약 $f$가 단사이면 등호가 성립한다:
-
-$$
-f\Big(\bigcap_{\alpha\in I}A_\alpha\Big)=\bigcap_{\alpha\in I}f(A_\alpha)
+\begin{aligned}
+y\in f\left(\bigcap_{i\in I}A_i\right)
+&\Leftrightarrow
+\exists x\in\bigcap_{i\in I}A_i,\ (y=f(x))\\
+&\Leftrightarrow
+\exists x\in X,\ \left(x\in\bigcap_{i\in I}A_i\land y=f(x)\right)\\
+&\Leftrightarrow
+\exists x\in X,\ \left((\forall i\in I,\ x\in A_i)\land y=f(x)\right)\\
+&\Rightarrow
+\exists x\in X,\ \forall i\in I,\ (x\in A_i\land y=f(x))\\
+&\Rightarrow
+\forall i\in I,\ \exists x\in X,\ (x\in A_i\land y=f(x))\\
+&\Leftrightarrow
+\forall i\in I,\ \exists x\in A_i,\ (y=f(x))\\
+&\Leftrightarrow
+\forall i\in I,\ (y\in f(A_i))\\
+&\Leftrightarrow
+y\in\bigcap_{i\in I}f(A_i).
+\end{aligned}
 $$
 
->**증명**
->
->$$
->y \in \bigcap_{\alpha\in I} f(A_\alpha) \Leftrightarrow \forall \alpha \in I,\ y \in f(A_\alpha) \\
->\Leftrightarrow \forall \alpha \in I,\ \exists x_\alpha \in A_\alpha\ \text{s.t. } y = f(x_\alpha)
->$$
->
->단사성이므로
->
->$$
->f(x_\alpha) = f(x_\beta) \Rightarrow x_\alpha = x_\beta
->$$
->
->따라서
->
->$$
->x_\alpha = x_\beta = x_0 \quad (\forall \alpha,\beta \in I)
->$$
->
->즉,
->
->$$
->\exists x_0 \in \bigcap_{\alpha\in I} A_\alpha
->\quad\text{이고}\quad
->y = f(x_0)
->$$
->
->따라서
->
->$$
->y \in f\Big(\bigcap_{\alpha\in I}A_\alpha\Big)
->$$
+세 번째 식의 증명: $y\in f(A_1)\setminus f(A_2)$라면 $f(x)=y$인 $x\in A_1$가 존재한다. $y\notin f(A_2)$이므로 $x\notin A_2$이다. 따라서 $x\in A_1\setminus A_2$이며 $y\in f(A_1\setminus A_2)$이다.
 
-
-## 추가정리: f(A₁ - A₂)와 f(A₁) - f(A₂)의 관계
-함수 $f: X \to Y$에서 $A_1, A_2 \subset X$일 때 다음이 성립한다:
-
-$$f(A_1 - A_2) \supseteq f(A_1) - f(A_2)$$
-
-**증명** 
- 
-$$y \in f(A_1) - f(A_2) \Leftrightarrow y \in f(A_1) \land y \notin f(A_2) \\
-\Leftrightarrow \exists x_1 \in A_1 \text{ s.t. } y = f(x_1) \land \forall x_2 \in A_2, f(x_2) \neq y$$
-
-$x_1 \in A_1$이고 모든 $x_2 \in A_2$에 대해 $f(x_1) \neq f(x_2)$이므로 $x_1 \notin A_2$
-
-따라서 $x_1 \in A_1 - A_2$이고 $y = f(x_1)$이므로
-
-$$y \in f(A_1 - A_2)$$
-
-**$f$가 단사이면 등호가 성립한다:**
-
-$$f(A_1 - A_2) = f(A_1) - f(A_2)$$
-
-**증명**
-
-위의 포함관계는 항상 성립한다. 반대 방향을 보이자.
-
-$$y \in f(A_1 - A_2)\\
-\Leftrightarrow \exists x \in A_1 - A_2 \text{ s.t. } y = f(x)\\
-\Leftrightarrow \exists x \in A_1, x \notin A_2 \text{ s.t. } y = f(x)$$
-
-$x \in A_1$이므로 $y \in f(A_1)$이다. $x \notin A_2$인데 $f$가 단사이므로, $y = f(x) \in f(A_2)$이면 $x \in A_2$여야 한다. 이는 모순이므로 $y \notin f(A_2)$
-
-따라서 $y \in f(A_1) - f(A_2)$ $\blacksquare$
-
-## 추가
-임의의 실수함수 $g$에서 $\forall A, B \subseteq \mathbb{R}$,  
-- $g(A\cap B) \subseteq g(A) \cap g(B)$
-- $g(A\cup B) = g(A) \cup g(B)$
-
-
-# 연습문제
-
-1. $X=\{1,2,3,4\}$일 때, $X$에서 $X$로의
-     - 항등함수의 개수
-     - 상수함수의 개수
-     - 전단사 함수의 개수
-     를 구하시오.
-
-2. $f:\mathbb{R}\to\mathbb{R}$이
+임의의 $y\in Y$에 대해
 
 $$
-f(x)=\begin{cases}
-x^2-5,& x\ge 1,\\
-3-2x,& x<1
-\end{cases}
+\begin{aligned}
+y\in f(A_1)\setminus f(A_2)
+&\Leftrightarrow y\in f(A_1)\land y\notin f(A_2)\\
+&\Leftrightarrow
+(\exists x\in A_1,\ y=f(x))
+\land
+\neg(\exists z\in A_2,\ y=f(z))\\
+&\Leftrightarrow
+(\exists x\in A_1,\ y=f(x))
+\land
+(\forall z\in A_2,\ y\neq f(z))\\
+&\Leftrightarrow
+\exists x\in A_1,\ \left(y=f(x)\land
+\forall z\in A_2,\ y\neq f(z)\right)\\
+&\Leftrightarrow
+\exists x\in A_1,\ \left(y=f(x)\land
+\forall z\in A_2,\ f(x)\neq f(z)\right)\\
+&\Rightarrow
+\exists x\in A_1,\ \left(y=f(x)\land
+\forall z\in A_2,\ x\neq z\right)\\
+&\Leftrightarrow
+\exists x\in A_1,\ (y=f(x)\land x\notin A_2)\\
+&\Leftrightarrow
+\exists x\in A_1\setminus A_2,\ (y=f(x))\\
+&\Leftrightarrow
+y\in f(A_1\setminus A_2).
+\end{aligned}
 $$
 
-일 때
-     - $f(\{-5,2,4\})$
-     - $f^{-1}(\{-1,3,7\})$
-     를 구하시오.
+### 단사성과 교집합·차집합의 보존
 
-3. $f:X\to Y$, $A\subseteq X$, $B\subseteq Y$일 때 다음 중 성립하지 않는 예를 제시하시오.
-     - $B\neq\varnothing \Rightarrow f^{-1}(B)\neq\varnothing$
-     - $f(X)=Y$
-     - $f^{-1}(f(A))=A$
-     - $f(f^{-1}(B))=B$
-     - $f(A\cap B)=f(A)\cap f(B)$
-     - $f(A)-f(B)=f(A-B)$
+**정리 5.** $f$가 단사이고 $I\ne\varnothing$이면
 
-4. 양의 짝수 집합 $\mathbb{N_e}$와 자연수 집합 $\mathbb{N}$ 사이의 일대일 대응이 존재함을 증명하시오.
+$$f\left(\bigcap_{i\in I}A_i\right)=\bigcap_{i\in I}f(A_i).$$
+
+증명: 우변에 속하는 $y$를 택하고 $i_0\in I$를 하나 고른다. $y\in f(A_{i_0})$이므로 $f(x_0)=y$인 $x_0\in A_{i_0}$가 존재한다. 임의의 $i\in I$에 대해 $y\in f(A_i)$이므로 $f(x)=y$인 $x\in A_i$가 존재한다. 단사성에 의해 $x=x_0$이므로 $x_0\in A_i$이다. 따라서 $x_0\in\bigcap_i A_i$이고 $y\in f(\bigcap_i A_i)$이다. 반대 포함관계는 항상 성립하므로 등호를 얻는다. 이 증명에는 선택공리가 필요하지 않다.
+
+$I=\varnothing$인 경우는 $f(X)=Y$와 동치이므로 단사성만으로는 충분하지 않다.
+
+**정리 6.** $f$가 단사이면
+
+$$f(A_1\setminus A_2)=f(A_1)\setminus f(A_2).$$
+
+증명: $y\in f(A_1\setminus A_2)$이면 $f(x)=y$인 $x\in A_1\setminus A_2$가 존재한다. 따라서 $y\in f(A_1)$이다. 만약 $y\in f(A_2)$라면 $f(t)=y$인 $t\in A_2$가 존재한다. 단사성에 의해 $t=x$이므로 $x\in A_2$라는 모순이 생긴다. 따라서 $y\notin f(A_2)$이다. 반대 포함관계는 항상 성립한다.
+
+역으로 모든 두 부분집합에 대해 교집합의 등호가 성립하거나, 모든 두 부분집합에 대해 차집합의 등호가 성립한다면 $f$는 단사이다. $x_1\ne x_2$인데 $f(x_1)=f(x_2)$인 경우 $A_1=\{x_1\}$, $A_2=\{x_2\}$를 택하면 두 등호 모두 성립하지 않기 때문이다.
+
+### 역상 연산의 성질
+
+역상은 단사성이나 전사성에 대한 추가 조건 없이 모든 합집합과 교집합, 차집합, 여집합을 보존한다.
+
+$$\begin{aligned}
+f^{-1}\left(\bigcup_{i\in I}B_i\right)&=\bigcup_{i\in I}f^{-1}(B_i),\\
+f^{-1}\left(\bigcap_{i\in I}B_i\right)&=\bigcap_{i\in I}f^{-1}(B_i),\\
+f^{-1}(B_1\setminus B_2)&=f^{-1}(B_1)\setminus f^{-1}(B_2),\\
+f^{-1}(Y\setminus B)&=X\setminus f^{-1}(B).
+\end{aligned}$$
+
+교집합의 증명:
+
+$$\begin{aligned}
+x\in f^{-1}\left(\bigcap_{i\in I}B_i\right)
+&\Leftrightarrow f(x)\in\bigcap_{i\in I}B_i\\
+&\Leftrightarrow\forall i\in I,\ (f(x)\in B_i)\\
+&\Leftrightarrow\forall i\in I,\ (x\in f^{-1}(B_i))\\
+&\Leftrightarrow x\in\bigcap_{i\in I}f^{-1}(B_i).
+\end{aligned}$$
+
+나머지 식은 각각 존재기호, 논리곱과 부정, 부정의 정의를 사용하여 같은 방식으로 증명한다. 빈 첨수족에서도 $f^{-1}(\varnothing)=\varnothing$, $f^{-1}(Y)=X$이므로 성립한다.
+
+### 합성함수의 상과 역상
+
+$g:Y\to Z$에 대해 $A\subseteq X$, $C\subseteq Z$이면
+
+$$\begin{aligned}
+(g\circ f)(A)&=g(f(A)),\\
+(g\circ f)^{-1}(C)&=f^{-1}(g^{-1}(C)).
+\end{aligned}$$
+
+역상 연산의 합성에서는 원래 함수의 합성 순서가 역전된다. 이는 역함수의 존재와 무관하게 성립한다.
+
+### 반례
+
+$X=\{1,2\}$, $Y=\{0,1\}$이고 $f(1)=f(2)=0$, $A_1=\{1\}$, $A_2=\{2\}$라 하면
+
+$$\begin{aligned}
+f(A_1\cap A_2)&=\varnothing\subsetneq\{0\}=f(A_1)\cap f(A_2),\\
+f(A_1\setminus A_2)&=\{0\}\supsetneq\varnothing=f(A_1)\setminus f(A_2).
+\end{aligned}$$
+
+즉 상 연산은 합집합은 항상 보존하지만 교집합과 차집합은 일반적으로 보존하지 않는다.
+
+## 8. 함수와 동치관계
+
+함수 $f:X\to Y$에 의해 다음 동치관계를 정의할 수 있다.
+
+$$x\sim_f x'\Leftrightarrow f(x)=f(x').$$
+
+각 동치류는 같은 함수값에 대응하는 입력들의 집합, 즉 섬유(fiber)이다.
+
+$$[x]_{\sim_f}=f^{-1}(\{f(x)\}).$$
+
+몫집합 $X/{\sim_f}$에서 치역 $f(X)$로 가는 함수 $[x]_{\sim_f}\mapsto f(x)$는 잘 정의된 전단사이다. 이 사실은 함수의 동일한 출력을 갖는 입력들을 하나로 묶으면 치역과 일대일 대응하는 집합을 얻는다는 의미이다.
+
+확률론에서는 확률변수도 가측함수(measurable function)로 정의한다. 확률공간 $(\Omega,\mathcal F,\mathbb P)$에서 실수값 확률변수 $U$의 분포는 보렐집합 $B$에 대해 $\mathbb P_U(B)=\mathbb P(U^{-1}(B))$로 정의한다. 이때 역상 $U^{-1}(B)=\{\omega\in\Omega\mid U(\omega)\in B\}$은 역함수의 존재를 요구하지 않는다.
+
+## 9. 전단사와 기수 (Bijection and cardinality)
+
+이 절에서는 $\mathbb N=\{1,2,3,\ldots\}$로 정의한다.
+
+**정리 7.** $|\mathbb Z|=|\mathbb N|$이다.
+
+증명: 다음 함수 $f:\mathbb Z\to\mathbb N$을 정의한다.
+
+$$f(x)=\begin{cases}2x+1&x\ge0,\\-2x&x<0.\end{cases}$$
+
+단사성: $f(x_1)=f(x_2)$라고 가정한다. 두 원소가 모두 음이 아니면 $2x_1+1=2x_2+1$이므로 $x_1=x_2$이다. 모두 음수이면 $-2x_1=-2x_2$이므로 $x_1=x_2$이다. 한 원소만 음수이면 한 함수값은 짝수이고 다른 함수값은 홀수이므로 같을 수 없다. 따라서 단사이다.
+
+전사성: 모든 $n\in\mathbb N$은 홀수 또는 짝수이다. 홀수 $n=2k+1$ ($k\ge0$)이면 $f(k)=n$이고, 짝수 $n=2k$ ($k\ge1$)이면 $f(-k)=n$이다. 따라서 전사이다.
+
+그러므로 $f$는 전단사이며 $|\mathbb Z|=|\mathbb N|=\aleph_0$이다. 역함수는
+
+$$f^{-1}(n)=\begin{cases}(n-1)/2&n\text{이 홀수},\\-n/2&n\text{이 짝수}.\end{cases}$$
+
+**정리 8.** 양의 짝수 집합 $\mathbb N_e=\{2,4,6,\ldots\}$은 $\mathbb N$과 등기수이다.
+
+증명: $g:\mathbb N\to\mathbb N_e$, $g(n)=2n$의 역함수 $g^{-1}(m)=m/2$가 존재하므로 전단사이다.
+
+## 10. 연습문제
+
+1. $X=\{1,2,3,4\}$에서 $X$로의 항등함수, 상수함수, 전단사 및 전체 함수의 개수를 구한다.
+2. 다음 함수에 대해 $f(\{-5,2,4\})$와 $f^{-1}(\{-1,3,7\})$을 구한다.
+
+   $$f:\mathbb R\to\mathbb R,\qquad f(x)=\begin{cases}x^2-5&x\ge1,\\3-2x&x<1.\end{cases}$$
+
+3. 함수 $f:X\to Y$와 $A,C\subseteq X$, $B\subseteq Y$에 대해 다음 명제가 일반적으로 거짓임을 보이는 반례를 구한다.
+   - $B\ne\varnothing\Rightarrow f^{-1}(B)\ne\varnothing$.
+   - $f(X)=Y$.
+   - $f^{-1}(f(A))=A$.
+   - $f(f^{-1}(B))=B$.
+   - $f(A\cap C)=f(A)\cap f(C)$.
+   - $f(A\setminus C)=f(A)\setminus f(C)$.
+4. 양의 짝수 집합과 자연수 집합 사이의 전단사를 직접 구성한다.
+
+### 풀이 및 정답
+
+1. 항등함수는 $1$개, 상수함수는 $4$개, 전단사는 $4!=24$개이며 전체 함수는 $4^4=256$개이다.
+2. $f(-5)=13$, $f(2)=-1$, $f(4)=11$이므로 $f(\{-5,2,4\})=\{-1,11,13\}$이다. 역상은 각 함수식의 적용 범위를 확인하여 계산한다.
+
+   $$\begin{aligned}
+   f^{-1}(\{-1\})&=\{2\},\\
+   f^{-1}(\{3\})&=\{0,\sqrt8\},\\
+   f^{-1}(\{7\})&=\{-2,\sqrt{12}\}.
+   \end{aligned}$$
+
+   따라서 $f^{-1}(\{-1,3,7\})=\{-2,0,2,\sqrt8,\sqrt{12}\}$이다.
+3. $X=\{1,2\}$, $Y=\{0,1\}$, $f(1)=f(2)=0$, $A=\{1\}$, $C=\{2\}$, $B=\{1\}$로 두면 여섯 명제 모두 성립하지 않는다. 특히 $f(X)=\{0\}$, $f^{-1}(B)=\varnothing$, $f^{-1}(f(A))=X$이고, 교집합 및 차집합의 반례는 7절에서 확인할 수 있다.
+4. 정리 8을 참조한다.
+
+## 참고문헌
+
+- Dan Sloughter, *A Primer of Real Analysis*, [1.2 Functions](https://math.libretexts.org/Bookshelves/Analysis/A_Primer_of_Real_Analysis_%28Sloughter%29/01%3A_Fundamentals/1.02%3A_Functions).
+- Gerardo A. Lafferriere, Beatriz Lafferriere, Nguyen, *Introduction to Mathematical Analysis I*, [1.2 Functions](https://math.libretexts.org/Bookshelves/Analysis/Introduction_to_Mathematical_Analysis_I_%28Lafferriere_Lafferriere_and_Nguyen%29/01%3A_Tools_for_Analysis/1.2%3A_Functions).
+- Alan Doerr and Kenneth Levasseur, *Applied Discrete Structures*, [7.3 Function Composition](https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_%28Doerr_and_Levasseur%29/07%3A_Functions/7.03%3A_Function_Composition).

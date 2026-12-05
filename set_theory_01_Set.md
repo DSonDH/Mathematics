@@ -1,109 +1,356 @@
-항진인 조건문 p -> q를 논리적 함의라 하고, p=>q로 나타내며 p는 q의 충분조건, q는 p의 필요조건이라 한다.  
-항진인 쌍조건문은 두 명제의 동치(iff)로, $p\leftrightarrow q$ 또는 $p\Leftrightarrow q$로 쓰며 "$p$와 $q$는 서로의 필요·충분조건"이라 한다.
+# 명제논리와 집합론 (Propositional Logic and Set Theory)
 
-$p\to q$는 논리식으로 $\neg p\lor q$와 같다.
+## 1. 명제논리 (Propositional logic)
 
-# 집합 (Set)
-Set: 원소(element)라 불리는 대상의 모임.
+### 명제와 논리연산
 
-주어진 집합 $A$에 대해 $x$가 $A$의 원소를 기호로 표현하면: $x \in A$  
-원소가 아닌 경우를 기호로 표기하면 $x \notin A$
+명제(proposition)는 참(true) 또는 거짓(false)의 진릿값을 갖는 서술이다. 고전 명제논리에서는 참을 $\top$ 또는 $1$, 거짓을 $\bot$ 또는 $0$으로 나타낸다.
 
-- 합집합: $A\cup B=\{x\mid x\in A\lor x\in B\}$.  
-  - $A$ 또는 $B$ 중 적어도 하나에 속하는 원소들의 집합.  
-  - 예: $A=\{1,2,3\},\;B=\{3,4,5\}$이면 $A\cup B=\{1,2,3,4,5\}$.
+| 연산 | 기호 | 의미 |
+|---|---|---|
+| 부정(negation) | $\neg p$ | $p$가 거짓이다. |
+| 논리곱(conjunction) | $p\land q$ | $p$와 $q$가 모두 참이다. |
+| 논리합(disjunction) | $p\lor q$ | $p$와 $q$ 중 적어도 하나가 참이다. |
+| 조건문(conditional) | $p\to q$ | $p$가 참이고 $q$가 거짓일 때만 거짓이다. |
+| 쌍조건문(biconditional) | $p\leftrightarrow q$ | 두 명제의 진릿값이 같을 때 참이다. |
 
-- 교집합: $A\cap B=\{x\mid x\in A\land x\in B\}$.  
-  - $A$와 $B$ 양쪽 모두에 속하는 원소들의 집합.  
-  - 예: $A=\{1,2,3\},\;B=\{3,4,5\}$이면 $A\cap B=\{3\}$.
+### 논리적 함의와 동치
 
-- 공집합(empty set): 원소가 하나도 없는 집합. 
-  - $\varnothing$ 또는 $\{\}$로 표기. 모든 집합의 부분집합이다.
+- 항진식(tautology): 모든 진릿값 배정에서 참인 논리식이다.
+- 논리적 함의(logical implication): $p\to q$가 항진식일 때 $p$가 $q$를 논리적으로 함의한다고 하며, $p\Rightarrow q$로 표기한다. 이때 $p$는 $q$의 충분조건(sufficient condition), $q$는 $p$의 필요조건(necessary condition)이다.
+- 논리적 동치(logical equivalence): $p\leftrightarrow q$가 항진식일 때 $p\Leftrightarrow q$ 또는 $p\equiv q$로 표기한다. 이때 두 명제는 서로의 필요충분조건(necessary and sufficient condition)이다. 영어로 if and only if(iff)라 한다.
 
-- 서로소(disjoint): $A\cap B=\varnothing$인 두 집합 $A,B$. 
-  - 공통 원소가 없음.
+여기서는 $\to,\leftrightarrow$를 논리식 내부의 연결사로, $\Rightarrow,\Leftrightarrow$를 논리적 함의와 동치를 나타내는 표기로 구분한다. 문헌마다 표기 관례는 다를 수 있다.
 
-- 포함(containment): $A\subseteq B \iff \forall x,\;x\in A\Rightarrow x\in B$. 
-  - "$A$는 $B$에 포함된다."
+$$
+\begin{aligned}
+(p\to q)&\equiv(\neg p\lor q),\\
+(p\leftrightarrow q)&\equiv(p\to q)\land(q\to p),\\
+(p\to q)&\equiv(\neg q\to\neg p).
+\end{aligned}
+$$
 
-- 부분집합(subset): $A\subseteq B$이면 $A$는 $B$의 부분집합.  
-- 진부분집합(proper subset): $A\subsetneq B \iff A\subseteq B$이고 $A\neq B$.
+### 논리연산의 주요 성질
 
-- 속하다(inclusion) vs 포함되다(containment):
-  - $x\in A$는 "$x$가 $A$에 속한다"라고 읽는다.  
-  - $A\subseteq B$는 "$A$가 $B$에 포함된다"라고 읽는다.
+| 법칙 | 논리적 동치 |
+|---|---|
+| 멱등법칙(Idempotent laws) | $p\land p\equiv p$, $p\lor p\equiv p$ |
+| 교환법칙(Commutative laws) | $p\land q\equiv q\land p$, $p\lor q\equiv q\lor p$ |
+| 결합법칙(Associative laws) | $(p\land q)\land r\equiv p\land(q\land r)$, $(p\lor q)\lor r\equiv p\lor(q\lor r)$ |
+| 분배법칙(Distributive laws) | $p\land(q\lor r)\equiv(p\land q)\lor(p\land r)$, $p\lor(q\land r)\equiv(p\lor q)\land(p\lor r)$ |
+| 드모르간 법칙(De Morgan's laws) | $\neg(p\land q)\equiv\neg p\lor\neg q$, $\neg(p\lor q)\equiv\neg p\land\neg q$ |
 
-TODO: 
-여집합  
-드모르간 법칙  
-전칭기호(for all, ...), 존재기호를 잘 다룰 수 있어야 함.
+멱등성은 모든 논리연산의 성질이 아니다. 예를 들어 NOR 연산은 $p\downarrow p\equiv\neg p$이므로 멱등적이지 않다. 위 법칙은 해당 연산의 진리표로 검증할 수 있다.
 
-## 집합족
-- 집합족(family of sets): 집합을 원소로 갖는 집합(예: 멱집합).  
-- 첨수족(indexed family): 각 원소에 첨자(인덱스)가 부여된 집합들의 모임. 
-  - 예를 들어 $A$의 멱집합이 $\mathcal P(A)=\{\varnothing,\{1\},\{2\},\{1,2\}\}$일 때, 원소들에 인덱스를 매겨 $\{B_i\mid i\in I\}$처럼 표현할 수 있다.
+## 2. 집합 (Set)
+
+집합(set)은 서로 구별되는 대상들을 원소(element)로 갖는 수학적 대상이다. 공리적 집합론에서는 집합과 소속관계를 기본 개념으로 다룬다.
+
+- 소속관계(membership): $x\in A$는 $x$가 집합 $A$의 원소임을 뜻한다. $x\notin A$는 그 부정이다.
+- 외연성(extensionality): 두 집합은 정확히 같은 원소를 가질 때 동일하다.
+
+$$A=B\Leftrightarrow\forall x\,(x\in A\leftrightarrow x\in B).$$
+
+집합에서 원소의 나열 순서와 중복은 집합의 동일성에 영향을 주지 않는다. 예를 들어 $\{1,2,2\}=\{2,1\}$이다.
+
+### 전칭기호와 존재기호 (Quantifiers)
+
+$P(x)$는 변수 $x$에 의존하는 술어(predicate)라 하며, 변수를 지정하거나 양화하면 진릿값을 갖는 명제를 얻을 수 있다.
+
+- 전칭기호(universal quantifier) $\forall$: $\forall x\in A\,P(x)$는 모든 $x\in A$에 대해 $P(x)$가 참임을 뜻한다.
+- 존재기호(existential quantifier) $\exists$: $\exists x\in A\,P(x)$는 $P(x)$가 참인 $x\in A$가 적어도 하나 존재함을 뜻한다.
+- 유일존재기호(unique existence quantifier) $\exists!$: $\exists!x\in A\,P(x)$는 그러한 원소가 정확히 하나 존재함을 뜻한다.
+
+제한된 양화는 다음과 같이 표현한다.
+
+$$
+\begin{aligned}
+\forall x\in A\,P(x)&\equiv\forall x\,(x\in A\to P(x)),\\
+\exists x\in A\,P(x)&\equiv\exists x\,(x\in A\land P(x)).
+\end{aligned}
+$$
+
+양화된 명제의 부정은 다음과 같다.
+
+$$
+\begin{aligned}
+\neg(\forall x\in A\,P(x))&\equiv\exists x\in A\,\neg P(x),\\
+\neg(\exists x\in A\,P(x))&\equiv\forall x\in A\,\neg P(x).
+\end{aligned}
+$$
+
+$A=\varnothing$이면 전칭명제는 공허하게 참(vacuously true)이고, 존재명제는 거짓이다. 또한 일반적으로 $\forall x\exists y\,P(x,y)$와 $\exists y\forall x\,P(x,y)$는 동치가 아니다.
+
+### 집합 사이의 관계
+
+- 공집합(empty set): 원소가 없는 유일한 집합이며 $\varnothing$ 또는 $\{\}$로 표기한다.
+- 부분집합(subset), 포함관계(inclusion):
+
+  $$A\subseteq B\Leftrightarrow\forall x\,(x\in A\to x\in B).$$
+
+- 진부분집합(proper subset): $A\subsetneq B\Leftrightarrow(A\subseteq B\land A\ne B)$이다.
+- 서로소(disjoint): $A\cap B=\varnothing$인 두 집합을 서로소라 한다.
+
+소속관계 $\in$과 포함관계 $\subseteq$는 서로 다른 관계이다. 예를 들어 $1\in\{1,2\}$이고 $\{1\}\subseteq\{1,2\}$이다.
+
+모든 집합 $A$에 대해 $\varnothing\subseteq A$이며, 외연성에 의해 다음이 성립한다.
+
+$$A=B\Leftrightarrow(A\subseteq B\land B\subseteq A).$$
+
+### 집합의 기본 연산 (Set operations)
+
+- 합집합(union): $A\cup B=\{x\mid x\in A\lor x\in B\}$이다.
+- 교집합(intersection): $A\cap B=\{x\mid x\in A\land x\in B\}$이다.
+- 차집합(set difference): $A\setminus B=\{x\in A\mid x\notin B\}$이다.
+- 여집합(complement): 전체집합 $U$와 $A\subseteq U$에 대해 $A^c=U\setminus A$이다. 여집합은 기준 집합에 상대적인 개념이다.
+- 멱집합(power set): $\mathcal P(A)=\{B\mid B\subseteq A\}$이다.
+
+예를 들어 $A=\{1,2,3\}$, $B=\{3,4,5\}$이면 $A\cup B=\{1,2,3,4,5\}$, $A\cap B=\{3\}$, $A\setminus B=\{1,2\}$이다. $U=\{1,2,3,4\}$와 $C=\{1,3\}$에 대해 $C^c=\{2,4\}$이다.
+
+### 집합연산의 주요 성질
+
+이 절에서 $A,B,C\subseteq U$라 한다.
+
+| 법칙 | 집합 항등식 |
+|---|---|
+| 멱등법칙 | $A\cup A=A$, $A\cap A=A$ |
+| 교환법칙 | $A\cup B=B\cup A$, $A\cap B=B\cap A$ |
+| 결합법칙 | $(A\cup B)\cup C=A\cup(B\cup C)$, $(A\cap B)\cap C=A\cap(B\cap C)$ |
+| 항등원 성질 | $A\cup\varnothing=A$, $A\cap U=A$ |
+| 흡수원소 성질 | $A\cup U=U$, $A\cap\varnothing=\varnothing$ |
+| 흡수법칙(Absorption laws) | $A\cup(A\cap B)=A$, $A\cap(A\cup B)=A$ |
+| 분배법칙 | $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$, $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$ |
+| 여집합 법칙 | $A\cup A^c=U$, $A\cap A^c=\varnothing$, $(A^c)^c=A$ |
+
+드모르간 법칙은 다음과 같다.
+
+$$
+\begin{aligned}
+(A\cup B)^c&=A^c\cap B^c,\\
+(A\cap B)^c&=A^c\cup B^c.
+\end{aligned}
+$$
+
+증명은 외연성과 명제논리의 드모르간 법칙을 이용한다. 임의의 $x\in U$에 대해
+
+$$
+\begin{aligned}
+x\in(A\cup B)^c
+&\Leftrightarrow\neg(x\in A\lor x\in B)\\
+&\Leftrightarrow x\notin A\land x\notin B\\
+&\Leftrightarrow x\in A^c\cap B^c.
+\end{aligned}
+$$
+
+따라서 $(A\cup B)^c=A^c\cap B^c$이다. 다른 항등식도 동일한 방식으로 증명한다.
+
+## 3. 집합족 (Family of sets)
+
+집합족은 각 원소가 집합인 집합이다. 예를 들어 $\mathcal P(\{1,2\})=\{\varnothing,\{1\},\{2\},\{1,2\}\}$이다.
+
+첨수족(indexed family)은 첨수집합(index set) $I$의 각 $i$에 집합 $A_i$를 대응시킨 족이며, $(A_i)_{i\in I}$로 표기한다. 엄밀히는 $i\mapsto A_i$라는 함수로 이해할 수 있다. 서로 다른 첨수가 같은 집합에 대응할 수도 있다. 따라서 첨수족은 그 상(image)인 집합족 $\{A_i\mid i\in I\}$와 구별한다.
 
 ### 집합족의 연산
-- 합집합: $\displaystyle\bigcup\mathcal F=\{x\mid\exists A\in\mathcal F,\;x\in A\}$.  
-  - 즉, $\mathcal F$에 속한 적어도 하나의 집합이 $x$를 포함하면 $x$는 합집합에 속한다.  
-  - 예: $\mathcal F=\{\{1,2\},\{2,3,4\},\{5\}\}\Rightarrow \bigcup\mathcal F=\{1,2,3,4,5\}$.
 
-- 교집합: $\displaystyle\bigcap\mathcal F=\{x\mid\forall A\in\mathcal F,\;x\in A\}$.  
-  - 즉, $\mathcal F$에 속한 모든 집합에 공통으로 들어있는 원소들의 집합이다.  
-  - 예: $\mathcal F=\{\{1,2,3\},\{2,3,4\},\{2,3,5\}\}\Rightarrow \bigcap\mathcal F=\{2,3\}$.
+집합족 $\mathcal F$의 합집합과, $\mathcal F\ne\varnothing$일 때의 교집합은 다음과 같다.
 
-## 곱집합 (카르테시안 곱, Cartesian product)
-두 집합의 순서쌍들로 이루어진 집합.  
-두 집합 $A,B$에 대해 $A\times B=\{(a,b)\mid a\in A,\;b\in B\}$.
+$$
+\begin{aligned}
+\bigcup\mathcal F&=\{x\mid\exists A\in\mathcal F\,(x\in A)\},\\
+\bigcap\mathcal F&=\{x\mid\forall A\in\mathcal F\,(x\in A)\}.
+\end{aligned}
+$$
 
-  - 예: $A=\{1,2\},\;B=\{a,b\}$이면 $A\times B=\{(1,a),(1,b),(2,a),(2,b)\}$.  
-  - 순서쌍의 표기는 보통 $(a,b)$이며 $(a,b)=(c,d)$는 $a=c$이면서 $b=d$일 때 성립한다.
-  - $R^2$는 흔히 아는 카르테시안 평면좌표계로 위 곱집합 개념으로 표현한 것이다. 
+첨수족 $(A_i)_{i\in I}$에 대해서는 다음과 같이 표기한다.
 
-### 곱집합의 연산
-- 전단성: $A\times\varnothing=\varnothing\times A=\varnothing$.  
-- 교환성(정확히는 자연적인 전단사): $A\times B\cong B\times A$  
-(순서쌍의 성분을 바꾸는 전단사를 통해), 하지만 집합으로서 동치(순서가 다름)는 아니다.
-- 결합성(자연동형): $(A\times B)\times C\cong A\times(B\times C)$  
-(표기상의 차이를 제외하면 동일하게 다룰 수 있다).
-- 분배법칙: 곱집합은 합집합에 대해 분배된다.
-  - $A\times\bigl(B\cup C\bigr)=(A\times B)\cup(A\times C)$.
-  - $A\times\bigl(B\cap C\bigr)=(A\times B)\cap(A\times C)$.
-  - 증명: 양 포함관계를 보이면 된다.
-  
-  $$
-  \begin{aligned}
-  (x, y) &\in A \times (B \cap C) \\
-  &\Leftrightarrow x \in A \land y \in (B \cap C) \\
-  &\Leftrightarrow x \in A \land (y \in B \land y \in C) \\
-  &\Leftrightarrow (x \in A \land y \in B) \land (x \in A \land y \in C) \\
-  &\Leftrightarrow ((x, y) \in A \times B) \land ((x, y) \in A \times C) \\
-  &\Leftrightarrow (x, y) \in (A \times B) \cap (A \times C)
-  \end{aligned}
-  $$
+$$
+\begin{aligned}
+\bigcup_{i\in I}A_i&=\{x\mid\exists i\in I\,(x\in A_i)\},\\
+\bigcap_{i\in I}A_i&=\{x\mid\forall i\in I\,(x\in A_i)\},\qquad I\ne\varnothing.
+\end{aligned}
+$$
 
-- 카디널리티(유한집합): 유한집합이면 $|A\times B|=|A|\cdot|B|$.
+예를 들어 $\mathcal F=\{\{1,2,3\},\{2,3,4\},\{2,3,5\}\}$이면 $\bigcup\mathcal F=\{1,2,3,4,5\}$, $\bigcap\mathcal F=\{2,3\}$이다.
 
-- 사상과 사영: 곱집합에는 사영(projection) 사상들이 있다.
-  - $\pi_1:A\times B\to A,\;\pi_1(a,b)=a$.
-  - $\pi_2:A\times B\to B,\;\pi_2(a,b)=b$.
-  이들은 곱집합의 성질 (예: 범주론적 곱의 보편성)을 기술할 때 중요하다.
+빈 집합족의 합집합은 $\bigcup\varnothing=\varnothing$이다. 교집합은 기준 집합 $U$를 지정한 경우 $\bigcap\varnothing=U$로 정의한다. 기준 집합이 없다면 모든 집합을 원소로 갖는 집합이 존재하지 않으므로 일반적인 집합 교집합으로 정의하지 않는다.
 
-### 첨수된(인덱스) 곱집합
-인덱스 집합 $I$와 각 $i\in I$에 대응되는 집합 $A_i$가 주어지면, 첨수곱(product)은
+### 일반화된 드모르간 법칙
 
-$$\displaystyle\prod_{i\in I} A_i=\{\,f:I\to\bigcup_{i\in I}A_i\mid\forall i\in I,\;f(i)\in A_i\,\}$$
+$A_i\subseteq U$이고 모든 여집합을 $U$에 대해 취하면 다음이 성립한다.
 
-즉, 각 인덱스에 대해 해당 집합의 원소를 하나씩 골라 만든 선택함수들의 집합이다.
+$$
+\left(\bigcup_{i\in I}A_i\right)^c=\bigcap_{i\in I}A_i^c,\qquad
+\left(\bigcap_{i\in I}A_i\right)^c=\bigcup_{i\in I}A_i^c.
+$$
 
-- 유한한 경우($I=\{1,\dots,n\}$)에는 $\prod_{i=1}^n A_i$가 $n$-튜플들의 집합으로 동일하게 정의된다.
-- 무한 곱의 비공집합성: 모든 $A_i$가 공집합이 아님에도 불구하고 $\prod_{i\in I}A_i$가 비공집합임을 보장하려면 선택공리(Axiom of Choice)가 필요할 수 있다. (선택함수의 존재 문제)
-- 예: $\prod_{n\in\mathbb{N}}\{0,1\}$은 이진수열(또는 0/1의 수열)들의 집합이다.
+## 4. 함수와 기수 (Functions and Cardinality)
 
-### 곱집합과 집합족
-- 곱집합은 첨수족의 특별한 연산으로 볼 수 있다. 집합족 $\mathcal F=\{A_i\mid i\in I\}$가 주어지면 그 첨수곱 $\prod_{i\in I}A_i$를 정의할 수 있다.
-  - 곱집합 길어지면 일일히 쓰기 힘드니깐 수식으로 처리한거임.
-- 만약 집합족이 명시적 인덱스 없이 주어졌다면, 임의의 인덱싱(바이젝션)을 택해 첨수족으로 보고 곱을 정의해야 한다. 따라서 "집합족의 곱"은 보통 첨수화(indexing)를 전제한다.
-- 부분집합족과의 관계
-  - 각 성분에 대해 부분집합 관계가 주어지면(즉 $ \forall i, B_i\subseteq A_i$): $\prod_i B_i\subseteq\prod_i A_i$가 성립한다.
-- $\prod_{n\in\mathbb{N}}\{0,1\}$는 모든 0-1 수열의 집합(이진 시퀀스의 집합)이다.
+### 함수와 사상
+
+함수(function) 또는 사상(map, mapping) $f:A\to B$는 정의역(domain) $A$의 각 원소에 공역(codomain) $B$의 원소를 정확히 하나 대응시킨다. $f:A\to B$는 함수의 정의역과 공역을, $a\mapsto f(a)$는 원소의 대응을 나타낸다.
+
+- 단사(injection): $f(a)=f(a')\Rightarrow a=a'$이다.
+- 전사(surjection): $\forall b\in B\,\exists a\in A\,(f(a)=b)$이다.
+- 전단사(bijection): 단사이면서 전사인 함수이다.
+
+### 기수 (Cardinality)
+
+기수는 집합의 크기를 나타내며 $|A|$ 또는 $\operatorname{card}(A)$로 표기한다. 두 집합의 기수가 같다는 것은 그 사이에 전단사가 존재한다는 뜻이다. 이는 집합 자체가 같다는 뜻이 아니다.
+
+$$|A|=|B|\Leftrightarrow\exists\text{ 전단사 }f:A\to B.$$
+
+$|A|\le|B|$는 단사 $A\to B$가 존재한다는 뜻이다. 유한집합의 기수는 원소의 개수이며 $|\varnothing|=0$이다. 자연수 집합의 기수는 $\aleph_0$이다. 칸토어–슈뢰더–베른슈타인 정리에 의해 양방향 단사가 존재하면 두 집합의 기수는 같다.
+
+## 5. 곱집합 (Cartesian product)
+
+### 정의
+
+두 집합 $A,B$의 곱집합은 다음과 같이 정의한다.
+
+$$A\times B=\{(a,b)\mid a\in A\land b\in B\}.$$
+
+순서쌍(ordered pair)은 성분과 그 순서를 구별하는 대상이며, 다음 성질을 만족한다.
+
+$$ (a,b)=(c,d)\Leftrightarrow(a=c\land b=d). $$
+
+예를 들어 $A=\{1,2\}$, $B=\{a,b\}$이면 $A\times B=\{(1,a),(1,b),(2,a),(2,b)\}$이다. $\mathbb R^2=\mathbb R\times\mathbb R$는 실수 순서쌍으로 이루어진 카르테시안 평면을 나타낸다.
+
+### 곱집합의 대수적 성질
+
+- 흡수원소 성질(Absorbing element property): 공집합은 곱집합 연산의 흡수원소이다.
+
+  $$A\times\varnothing=\varnothing\times A=\varnothing.$$
+
+- 교환 동형(Commutativity up to isomorphism): $A\times B\cong B\times A$이다. 교환사상 $\sigma(a,b)=(b,a)$는 전단사이다. 두 곱집합은 일반적으로 동일한 집합이 아니다.
+- 결합 동형(Associativity up to isomorphism): $(A\times B)\times C\cong A\times(B\times C)$이다. 결합사상 $((a,b),c)\mapsto(a,(b,c))$는 전단사이다. 중첩된 순서쌍의 구조가 다르므로 일반적으로 등호를 쓰지 않는다.
+- 항등원에 대응하는 성질: 한 원소 집합 $\{*\}$에 대해 $A\times\{*\}\cong A\cong\{*\}\times A$이다.
+- 단조성(Monotonicity): $A\subseteq A'$이고 $B\subseteq B'$이면 $A\times B\subseteq A'\times B'$이다.
+
+여기서 $\cong$는 집합의 범주에서 동형, 즉 전단사가 존재함을 나타낸다. 위 교환·결합사상은 추가적인 선택 없이 정의되는 표준적인 전단사이다.
+
+### 합집합 및 교집합과의 관계
+
+$$
+\begin{aligned}
+A\times(B\cup C)&=(A\times B)\cup(A\times C),\\
+A\times(B\cap C)&=(A\times B)\cap(A\times C),\\
+A\times(B\setminus C)&=(A\times B)\setminus(A\times C).
+\end{aligned}
+$$
+
+첫 번째 항등식은 논리곱의 논리합에 대한 분배법칙으로부터 성립한다. 두 번째 항등식은 논리곱의 멱등법칙, 교환법칙 및 결합법칙으로부터 성립한다.
+
+**교집합에 대한 항등식의 증명.** 임의의 순서쌍 $(x,y)$에 대하여
+
+$$
+\begin{aligned}
+(x,y)\in A\times(B\cap C)
+&\Leftrightarrow x\in A\land(y\in B\land y\in C)\\
+&\Leftrightarrow (x\in A\land x\in A)\land(y\in B\land y\in C)\\
+&\Leftrightarrow (x\in A\land y\in B)\land(x\in A\land y\in C)\\
+&\Leftrightarrow (x,y)\in A\times B\land(x,y)\in A\times C\\
+&\Leftrightarrow (x,y)\in(A\times B)\cap(A\times C).
+\end{aligned}
+$$
+
+두 번째 동치는 논리곱의 멱등법칙에, 세 번째 동치는 교환법칙과 결합법칙에 따른다. 따라서 양방향 포함관계가 성립하므로 외연성에 의해 두 집합은 같다.
+
+보다 일반적으로 다음 항등식도 성립한다.
+
+$$ (A\times B)\cap(C\times D)=(A\cap C)\times(B\cap D). $$
+
+### 곱집합의 기수
+
+기수의 곱셈(cardinal multiplication)은 곱집합의 기수로 정의한다.
+
+$$|A|\cdot|B|:=|A\times B|.$$
+
+이 정의는 유한집합뿐 아니라 무한집합에도 적용된다. 유한집합에서 $|A|=m$, $|B|=n$이면 $|A\times B|=mn$이다. 교환·결합 전단사에 의해 기수의 곱셈은 정확한 등호의 의미에서 교환법칙과 결합법칙을 만족한다.
+
+### 곱집합 위의 사상 (Maps of Cartesian products)
+
+> 참고  
+>| 한글 | 영어 | 의미 |
+>|---|---|---|
+>| 관계 | Relation | 대상들 사이의 관계 |
+>| 대응 | Correspondence | 한 대상과 다른 대상 사이의 연관 또는 대응관계 |
+>| 함수 | Function | 각 입력에 정확히 하나의 출력을 대응시키는 >관계 |
+>| 사상 | Map, Mapping | 함수와 동일하거나 특정 수학적 구조 사이의 함수를 의미하는 용어 |
+>| 사영 | Projection | 특정 성분을 추출하거나 부분공간으로 보내는 사상 |
+>| 변환 | Transformation | 대상의 상태, 위치 또는 표현을 변화시키는 사상 |
+>| 연산 | Operation | 하나 이상의 원소로부터 새로운 원소를 산출하는 함수 |
+>| 연산자 | Operator | 주로 벡터, 함수 등의 수학적 대상에 작용하는 사상 |
+>| 사상 일반화 | Morphism | 범주론에서 대상 사이의 구조적 관계를 나타내는 화살표 |
+
+**자연사영(Canonical projection, coordinate projection).** 곱집합에서 특정 성분을 추출하는 사영사상이다.
+
+$$
+\begin{aligned}
+\pi_1:A\times B&\to A,\quad(a,b)\mapsto a,\\
+\pi_2:A\times B&\to B,\quad(a,b)\mapsto b.
+\end{aligned}
+$$
+
+$\pi_1$은 $B\ne\varnothing$ 또는 $A=\varnothing$일 때 그리고 그때만 전사이다. $\pi_2$에 대해서는 $A,B$의 역할을 바꾸면 된다. $A,B$가 모두 비공집합이면 $\pi_1$이 단사일 필요충분조건은 $|B|=1$이다.
+
+부분집합 $R\subseteq A\times B$의 사영은 사영사상에 의한 상(image)이다.
+
+$$
+\begin{aligned}
+\pi_1(R)&=\{a\in A\mid\exists b\in B\,((a,b)\in R)\},\\
+\pi_2(R)&=\{b\in B\mid\exists a\in A\,((a,b)\in R)\}.
+\end{aligned}
+$$
+
+이 개념은 이항관계(binary relation)의 정의역과 치역, 확률론의 주변분포 등을 다루는 데 활용된다.
+
+**곱사상(Product map).** $f:A\to C$, $g:B\to D$에 대해
+
+$$f\times g:A\times B\to C\times D,\qquad (a,b)\mapsto(f(a),g(b)).$$
+
+**대각사상(Diagonal map).** $\Delta_A:A\to A\times A$를 $a\mapsto(a,a)$로 정의한다.
+
+### 곱집합의 보편성 (Universal property)
+
+임의의 집합 $X$와 사상 $f:X\to A$, $g:X\to B$가 주어지면 다음 조건을 만족하는 유일한 사상 $h:X\to A\times B$가 존재한다.
+
+$$\pi_1\circ h=f,\qquad\pi_2\circ h=g.$$
+
+구체적으로 $h(x)=(f(x),g(x))$이며, 두 성분이 지정되면 순서쌍이 유일하게 결정되므로 $h$도 유일하다. 이 성질은 곱집합과 자연사영을 함께 특징짓는 성질이며, 범주론에서는 이를 곱(product)의 정의로 일반화한다.
+
+## 6. 첨수곱 (Indexed Cartesian product)
+
+첨수집합 $I$와 첨수족 $(A_i)_{i\in I}$가 주어졌을 때 첨수곱은 다음과 같다.
+
+$$\prod_{i\in I}A_i=\left\{f:I\to\bigcup_{i\in I}A_i\;\middle|\;\forall i\in I\,(f(i)\in A_i)\right\}.$$
+
+즉, 각 첨수 $i$에서 대응하는 집합 $A_i$의 원소를 하나씩 지정하는 함수들의 집합이다. 곱의 각 원소는 $(a_i)_{i\in I}$로도 표기하며 $a_i=f(i)$이다.
+
+- 유한곱: $I=\{1,\ldots,n\}$이면 $\prod_{i=1}^n A_i$는 $n$-튜플의 집합과 자연적으로 전단사이다.
+- 무한곱: $\prod_{n\in\mathbb N}\{0,1\}$은 무한 이진수열의 집합이다. 따라서 그 기수는 $2^{\aleph_0}$이다.
+- 빈곱(empty product): $I=\varnothing$이면 유일한 빈 함수가 존재하므로 $\prod_{i\in\varnothing}A_i=\{\varnothing\}$이며 기수는 $1$이다. 여기서는 함수를 순서쌍들의 집합으로 표현한다.
+- 좌표사영: 각 $j\in I$에 대해 $\pi_j:\prod_{i\in I}A_i\to A_j$를 $\pi_j(f)=f(j)$로 정의한다.
+- 단조성: 같은 첨수집합 위에서 $\forall i\in I\,(B_i\subseteq A_i)$이면 $\prod_{i\in I}B_i\subseteq\prod_{i\in I}A_i$이다.
+
+### 선택공리와 첨수곱
+
+어느 한 성분집합이 공집합이면 첨수곱도 공집합이다. 반대로 모든 성분집합이 비공집합이라는 사실만으로 임의의 첨수곱이 비공집합임을 보장하는 명제는 ZF 집합론에서 선택공리(Axiom of Choice, AC)와 동치이다.
+
+$$\left(\forall i\in I,\ A_i\ne\varnothing\right)\Rightarrow\prod_{i\in I}A_i\ne\varnothing.$$
+
+단, 유한곱이나 명시적인 선택함수를 구성할 수 있는 경우에는 선택공리를 별도로 사용할 필요가 없다.
+
+### 첨수곱과 집합족의 관계
+
+첨수곱은 유한한 곱집합을 임의의 첨수집합으로 일반화한 것이다. 첨수는 반드시 자연수일 필요는 없다. 첨수가 없는 집합족 $\mathcal F$에 대해서는 $I=\mathcal F$, $A_i=i$로 두어 집합 자체를 첨수로 사용할 수 있다.
+
+$$\prod_{A\in\mathcal F}A=\{f:\mathcal F\to\bigcup\mathcal F\mid\forall A\in\mathcal F\,(f(A)\in A)\}.$$
+
+다만 첨수족에서는 같은 집합이 여러 첨수에 등장할 수 있으므로 단순히 집합족으로 바꾸면 곱의 성분 정보가 소실될 수 있다. 예를 들어 $(A_1,A_2)=(\{0,1\},\{0,1\})$의 곱은 원소가 네 개이지만, 상으로 얻은 집합족 $\mathcal F=\{\{0,1\}\}$의 곱은 원소가 두 개이다.
+
+## 참고문헌
+
+- Theodore Sundstrom, *Mathematical Reasoning: Writing and Proof*, [2.2 Logically Equivalent Statements](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Book%3A_Mathematical_Reasoning__Writing_and_Proof_%28Sundstrom%29/02%3A_Logical_Reasoning/2.02%3A_Logically_Equivalent_Statements), [5.3 Properties of Set Operations](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Book%3A_Mathematical_Reasoning__Writing_and_Proof_%28Sundstrom%29/05%3A_Set_Theory/5.03%3A_Properties_of_Set_Operations).
+- Alan Doerr and Kenneth Levasseur, *Applied Discrete Structures*, [3.4 The Laws of Logic](https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Applied_Discrete_Structures_%28Doerr_and_Levasseur%29/03%3A_Logic/3.04%3A_The_Laws_of_Logic).
+- Dana C. Ernst, *An Introduction to Proof via Inquiry-Based Learning*, [3.4 Indexing Sets](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/An_Introduction_to_Proof_via_Inquiry-Based_Learning_%28Ernst%29/03%253A_New_Page/3.04%253A_New_Page).
+- The CRing Project, [§0.3 Various universal constructions](https://math.uchicago.edu/~amathew/CRing.pdf#page=29).
