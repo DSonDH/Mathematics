@@ -4,10 +4,6 @@
 
 TODO: 개념 추가: 제1동형정리, 선형범함수와 쌍대공간, 쌍대기저와 쌍대사상, 계수분해와 계수 표준형
 
-## 전체 학습 순서
-
-[1. 대수구조와 벡터공간](linear_algebra_01_VectorSpaces.md) · [2. 선형사상과 계수](linear_algebra_02_LinearMapsAndRank.md) · [3. 행렬식과 행렬 연산](linear_algebra_03_DeterminantsAndMatrixOperations.md) · [4. 내적과 정사영](linear_algebra_04_InnerProductsAndProjections.md) · [5. 고윳값과 대각화](linear_algebra_05_EigenvaluesAndSpectralTheory.md) · [6. 양정치성과 행렬분해](linear_algebra_06_DefinitenessAndFactorizations.md) · [7. 행렬미적분과 최적화](linear_algebra_07_MatrixCalculusAndOptimization.md) · [8. 통계학과 데이터 분석](linear_algebra_08_StatisticsAndDataAnalysis.md)
-
 ## 2.1. 선형사상 (Linear map)
 
 **정의.** $T:V\to W$가 모든 $u,v\in V$, $a,b\in F$에 대해 $T(au+bv)=aT(u)+bT(v)$를 만족하면 선형사상이다.

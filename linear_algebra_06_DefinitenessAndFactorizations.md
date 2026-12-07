@@ -2,10 +2,6 @@
 
 > **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\operatorname{rank}A$, $\operatorname{Col}(A)=\operatorname{im}A$로 쓴다.
 
-## 전체 학습 순서
-
-[1. 대수구조와 벡터공간](linear_algebra_01_VectorSpaces.md) · [2. 선형사상과 계수](linear_algebra_02_LinearMapsAndRank.md) · [3. 행렬식과 행렬 연산](linear_algebra_03_DeterminantsAndMatrixOperations.md) · [4. 내적과 정사영](linear_algebra_04_InnerProductsAndProjections.md) · [5. 고윳값과 대각화](linear_algebra_05_EigenvaluesAndSpectralTheory.md) · [6. 양정치성과 행렬분해](linear_algebra_06_DefinitenessAndFactorizations.md) · [7. 행렬미적분과 최적화](linear_algebra_07_MatrixCalculusAndOptimization.md) · [8. 통계학과 데이터 분석](linear_algebra_08_StatisticsAndDataAnalysis.md)
-
 TODO: 개념 추가: 쌍선형형식과 반쌍선형형식, Sylvester 관성법칙의 상세 증명, 극분해(Polar decomposition), 행렬의 조건수, Schur 곱 정리
 
 행렬의 분해란 하나의 행렬을 두개 또는 세 개 이상의 단순한 구조를 지닌 행렬들의 곱으로 표현하는 절차를 말한다. 회귀분석에 자주 사용되는 LU분해, Cholesky 분해, QR분해, 특잇값 분해 (singular value decomposition, SVD)가 있다. 이런 행렬의 분해는 행렬의 역행렬을 계산하거나 연립선형방정식을 푸는 데 중요한 역할을 하고, 현대 데이터과학의 핵심인 행렬연산을 빠르게 하기 위해서는 필수적이다.

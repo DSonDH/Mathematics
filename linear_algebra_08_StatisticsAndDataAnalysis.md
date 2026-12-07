@@ -10,12 +10,7 @@ TODO: 통계학 및 인과추론 연구 목적을 고려하면 다음 내용도 
 >- 구조방정식 모형에서 개입과 경로합의 행렬 표현
 >특히 쌍대공간, 수반사상, 정밀도행렬 부분은 향후 선형 구조방정식 모형과 조건부 분산 기반 인과구조 추론을 공부할 때 중요한 이론적 기반이 된다.
 
-
 > **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\operatorname{rank}A$, $\operatorname{Col}(A)=\operatorname{im}A$로 쓴다.
-
-## 전체 학습 순서
-
-[1. 대수구조와 벡터공간](linear_algebra_01_VectorSpaces.md) · [2. 선형사상과 계수](linear_algebra_02_LinearMapsAndRank.md) · [3. 행렬식과 행렬 연산](linear_algebra_03_DeterminantsAndMatrixOperations.md) · [4. 내적과 정사영](linear_algebra_04_InnerProductsAndProjections.md) · [5. 고윳값과 대각화](linear_algebra_05_EigenvaluesAndSpectralTheory.md) · [6. 양정치성과 행렬분해](linear_algebra_06_DefinitenessAndFactorizations.md) · [7. 행렬미적분과 최적화](linear_algebra_07_MatrixCalculusAndOptimization.md) · [8. 통계학과 데이터 분석](linear_algebra_08_StatisticsAndDataAnalysis.md)
 
 ## 8.1. 평균행렬과 중심화행렬
 
