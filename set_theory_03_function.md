@@ -73,9 +73,9 @@ $$\forall y\in Y,\ \exists!x\in X,\ (f(x)=y).$$
 
 ### 항등함수와 상수함수
 
-- 항등함수(identity function): $\operatorname{id}_X:X\to X$, $x\mapsto x$이다. 그래프는 항등관계 $\Delta_X$이다.
+- 항등함수(identity function): $\text{id}_X:X\to X$, $x\mapsto x$이다. 그래프는 항등관계 $\Delta_X$이다.
 - 상수함수(constant function): 어떤 $y_0\in Y$에 대해 모든 $x\in X$에서 $f(x)=y_0$인 함수이다.
-- 포함사상(inclusion map): $A\subseteq X$일 때 $\iota:A\hookrightarrow X$, $a\mapsto a$이다. $\iota=\operatorname{id}_X|_A$이며 단사이다.
+- 포함사상(inclusion map): $A\subseteq X$일 때 $\iota:A\hookrightarrow X$, $a\mapsto a$이다. $\iota=\text{id}_X|_A$이며 단사이다.
 
 ### 지시함수 (Indicator function, characteristic function)
 
@@ -125,7 +125,7 @@ $$g\circ f:X\to Z,\qquad(g\circ f)(x)=g(f(x))$$
 ### 합성의 대수적 성질
 
 - 결합법칙: $h:Z\to W$에 대해 $h\circ(g\circ f)=(h\circ g)\circ f$이다. 양변을 $x$에 적용하면 모두 $h(g(f(x)))$이다.
-- 항등원 성질: $f\circ\operatorname{id}_X=\operatorname{id}_Y\circ f=f$이다.
+- 항등원 성질: $f\circ\text{id}_X=\text{id}_Y\circ f=f$이다.
 - 비가환성: 일반적으로 $g\circ f=f\circ g$는 성립하지 않는다. 두 합성의 정의역과 공역이 모두 맞는 경우에도 성립하지 않을 수 있다. 예를 들어 실수함수 $f(x)=x+1$, $g(x)=2x$에 대해 $(g\circ f)(x)=2x+2$, $(f\circ g)(x)=2x+1$이다.
 
 ### 합성과 단사·전사
@@ -144,7 +144,7 @@ $$g\circ f:X\to Z,\qquad(g\circ f)(x)=g(f(x))$$
 3. 임의의 $z\in Z$에 대해 $g$의 전사성으로 $g(y)=z$인 $y\in Y$가 존재하고, $f$의 전사성으로 $f(x)=y$인 $x\in X$가 존재한다. 따라서 $(g\circ f)(x)=z$이다.
 4. 임의의 $z\in Z$에 대해 합성의 전사성으로 $g(f(x))=z$인 $x\in X$가 존재한다. $y=f(x)\in Y$이면 $g(y)=z$이므로 $g$는 전사이다.
 
-합성함수가 전단사이면 $f$는 단사이고 $g$는 전사이지만, 두 함수가 모두 전단사라는 결론은 성립하지 않는다. 예를 들어 $X=Z=\{0\}$, $Y=\{0,1\}$이고 $f(0)=0$, $g(0)=g(1)=0$이면 $g\circ f=\operatorname{id}_X$이지만 $f$는 전사가 아니고 $g$는 단사가 아니다.
+합성함수가 전단사이면 $f$는 단사이고 $g$는 전사이지만, 두 함수가 모두 전단사라는 결론은 성립하지 않는다. 예를 들어 $X=Z=\{0\}$, $Y=\{0,1\}$이고 $f(0)=0$, $g(0)=g(1)=0$이면 $g\circ f=\text{id}_X$이지만 $f$는 전사가 아니고 $g$는 단사가 아니다.
 
 보다 정확히, $g\circ f$가 단사일 필요충분조건은 $f$가 단사이고 $g|_{f(X)}$가 단사라는 것이다. $g\circ f$가 전사일 필요충분조건은 $g(f(X))=Z$이다.
 
@@ -166,7 +166,7 @@ $$f^{-1}(y)=x\Leftrightarrow f(x)=y.$$
 
 다음 항등식이 성립한다.
 
-$$f^{-1}\circ f=\operatorname{id}_X,\qquad f\circ f^{-1}=\operatorname{id}_Y.$$
+$$f^{-1}\circ f=\text{id}_X,\qquad f\circ f^{-1}=\text{id}_Y.$$
 
 단사함수는 공역을 치역 $f(X)$로 축소하면 전단사가 되므로 $f(X)\to X$인 역함수를 갖는다.
 
@@ -182,8 +182,8 @@ $$(g\circ f)^{-1}=f^{-1}\circ g^{-1}$$
 
 함수 $f:X\to Y$에 대해 다음 조건을 정의한다.
 
-- 왼쪽 역함수(left inverse): $h:Y\to X$이고 $h\circ f=\operatorname{id}_X$이다. 존재하면 $f$는 단사이다.
-- 오른쪽 역함수(right inverse): $k:Y\to X$이고 $f\circ k=\operatorname{id}_Y$이다. 존재하면 $f$는 전사이다.
+- 왼쪽 역함수(left inverse): $h:Y\to X$이고 $h\circ f=\text{id}_X$이다. 존재하면 $f$는 단사이다.
+- 오른쪽 역함수(right inverse): $k:Y\to X$이고 $f\circ k=\text{id}_Y$이다. 존재하면 $f$는 전사이다.
 
 이는 정리 1에서 항등함수가 단사와 전사라는 사실을 이용해 증명할 수 있다.
 

@@ -247,7 +247,7 @@ $$x_0>x_1>x_2>\cdots.$$
 
 순서형(order type)은 순서동형으로 동일시되는 순서구조를 나타낸다. 일반적인 전순서집합도 순서형을 갖지만, 모든 순서형을 순서수로 표현할 수 있는 것은 아니다.
 
-순서수(ordinal number, 서수)는 **정렬집합의 순서형**을 대표하는 수학적 대상이다. 정렬집합 $W$의 순서수를 $\operatorname{otp}(W)$ 또는 $\operatorname{ord}(W)$로 표기한다.
+순서수(ordinal number, 서수)는 **정렬집합의 순서형**을 대표하는 수학적 대상이다. 정렬집합 $W$의 순서수를 $\text{otp}(W)$ 또는 $\text{ord}(W)$로 표기한다.
 
 **정리 2 (순서수 표현정리).** 모든 정렬집합은 유일한 순서수와 순서동형이다. 즉, 어떤 유일한 순서수 $\alpha$가 존재하여 $(W,\le)\cong(\alpha,\le)$이다.
 
@@ -329,7 +329,7 @@ $$F(w)=\{F(v)\mid v<w\}.$$
 
 정렬집합의 처음부터 순서대로 원소를 대응시키는 정렬재귀를 통해 이 정리를 증명할 수 있다. 두 집합의 최소원소를 대응시키고, 이후 각 단계에서 이전에 대응시키지 않은 최소원소를 대응시킨다. 어느 한쪽이 먼저 모두 소진되면 그 집합은 다른 쪽의 진초기절편과 순서동형이다.
 
-$\operatorname{otp}(A)=\alpha$, $\operatorname{otp}(B)=\beta$이면
+$\text{otp}(A)=\alpha$, $\text{otp}(B)=\beta$이면
 
 $$\alpha<\beta\Leftrightarrow A\text{가 }B\text{의 진초기절편과 순서동형이다}.$$
 
@@ -353,7 +353,7 @@ ZFC에서 기수는 초기순서수(initial ordinal)로 표현할 수 있다. �
 
 ### 정의: 순서합 (Ordered sum)
 
-$\operatorname{otp}(A)=\alpha$, $\operatorname{otp}(B)=\beta$인 정렬집합 $A,B$를 생각한다.
+$\text{otp}(A)=\alpha$, $\text{otp}(B)=\beta$인 정렬집합 $A,B$를 생각한다.
 
 두 집합의 서로소 합집합
 
@@ -366,7 +366,7 @@ $$C=(\{0\}\times A)\cup(\{1\}\times B)$$
 
 이렇게 정의한 정렬집합을 순서합이라 하며
 
-$$\alpha+\beta=\operatorname{otp}(C)$$
+$$\alpha+\beta=\text{otp}(C)$$
 
 로 정의한다. 단순한 합집합만으로는 순서수의 합을 정의할 수 없다. 합집합에 부여하는 순서가 핵심이다.
 
@@ -406,7 +406,7 @@ $$1+\omega=\sup_{n<\omega}(1+n)=\omega.$$
 
 ### 정의: 순서곱 (Ordered product)
 
-$\operatorname{otp}(A)=\alpha$, $\operatorname{otp}(B)=\beta$인 정렬집합에 대해 $\alpha\beta$는 **순서형 $\alpha$를 갖는 블록을 순서형 $\beta$에 따라 연결한 순서형**이다.
+$\text{otp}(A)=\alpha$, $\text{otp}(B)=\beta$인 정렬집합에 대해 $\alpha\beta$는 **순서형 $\alpha$를 갖는 블록을 순서형 $\beta$에 따라 연결한 순서형**이다.
 
 이를 $A\times B$에서 다음 순서로 구현할 수 있다.
 
@@ -418,7 +418,7 @@ $$
 
 즉, 두 번째 성분 $b$를 우선 비교하고 같은 블록 안에서는 첫 번째 성분 $a$를 비교한다.
 
-$$\alpha\beta=\operatorname{otp}(A\times B,<_{\mathrm{prod}}).$$
+$$\alpha\beta=\text{otp}(A\times B,<_{\mathrm{prod}}).$$
 
 동일하게 $B\times A$에서 첫 번째 성분을 우선 비교하는 사전식 순서(lexicographic order)를 사용해도 된다. 두 표현은 성분 교환을 통해 순서동형이다. 따라서 $A\times B$인지 $B\times A$인지 자체가 중요한 것이 아니라 어떤 성분을 우선 비교하는지가 중요하다.
 

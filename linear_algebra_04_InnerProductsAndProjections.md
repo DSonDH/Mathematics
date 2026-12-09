@@ -1,6 +1,6 @@
 # 4. 내적공간, 직교분해와 정사영
 
-> **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\operatorname{rank}A$, $\operatorname{Col}(A)=\operatorname{im}A$로 쓴다.
+> **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\text{rank}A$, $\text{Col}(A)=\text{im}A$로 쓴다.
 
 TODO: 개념 추가: 편극 항등식, 유한차원 Riesz 표현정리, 추상 수반사상의 존재성과 유일성
 
@@ -14,13 +14,13 @@ TODO: 개념 추가: 편극 항등식, 유한차원 Riesz 표현정리, 추상 �
 
 **증명.** $u=0$이면 즉시 성립한다. 아니면 $c=\langle u,v\rangle/\|u\|^2$로 놓을 때 $0\le\|v-cu\|^2=\|v\|^2-|\langle u,v\rangle|^2/\|u\|^2$이다. 등호는 $v=cu$일 때 성립한다. $\square$
 
-삼각부등식은 $\|u+v\|^2=\|u\|^2+2\operatorname{Re}\langle u,v\rangle+\|v\|^2\le(\|u\|+\|v\|)^2$에서 얻는다. 모든 노름이 내적에서 유도되는 것은 아니다. 예컨대 $\ell_1$ 노름은 평행사변형 법칙을 만족하지 않는다.
+삼각부등식은 $\|u+v\|^2=\|u\|^2+2\text{Re}\langle u,v\rangle+\|v\|^2\le(\|u\|+\|v\|)^2$에서 얻는다. 모든 노름이 내적에서 유도되는 것은 아니다. 예컨대 $\ell_1$ 노름은 평행사변형 법칙을 만족하지 않는다.
 
 ### 내적의 종류 및 규약
 
 실수 내적은 쌍선형이며 대칭이다. 복소 내적에서는 두 인수 모두 선형일 수 없다. 실제로 만약 두 인수에 모두 선형이라면 $\langle iv,iv\rangle=i^2\langle v,v\rangle=-\|v\|^2<0$이 되어 양의 정부호성에 모순이다. 이 노트는 $\langle u,cv\rangle=c\langle u,v\rangle$, $\langle cu,v\rangle=\bar c\langle u,v\rangle$의 규약을 사용한다. 첫 번째 인수를 선형으로 택하는 수학 교재의 표기와 모두 가능하지만 혼용하면 안 된다.
 
-내적은 표준 내적에 한정되지 않는다. $G=G^*\succ0$이면 $\langle u,v\rangle_G=u^*Gv$가 내적이고 $\|u\|_G=\sqrt{u^*Gu}$가 노름이다. 연속함수 공간에서 $\langle f,g\rangle=\int_a^b\bar f(t)g(t)\,dt$도 내적이다. 이때 연속성과 양의 길이를 가진 구간이라는 가정 덕분에 적분이 0이면 영함수다. 행렬공간의 Frobenius 내적은 $\langle A,B\rangle_F=\operatorname{tr}(A^*B)$이다. 이들도 같은 공리를 만족하므로 Cauchy–Schwarz와 삼각부등식이 성립한다.
+내적은 표준 내적에 한정되지 않는다. $G=G^*\succ0$이면 $\langle u,v\rangle_G=u^*Gv$가 내적이고 $\|u\|_G=\sqrt{u^*Gu}$가 노름이다. 연속함수 공간에서 $\langle f,g\rangle=\int_a^b\bar f(t)g(t)\,dt$도 내적이다. 이때 연속성과 양의 길이를 가진 구간이라는 가정 덕분에 적분이 0이면 영함수다. 행렬공간의 Frobenius 내적은 $\langle A,B\rangle_F=\text{tr}(A^*B)$이다. 이들도 같은 공리를 만족하므로 Cauchy–Schwarz와 삼각부등식이 성립한다.
 
 내적이 주어지면 직교성과 각도를 정의하고, 노름이 주어지면 거리 $d(u,v)=\|u-v\|$를 정의할 수 있다. 역방향은 자동으로 성립하지 않는다. 예를 들어 $\|x\|_1=\sum_i|x_i|$는 노름이지만 $u=e_1,v=e_2$에 대해 $\|u+v\|_1^2+\|u-v\|_1^2=8\ne4=2\|u\|_1^2+2\|v\|_1^2$이므로 내적에서 유도되는 노름이 아니다.
 
@@ -74,7 +74,7 @@ $$w_i=v_i-\sum_{j<i}q_j\langle q_j,v_i\rangle,\qquad q_i=\frac{w_i}{\|w_i\|}.$$
 
 직교 집합의 벡터들은 영벡터를 제외하고 독립이며, 기저인지 여부는 생성 조건까지 확인해야 한다. 예를 들어 $(1,0,0)^T,(0,1,0)^T$는 $\mathbb R^3$에서 정규직교 집합이지만 전체 공간의 기저는 아니다. 단위벡터 기저의 예로 $(1,0)^T,(1,1)^T/\sqrt2$가 있으며 직교 기저이나 정규화되지 않은 예는 $(2,0)^T,(0,3)^T$이다.
 
-직사각행렬 $Q\in F^{m\times n}$에서 $Q^*Q=I_n$은 열들이 정규직교임을 뜻한다. 반대로 $QQ^*=I_m$은 행들이 정규직교임을 뜻한다. 전자는 $n\le m$, 후자는 $m\le n$일 때만 가능하다. 정사각에서는 어느 한쪽이 성립하면 다른 쪽도 성립하고 $Q^{-1}=Q^*$이다. 예를 들어 $Q=(1,0)^T$이면 $Q^*Q=1$이나 $QQ^*=\operatorname{diag}(1,0)$이다.
+직사각행렬 $Q\in F^{m\times n}$에서 $Q^*Q=I_n$은 열들이 정규직교임을 뜻한다. 반대로 $QQ^*=I_m$은 행들이 정규직교임을 뜻한다. 전자는 $n\le m$, 후자는 $m\le n$일 때만 가능하다. 정사각에서는 어느 한쪽이 성립하면 다른 쪽도 성립하고 $Q^{-1}=Q^*$이다. 예를 들어 $Q=(1,0)^T$이면 $Q^*Q=1$이나 $QQ^*=\text{diag}(1,0)$이다.
 
 **Gram–Schmidt의 기하학.** 각 단계에서 이전 정규직교벡터 $q_j$ 방향의 좌표 $\langle q_j,v_i\rangle$를 구해 그 성분을 제거한다. 이후 $w_i$를 단위벡터로 만든다. 제거 과정은 직교성을 만들고 정규화 과정은 노름을 1로 만든다. 이미 독립인 벡터에서 실행하면 한 번도 영벡터가 발생하지 않는다. 입력이 종속이면 특정 단계에서 $w_i=0$이므로 그 단계의 벡터를 제외하여 독립 부분을 추출한다.
 
@@ -129,7 +129,7 @@ $W^\perp$는 부분공간이다. $u,v$가 모든 $w\in W$에 직교하면 $\lang
 ## 4.5. 사영과 정사영
 FIXME: 사영의 정의에서 선형성 조건 누락
 
-**정의.** $P:V\to V$가 $P^2=P$를 만족하면 사영 (projection)이다. $x=Px+(I-P)x$에서 첫 항은 $\operatorname{im}P$, 둘째 항은 $\ker P$이고, 두 공간의 교집합은 영공간이다. 따라서 $V=\operatorname{im}P\oplus\ker P$이다.
+**정의.** $P:V\to V$가 $P^2=P$를 만족하면 사영 (projection)이다. $x=Px+(I-P)x$에서 첫 항은 $\text{im}P$, 둘째 항은 $\ker P$이고, 두 공간의 교집합은 영공간이다. 따라서 $V=\text{im}P\oplus\ker P$이다.
 
 정사영 (orthogonal projection)은 두 공간이 직교하는 경우다. 일반 사영은 정사영일 필요가 없다. 예컨대 $P=\begin{pmatrix}1&1\\0&0\end{pmatrix}$는 멱등이지만 대칭이 아니다.
 
@@ -149,9 +149,9 @@ $$\|x-w\|^2=\|x-P_Wx\|^2+\|P_Wx-w\|^2.$$
 
 ### 멱등행렬 및 여사영의 완전한 성질
 
-$P^2=P$이면 $Px=x$인 벡터들의 집합이 정확히 $\operatorname{im}P$이다. $Px\in\operatorname{im}P$이고 $P(Px)=Px$이므로 한 방향은 즉시 성립하며, $Px=x$이면 $x$가 상에 속한다. 또한 $(I-P)^2=I-P$, $P(I-P)=(I-P)P=0$이다. $\operatorname{im}(I-P)=\ker P$이고 $\ker(I-P)=\operatorname{im}P$이다. 따라서 차원정리로 $r(I-P)=n-r(P)$이다. 이 공식에는 대칭성이 필요하지 않다.
+$P^2=P$이면 $Px=x$인 벡터들의 집합이 정확히 $\text{im}P$이다. $Px\in\text{im}P$이고 $P(Px)=Px$이므로 한 방향은 즉시 성립하며, $Px=x$이면 $x$가 상에 속한다. 또한 $(I-P)^2=I-P$, $P(I-P)=(I-P)P=0$이다. $\text{im}(I-P)=\ker P$이고 $\ker(I-P)=\text{im}P$이다. 따라서 차원정리로 $r(I-P)=n-r(P)$이다. 이 공식에는 대칭성이 필요하지 않다.
 
-모든 양의 정수 $k$에 대해 $P^k=P$이며, $P-I$는 일반적으로 멱등이 아니다. 서로 교환하는 두 멱등행렬 $P,Q$의 곱은 $(PQ)^2=P^2Q^2=PQ$이므로 멱등이다. 둘 다 정사영이고 교환하면 $PQ$도 정사영이며 상은 $\operatorname{im}P\cap\operatorname{im}Q$이다. 왜냐하면 $PQx$는 두 상에 모두 속하고 두 상의 교집합 원소 $w$에 대해서는 $PQw=w$이기 때문이다. 교환하지 않는 경우에는 일반적으로 이 결론이 성립하지 않는다.
+모든 양의 정수 $k$에 대해 $P^k=P$이며, $P-I$는 일반적으로 멱등이 아니다. 서로 교환하는 두 멱등행렬 $P,Q$의 곱은 $(PQ)^2=P^2Q^2=PQ$이므로 멱등이다. 둘 다 정사영이고 교환하면 $PQ$도 정사영이며 상은 $\text{im}P\cap\text{im}Q$이다. 왜냐하면 $PQx$는 두 상에 모두 속하고 두 상의 교집합 원소 $w$에 대해서는 $PQw=w$이기 때문이다. 교환하지 않는 경우에는 일반적으로 이 결론이 성립하지 않는다.
 
 멱영행렬 (nilpotent)은 어떤 양의 정수 $k$에 대해 $A^k=0$인 행렬이다. $A^2=0$은 그 특수한 경우다. $A^2=I$는 대합행렬 (involution)이고, 멱항행렬 (unipotent)은 $A-I$가 멱영인 행렬이다. 이 개념들은 멱등성과 서로 다르다.
 
@@ -159,15 +159,15 @@ $P^2=P$이면 $Px=x$인 벡터들의 집합이 정확히 $\operatorname{im}P$이
 
 ### 정사영의 수치 예제
 
-$W=\operatorname{span}(1,2)^T$이면 단위벡터 $q=(1,2)^T/\sqrt5$를 사용해 $P_W=qq^T=\frac15\begin{pmatrix}1&2\\2&4\end{pmatrix}$이다. $x=(3,1)^T$를 사영하면 $Px=(1,2)^T$이고 잔차 $(2,-1)^T$는 $W$에 직교한다. $\|x\|^2=10=5+5$이다. 일반적인 사영 $P=\begin{pmatrix}1&1\\0&0\end{pmatrix}$는 동일한 상 $x$축을 갖지만 핵이 $\operatorname{span}(-1,1)^T$여서 수직으로 사영하지 않는다.
+$W=\text{span}(1,2)^T$이면 단위벡터 $q=(1,2)^T/\sqrt5$를 사용해 $P_W=qq^T=\frac15\begin{pmatrix}1&2\\2&4\end{pmatrix}$이다. $x=(3,1)^T$를 사영하면 $Px=(1,2)^T$이고 잔차 $(2,-1)^T$는 $W$에 직교한다. $\|x\|^2=10=5+5$이다. 일반적인 사영 $P=\begin{pmatrix}1&1\\0&0\end{pmatrix}$는 동일한 상 $x$축을 갖지만 핵이 $\text{span}(-1,1)^T$여서 수직으로 사영하지 않는다.
 
 ## 4.6. 열공간에 대한 정사영과 최소제곱
 
-$X\in F^{n\times p}$, $y\in F^n$이라 하자. $X\beta$가 $y$의 열공간 정사영일 필요충분조건은 $y-X\beta\perp\operatorname{im}X$이다. 네 기본 부분공간 관계를 이용하면
+$X\in F^{n\times p}$, $y\in F^n$이라 하자. $X\beta$가 $y$의 열공간 정사영일 필요충분조건은 $y-X\beta\perp\text{im}X$이다. 네 기본 부분공간 관계를 이용하면
 
 $$X^*X\beta=X^*y.$$
 
-이를 정규방정식 (normal equation)이라 한다. 모든 $X,y$에 대해 해가 존재한다. 실제로 $\ker(X^*X)=\ker X$이고 $X^*X$가 자기수반이므로 $\operatorname{im}(X^*X)=(\ker X)^\perp=\operatorname{im}X^*$이다. 따라서 $X^*y$는 정규방정식의 계수행렬의 상에 속한다.
+이를 정규방정식 (normal equation)이라 한다. 모든 $X,y$에 대해 해가 존재한다. 실제로 $\ker(X^*X)=\ker X$이고 $X^*X$가 자기수반이므로 $\text{im}(X^*X)=(\ker X)^\perp=\text{im}X^*$이다. 따라서 $X^*y$는 정규방정식의 계수행렬의 상에 속한다.
 
 $r(X)=p$이면 $X^*X$가 가역이므로
 
@@ -181,7 +181,7 @@ $X\in F^{n\times p}$, $r(X)=p$라 하자. $G=X^*X$는 자기수반 가역이다.
 
 $$P^2=XG^{-1}X^*XG^{-1}X^*=XG^{-1}GG^{-1}X^*=P,\qquad P^*=X(G^{-1})^*X^*=P.$$
 
-여기서 $X^*$ 자체가 대칭이라는 가정을 하지 않는다. $G$와 $G^{-1}$이 자기수반인 것을 사용한다. 또한 $Py=X(G^{-1}X^*y)\in\operatorname{Col}(X)$이므로 $\operatorname{im}P\subseteq\operatorname{im}X$이다. 반대로 $y=X\beta$라면 $Py=XG^{-1}G\beta=y$이므로 $\operatorname{im}X\subseteq\operatorname{im}P$이다. 두 포함관계에서 상이 일치한다. 따라서 $P$는 정확히 $X$의 열공간으로의 정사영이다. $\ker P=\ker X^*$, $r(P)=p$, $\operatorname{tr}P=p$이다. 잔차는 $X^*(I-P)y=0$을 만족한다.
+여기서 $X^*$ 자체가 대칭이라는 가정을 하지 않는다. $G$와 $G^{-1}$이 자기수반인 것을 사용한다. 또한 $Py=X(G^{-1}X^*y)\in\text{Col}(X)$이므로 $\text{im}P\subseteq\text{im}X$이다. 반대로 $y=X\beta$라면 $Py=XG^{-1}G\beta=y$이므로 $\text{im}X\subseteq\text{im}P$이다. 두 포함관계에서 상이 일치한다. 따라서 $P$는 정확히 $X$의 열공간으로의 정사영이다. $\ker P=\ker X^*$, $r(P)=p$, $\text{tr}P=p$이다. 잔차는 $X^*(I-P)y=0$을 만족한다.
 
 ### 최대 열계수가 아닌 경우의 일반화역행렬
 
@@ -191,7 +191,7 @@ $$X^*X=\begin{pmatrix}G_1&G_1C\\C^*G_1&C^*G_1C\end{pmatrix},\qquad H=\begin{pmat
 
 직접 대입하면 $(X^*X)H(X^*X)=X^*X$이므로 $H$는 Gram 행렬의 일반화역행렬이다. 이때 $XHX^*=X_1G_1^{-1}X_1^*$는 $X_1$과 $X$의 공통 열공간 정사영이다. 원래 열 순서로 돌아갈 때에는 순열행렬로 $H$의 좌표를 되돌려야 한다. $X=0$인 경우에는 사영도 영행렬이다.
 
-실제로 임의의 일반화역행렬 $G$ ($X^*XG X^*X=X^*X$)를 선택해도 $XGX^*$는 동일한 정사영이다. $K=X^*X$로 놓으면 $\operatorname{im}K=\operatorname{im}X^*$이므로 모든 $y$에 대해 $X^*y=Kt$인 $t$가 존재한다. $K G K=K$이므로 $K(GKt-t)=0$이다. $\ker K=\ker X$에서 $X G Kt=Xt$를 얻는다. 따라서 $XGX^*y=Xt$이고 $X^*(y-Xt)=0$이다. 이는 정사영의 두 조건을 만족하므로 $G$의 선택과 무관하게 유일하다. 특히 $X(X^*X)^+X^*=XX^+$이다 (6.5절).
+실제로 임의의 일반화역행렬 $G$ ($X^*XG X^*X=X^*X$)를 선택해도 $XGX^*$는 동일한 정사영이다. $K=X^*X$로 놓으면 $\text{im}K=\text{im}X^*$이므로 모든 $y$에 대해 $X^*y=Kt$인 $t$가 존재한다. $K G K=K$이므로 $K(GKt-t)=0$이다. $\ker K=\ker X$에서 $X G Kt=Xt$를 얻는다. 따라서 $XGX^*y=Xt$이고 $X^*(y-Xt)=0$이다. 이는 정사영의 두 조건을 만족하므로 $G$의 선택과 무관하게 유일하다. 특히 $X(X^*X)^+X^*=XX^+$이다 (6.5절).
 
 ### 정규방정식의 가해성: 계수에 의한 별도 증명
 
@@ -213,11 +213,11 @@ $$\|y-X\beta\|^2=\|y-X\beta_0\|^2+\|X(\beta-\beta_0)\|^2$$
 
 ### 분할 정사영: 열공간, Schur 보완과 순차적 분해
 
-$X=[X_0\ X_1]$이고 $P_0$를 $\operatorname{im}X_0$의 정사영으로 둔다. $X_{1\mid0}=(I-P_0)X_1$이면 다음이 성립한다.
+$X=[X_0\ X_1]$이고 $P_0$를 $\text{im}X_0$의 정사영으로 둔다. $X_{1\mid0}=(I-P_0)X_1$이면 다음이 성립한다.
 
-$$\operatorname{Col}([X_0\ X_1])=\operatorname{Col}([X_0\ X_{1\mid0}])=\operatorname{Col}(X_0)\oplus_\perp\operatorname{Col}(X_{1\mid0}).$$
+$$\text{Col}([X_0\ X_1])=\text{Col}([X_0\ X_{1\mid0}])=\text{Col}(X_0)\oplus_\perp\text{Col}(X_{1\mid0}).$$
 
-**증명.** 첫 번째 공간의 임의의 원소는 $X_0a+X_1b=X_0a+P_0X_1b+(I-P_0)X_1b$이다. 앞 두 항은 $\operatorname{im}X_0$에, 마지막은 $\operatorname{im}X_{1\mid0}$에 속한다. 역으로 $X_0a+X_{1\mid0}b=X_0a+X_1b-P_0X_1b$이므로 원 공간에 속한다. $X_0^*X_{1\mid0}=X_0^*(I-P_0)X_1=0$이므로 두 공간은 직교하고 그 합은 직합이다. 따라서 $P_X=P_0+P_{1\mid0}$, $P_0P_{1\mid0}=0$이며 $r(X)=r(X_0)+r(X_{1\mid0})$이다. $\square$
+**증명.** 첫 번째 공간의 임의의 원소는 $X_0a+X_1b=X_0a+P_0X_1b+(I-P_0)X_1b$이다. 앞 두 항은 $\text{im}X_0$에, 마지막은 $\text{im}X_{1\mid0}$에 속한다. 역으로 $X_0a+X_{1\mid0}b=X_0a+X_1b-P_0X_1b$이므로 원 공간에 속한다. $X_0^*X_{1\mid0}=X_0^*(I-P_0)X_1=0$이므로 두 공간은 직교하고 그 합은 직합이다. 따라서 $P_X=P_0+P_{1\mid0}$, $P_0P_{1\mid0}=0$이며 $r(X)=r(X_0)+r(X_{1\mid0})$이다. $\square$
 
 **블록 역행렬을 이용한 별도 증명.** 전체 $X$가 최대 열계수라 하자. $G=X_0^*X_0$, $H=X_0^*X_1$, $J=X_1^*X_1$로 두면 $X^*X=\begin{pmatrix}G&H\\H^*&J\end{pmatrix}$이고 Schur 보완은
 
@@ -241,17 +241,17 @@ $$\begin{aligned}P_X&=X_0G^{-1}X_0^*+X_0G^{-1}HS^{-1}H^*G^{-1}X_0^*\\&\quad-X_0G
 2. $(A+B)^2=A+B$, $r(A+B)=r(A)+r(B)$이다.
 3. $(A+B)^2=A+B$, $A^2=A$, $B\succeq0$이다.
 
-**(1)⇒(2).** 자기수반에 의해 $BA=0$이고 제곱을 전개하면 $(A+B)^2=A+B$이다. 두 상은 직교하므로 $\operatorname{im}(A+B)=\operatorname{im}A\oplus_\perp\operatorname{im}B$이고 계수가 더해진다.
+**(1)⇒(2).** 자기수반에 의해 $BA=0$이고 제곱을 전개하면 $(A+B)^2=A+B$이다. 두 상은 직교하므로 $\text{im}(A+B)=\text{im}A\oplus_\perp\text{im}B$이고 계수가 더해진다.
 
-**(2)⇒(1).** $P=A+B$라 하자. $\operatorname{im}P\subseteq\operatorname{im}A+\operatorname{im}B$이다. 계수 등식과 차원 합 공식 때문에 $\operatorname{im}P=\operatorname{im}A\oplus\operatorname{im}B$이며 교집합은 0이다. 이 단계에서 두 공간이 직교한다고 바로 결론 내려서는 안 된다. $x\in\operatorname{im}A$이면 $Px=x$이다. $Ax+Bx=x$에서 $Ax-x\in\operatorname{im}A$, $Bx\in\operatorname{im}B$이므로 $Ax=x,Bx=0$이다. 따라서 $A^2=A, BA=0$이다. 같은 논리로 $B^2=B, AB=0$이다. 자기수반 멱등이므로 상들은 직교하고 $B\succeq0$이다. (3)도 따른다.
+**(2)⇒(1).** $P=A+B$라 하자. $\text{im}P\subseteq\text{im}A+\text{im}B$이다. 계수 등식과 차원 합 공식 때문에 $\text{im}P=\text{im}A\oplus\text{im}B$이며 교집합은 0이다. 이 단계에서 두 공간이 직교한다고 바로 결론 내려서는 안 된다. $x\in\text{im}A$이면 $Px=x$이다. $Ax+Bx=x$에서 $Ax-x\in\text{im}A$, $Bx\in\text{im}B$이므로 $Ax=x,Bx=0$이다. 따라서 $A^2=A, BA=0$이다. 같은 논리로 $B^2=B, AB=0$이다. 자기수반 멱등이므로 상들은 직교하고 $B\succeq0$이다. (3)도 따른다.
 
-**(3)⇒(1).** $P=A+B$라 하면 $P,A$는 정사영이고 $P-A=B\succeq0$이다. $x\in\ker P$이면 $0\le x^*Bx=x^*(P-A)x=-\|Ax\|^2\le0$이므로 $Ax=0$이다. 따라서 $\ker P\subseteq\ker A$이고 직교여공간을 취하면 $\operatorname{im}A\subseteq\operatorname{im}P$이다. 중첩 부분공간의 정사영 정리에 의해 $B=P-A$도 정사영이고 $AB=0$이다. $\square$ 이 증명은 대칭성만으로 $AB=BA$를 가정하는 오류를 피한다.
+**(3)⇒(1).** $P=A+B$라 하면 $P,A$는 정사영이고 $P-A=B\succeq0$이다. $x\in\ker P$이면 $0\le x^*Bx=x^*(P-A)x=-\|Ax\|^2\le0$이므로 $Ax=0$이다. 따라서 $\ker P\subseteq\ker A$이고 직교여공간을 취하면 $\text{im}A\subseteq\text{im}P$이다. 중첩 부분공간의 정사영 정리에 의해 $B=P-A$도 정사영이고 $AB=0$이다. $\square$ 이 증명은 대칭성만으로 $AB=BA$를 가정하는 오류를 피한다.
 
 ---
 
 ## 연습문제
 
-1. 멱등행렬 $P$가 정사영이 아닐 수 있음을 예시하고 $\operatorname{tr}P=r(P)$는 성립함을 증명하라.
+1. 멱등행렬 $P$가 정사영이 아닐 수 있음을 예시하고 $\text{tr}P=r(P)$는 성립함을 증명하라.
 2. $P_U+P_W$가 정사영이 될 필요충분조건을 증명하라.
 3. 정규방정식이 항상 해를 갖는다는 사실을 계수부등식만을 이용하여 다시 증명하라.
 

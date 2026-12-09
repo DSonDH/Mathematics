@@ -1,26 +1,26 @@
 # 7. 행렬미적분과 최적화
 
-> **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\operatorname{rank}A$, $\operatorname{Col}(A)=\operatorname{im}A$로 쓴다.
+> **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\text{rank}A$, $\text{Col}(A)=\text{im}A$로 쓴다.
 
 TODO: 개념 추가: 볼록함수와 제약 이차최적화
 
 ## 7.1. 벡터화와 Kronecker 곱
 
-$\operatorname{vec}X$는 $X$의 열을 순서대로 쌓는 열벡터다. 모든 미분은 이 열 우선 규약과 일관되도록 정의한다.
+$\text{vec}X$는 $X$의 열을 순서대로 쌓는 열벡터다. 모든 미분은 이 열 우선 규약과 일관되도록 정의한다.
 
-$$\operatorname{vec}(AXB)=(B^T\otimes A)\operatorname{vec}X.$$
+$$\text{vec}(AXB)=(B^T\otimes A)\text{vec}X.$$
 
 **증명.** $X$의 $j$열을 $x_j$라 하면 $AXB$의 $k$열은 $\sum_j b_{jk}Ax_j$다. 오른쪽 Kronecker 곱의 $k$번째 블록도 같다. $\square$
 
-따라서 $\operatorname{vec}(AX)=(I\otimes A)\operatorname{vec}X$, $\operatorname{vec}(XB)=(B^T\otimes I)\operatorname{vec}X$이며 $\operatorname{tr}(A^TB)=\operatorname{vec}(A)^T\operatorname{vec}(B)$이다. 예컨대 실수에서 $\operatorname{tr}(AZ^TBZC)=\operatorname{vec}(Z)^T((CA)^T\otimes B)\operatorname{vec}(Z)$이다. 전치하여 $CA\otimes B^T$로 써도 같은 스칼라다.
+따라서 $\text{vec}(AX)=(I\otimes A)\text{vec}X$, $\text{vec}(XB)=(B^T\otimes I)\text{vec}X$이며 $\text{tr}(A^TB)=\text{vec}(A)^T\text{vec}(B)$이다. 예컨대 실수에서 $\text{tr}(AZ^TBZC)=\text{vec}(Z)^T((CA)^T\otimes B)\text{vec}(Z)$이다. 전치하여 $CA\otimes B^T$로 써도 같은 스칼라다.
 
-대칭행렬에 대해 $\operatorname{vech}X$는 하삼각 부분을 열 우선으로 쌓는다. $D_n$을 복제행렬이라 하면 $\operatorname{vec}X=D_n\operatorname{vech}X$이다. $K_{m,n}$은 $\operatorname{vec}(X^T)=K_{m,n}\operatorname{vec}X$ ($X\in\mathbb R^{m\times n}$)로 정의하는 교환행렬이다. $K_{m,n}^{-1}=K_{n,m}=K_{m,n}^T$이며 $m\ne n$일 때 일반적으로 대칭이 아니다. $A\in\mathbb R^{m\times p}$, $B\in\mathbb R^{n\times q}$이면 $K_{n,m}(A\otimes B)=(B\otimes A)K_{q,p}$이다. 이는 표준기저 텐서의 순서를 교환하는 작용을 비교하여 확인한다.
+대칭행렬에 대해 $\text{vech}X$는 하삼각 부분을 열 우선으로 쌓는다. $D_n$을 복제행렬이라 하면 $\text{vec}X=D_n\text{vech}X$이다. $K_{m,n}$은 $\text{vec}(X^T)=K_{m,n}\text{vec}X$ ($X\in\mathbb R^{m\times n}$)로 정의하는 교환행렬이다. $K_{m,n}^{-1}=K_{n,m}=K_{m,n}^T$이며 $m\ne n$일 때 일반적으로 대칭이 아니다. $A\in\mathbb R^{m\times p}$, $B\in\mathbb R^{n\times q}$이면 $K_{n,m}(A\otimes B)=(B\otimes A)K_{q,p}$이다. 이는 표준기저 텐서의 순서를 교환하는 작용을 비교하여 확인한다.
 
 ### Vec, vech 및 교환행렬의 상세한 성분별 정의
 
-$X=(x_{ij})\in\mathbb R^{m\times n}$의 원소 $x_{ij}$는 $\operatorname{vec}X$의 $i+(j-1)m$번째 성분에 위치한다. 예를 들어
+$X=(x_{ij})\in\mathbb R^{m\times n}$의 원소 $x_{ij}$는 $\text{vec}X$의 $i+(j-1)m$번째 성분에 위치한다. 예를 들어
 
-$$X=\begin{pmatrix}a&b&c\\d&e&f\end{pmatrix},\quad\operatorname{vec}X=(a,d,b,e,c,f)^T,\quad\operatorname{vec}X^T=(a,b,c,d,e,f)^T.$$
+$$X=\begin{pmatrix}a&b&c\\d&e&f\end{pmatrix},\quad\text{vec}X=(a,d,b,e,c,f)^T,\quad\text{vec}X^T=(a,b,c,d,e,f)^T.$$
 
 따라서 교환행렬 $K_{m,n}$은 표준기저의 $i+(j-1)m$번째 원소를 $j+(i-1)n$번째 위치로 보낸다. 순열행렬이므로 역은 전치이고, 두 번 전치하면 $K_{n,m}K_{m,n}=I$이다. $m=n$이면 $K_{n,n}$이 대칭이고 제곱이 항등이지만, 직사각에서는 일반적으로 $K_{m,n}\ne K_{n,m}$이다. 예를 들어 $K_{2,3}$은 위 벡터의 성분 순서를 $(1,3,5,2,4,6)$으로 바꾸며 이를 동일하게 두 번 수행하면 원래 순서가 되지 않는다.
 
@@ -30,13 +30,13 @@ $$K_{n,m}(A\otimes B)(x\otimes y)=K_{n,m}(Ax\otimes By)=By\otimes Ax=(B\otimes A
 
 각 $x,y$를 표준기저에서 고르면 텐서곱의 표준기저를 이루므로 두 행렬의 작용이 같고 $K_{n,m}(A\otimes B)=(B\otimes A)K_{q,p}$이다. 오른쪽에 $K_{p,q}$를 곱하면 $B\otimes A=K_{n,m}(A\otimes B)K_{p,q}$이다.
 
-대칭행렬 $S=\begin{pmatrix}a&b&c\\b&d&e\\c&e&f\end{pmatrix}$의 열 우선 $\operatorname{vech}S=(a,b,c,d,e,f)^T$이다. $\operatorname{vec}S=(a,b,c,b,d,e,c,e,f)^T$이므로 $D_3$는 두 번 등장하는 비대각원소에 해당하는 위치를 복제한다. 일반 $D_n$의 크기는 $n^2\times n(n+1)/2$이며 열들이 독립이다. 예컨대 $D_2=\begin{pmatrix}1&0&0\\0&1&0\\0&1&0\\0&0&1\end{pmatrix}$이다. 반대로 제거행렬 $L_n$은 $\operatorname{vec}S$에서 하삼각 원소만 취하여 $\operatorname{vech}S$로 보내며 $L_nD_n=I$이다. 대칭 제약이 있는 행렬의 미분과 공분산행렬의 매개변수화에서 사용된다.
+대칭행렬 $S=\begin{pmatrix}a&b&c\\b&d&e\\c&e&f\end{pmatrix}$의 열 우선 $\text{vech}S=(a,b,c,d,e,f)^T$이다. $\text{vec}S=(a,b,c,b,d,e,c,e,f)^T$이므로 $D_3$는 두 번 등장하는 비대각원소에 해당하는 위치를 복제한다. 일반 $D_n$의 크기는 $n^2\times n(n+1)/2$이며 열들이 독립이다. 예컨대 $D_2=\begin{pmatrix}1&0&0\\0&1&0\\0&1&0\\0&0&1\end{pmatrix}$이다. 반대로 제거행렬 $L_n$은 $\text{vec}S$에서 하삼각 원소만 취하여 $\text{vech}S$로 보내며 $L_nD_n=I$이다. 대칭 제약이 있는 행렬의 미분과 공분산행렬의 매개변수화에서 사용된다.
 
 ## 7.2. 미분의 정의와 표기
 
 이 장은 실수 공간을 가정한다. $f:\mathbb R^n\to\mathbb R$의 그래디언트는 열벡터 $\nabla f$이며 $df=(\nabla f)^Tdx$이다. $g:\mathbb R^n\to\mathbb R^m$의 Jacobian은 $J_g=(\partial g_i/\partial x_j)_{ij}$이며 $dg=J_gdx$이다. 연쇄법칙은 $J_{g\circ h}=J_g(h(x))J_h(x)$이다.
 
-스칼라 함수 $f(X)$의 행렬 그래디언트 $G$는 $df=\operatorname{tr}(G^TdX)$를 만족하는 같은 크기의 행렬이다. 행렬 함수 $Y(X)$의 Jacobian은 $d\operatorname{vec}Y=J\,d\operatorname{vec}X$로 정의한다. $Y$가 $m\times n$, $X$가 $p\times q$이면 $J$는 $mn\times pq$이다.
+스칼라 함수 $f(X)$의 행렬 그래디언트 $G$는 $df=\text{tr}(G^TdX)$를 만족하는 같은 크기의 행렬이다. 행렬 함수 $Y(X)$의 Jacobian은 $d\text{vec}Y=J\,d\text{vec}X$로 정의한다. $Y$가 $m\times n$, $X$가 $p\times q$이면 $J$는 $mn\times pq$이다.
 
 ### 선형 근사로서의 미분
 
@@ -108,7 +108,7 @@ $$J_g=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix
 >
 >* $\frac{\partial}{\partial A}\text{tr}(A) = I$
 >* $\frac{\partial}{\partial A}\text{tr}(AB) = B^T$
->  - $X=X^T$로 제한하면 Frobenius 내적에 대한 대칭공간의 그래디언트는 $(B+B^T)/2$이다. 독립적인 $\operatorname{vech}X$ 좌표의 미분에서는 비대각성분이 두 번 기여한다.
+>  - $X=X^T$로 제한하면 Frobenius 내적에 대한 대칭공간의 그래디언트는 $(B+B^T)/2$이다. 독립적인 $\text{vech}X$ 좌표의 미분에서는 비대각성분이 두 번 기여한다.
 >* $\frac{\partial}{\partial A}\text{tr}(ABA^T) = A(B + B^T)$
 >* $\frac{\partial}{\partial A}\text{tr}(A^2) = 2A^T$
 >
@@ -116,7 +116,7 @@ $$J_g=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix
 >
 >실수 행렬 $X\in\mathbb R^{p\times q}$와 $Y\in\mathbb R^{m\times n}$에 대해 열 우선 벡터화 규약을 고정한다.
 >
->$$J=\frac{\partial\operatorname{vec}Y}{\partial(\operatorname{vec}X)^T}\in\mathbb R^{mn\times pq},\quad d\operatorname{vec}Y=J\,d\operatorname{vec}X.$$
+>$$J=\frac{\partial\text{vec}Y}{\partial(\text{vec}X)^T}\in\mathbb R^{mn\times pq},\quad d\text{vec}Y=J\,d\text{vec}X.$$
 >
 >행렬의 미분은 본래 선형사상 $H\mapsto DY[X](H)$이며 $J$는 그 좌표 표현이다. $d(AXB)=A(dX)B$와 벡터화 항등식으로 다음을 얻는다.
 >
@@ -129,11 +129,11 @@ $$J_g=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix
 >
 >**증명 예시.**
 >
->$$\operatorname{vec}(d(X^2))=\operatorname{vec}((dX)X)+\operatorname{vec}(X\,dX)=(X^T\otimes I+I\otimes X)\operatorname{vec}(dX).$$
+>$$\text{vec}(d(X^2))=\text{vec}((dX)X)+\text{vec}(X\,dX)=(X^T\otimes I+I\otimes X)\text{vec}(dX).$$
 >
->스칼라 함수의 그래디언트는 $df=\operatorname{tr}((\nabla_X f)^T dX)$로 정의한다. 예를 들어
+>스칼라 함수의 그래디언트는 $df=\text{tr}((\nabla_X f)^T dX)$로 정의한다. 예를 들어
 >
->$$d\operatorname{tr}(X^TX)=\operatorname{tr}((dX)^TX+X^TdX)=2\operatorname{tr}(X^TdX)\implies \nabla_X f=2X.$$
+>$$d\text{tr}(X^TX)=\text{tr}((dX)^TX+X^TdX)=2\text{tr}(X^TdX)\implies \nabla_X f=2X.$$
 >
 >#### 12.6.4. 행렬식의 미분
 >
@@ -170,15 +170,15 @@ $$J_g=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix
 | $a^Tx$ | $\nabla_x=a$ |
 | $x^TAx$ | $\nabla_x=(A+A^T)x$ |
 | $\|Ax-b\|^2$ | $\nabla_x=2A^T(Ax-b)$ |
-| $\operatorname{tr}(AX)$ | $\nabla_X=A^T$ |
-| $\operatorname{tr}(X^TAX)$ | $\nabla_X=(A+A^T)X$ |
-| $\operatorname{tr}(XBX^T)$ | $\nabla_X=X(B+B^T)$ |
-| $\operatorname{tr}(X^2)$ | $\nabla_X=2X^T$ |
+| $\text{tr}(AX)$ | $\nabla_X=A^T$ |
+| $\text{tr}(X^TAX)$ | $\nabla_X=(A+A^T)X$ |
+| $\text{tr}(XBX^T)$ | $\nabla_X=X(B+B^T)$ |
+| $\text{tr}(X^2)$ | $\nabla_X=2X^T$ |
 | $\|X\|_F^2$ | $\nabla_X=2X$ |
 
-**유도.** $d(x^TAx)=(dx)^TAx+x^TAdx=((A+A^T)x)^Tdx$이다. 대각합 함수도 곱의 미분과 순환 성질을 이용해 $dX$를 마지막으로 옮긴 후 그래디언트를 읽으면 된다. 예컨대 $d\operatorname{tr}(X^TAX)=\operatorname{tr}((dX)^TAX+X^TAdX)=\operatorname{tr}(([A+A^T]X)^TdX)$이다.
+**유도.** $d(x^TAx)=(dx)^TAx+x^TAdx=((A+A^T)x)^Tdx$이다. 대각합 함수도 곱의 미분과 순환 성질을 이용해 $dX$를 마지막으로 옮긴 후 그래디언트를 읽으면 된다. 예컨대 $d\text{tr}(X^TAX)=\text{tr}((dX)^TAX+X^TAdX)=\text{tr}(([A+A^T]X)^TdX)$이다.
 
-대칭 $X$로 제한할 때는 독립 원소 좌표와 Frobenius 그래디언트를 구분한다. 대칭공간의 그래디언트는 비제약 그래디언트 $G$의 대칭부분 $(G+G^T)/2$이다. $\operatorname{vech}X$에 대한 그래디언트는 $D_n^T\operatorname{vec}G$이다. 비대각 원소가 두 번 기여하는 이유도 이 식에서 확인된다.
+대칭 $X$로 제한할 때는 독립 원소 좌표와 Frobenius 그래디언트를 구분한다. 대칭공간의 그래디언트는 비제약 그래디언트 $G$의 대칭부분 $(G+G^T)/2$이다. $\text{vech}X$에 대한 그래디언트는 $D_n^T\text{vec}G$이다. 비대각 원소가 두 번 기여하는 이유도 이 식에서 확인된다.
 
 ### 스칼라·벡터 미분과 곱의 미분법
 
@@ -215,23 +215,23 @@ $$dX^{-1}=-X^{-1}(dX)X^{-1}.$$
 
 따라서 $d(b^TX^{-1}a)=-b^TX^{-1}(dX)X^{-1}a$이고 $\nabla_X(b^TX^{-1}a)=-X^{-T}ba^TX^{-T}$이다.
 
-**Jacobi 공식.** 모든 정사각행렬에서 $d\det X=\operatorname{tr}(\operatorname{adj}(X)dX)$이다. 각 행렬원소의 편미분이 해당 여인수라는 라플라스 전개에서 나온다. 가역이면
+**Jacobi 공식.** 모든 정사각행렬에서 $d\det X=\text{tr}(\text{adj}(X)dX)$이다. 각 행렬원소의 편미분이 해당 여인수라는 라플라스 전개에서 나온다. 가역이면
 
-$$d\det X=\det X\operatorname{tr}(X^{-1}dX),\qquad \nabla_X\det X=\det X\,X^{-T}.$$
+$$d\det X=\det X\text{tr}(X^{-1}dX),\qquad \nabla_X\det X=\det X\,X^{-T}.$$
 
-PD 행렬에서는 $d\log\det X=\operatorname{tr}(X^{-1}dX)$이다. 이를 다시 미분하면 방향 $H$에 대한 이계 미분은 $-\operatorname{tr}(X^{-1}HX^{-1}H)$이며 대칭 $H$에서는 0 이하이다. 따라서 log-det 함수는 PD 원뿔에서 오목하다.
+PD 행렬에서는 $d\log\det X=\text{tr}(X^{-1}dX)$이다. 이를 다시 미분하면 방향 $H$에 대한 이계 미분은 $-\text{tr}(X^{-1}HX^{-1}H)$이며 대칭 $H$에서는 0 이하이다. 따라서 log-det 함수는 PD 원뿔에서 오목하다.
 
 ### Jacobian의 실제 차원 검증 및 전치 규약
 
-$Y=AX$ ($A:m\times p,X:p\times q$)이면 $dY=A\,dX$이다. 각 열마다 같은 $A$가 작용하므로 $J=I_q\otimes A$의 크기는 $mq\times pq$이다. $Y=XB$ ($X:m\times p,B:p\times n$)이면 $J=B^T\otimes I_m$의 크기는 $mn\times mp$이다. $Y=X^2$ ($X:n\times n$)에서는 $dY=X\,dX+(dX)X$이므로 첫 항은 $I_n\otimes X$, 둘째 항은 $X^T\otimes I_n$이다. 따라서 $J$는 $n^2\times n^2$이다. 이 공식은 원소별 편미분을 $\operatorname{vec}$의 순서에 맞게 배열한 것이며 단순한 $\partial Y/\partial X$라는 기호만으로는 배치 규약이 충분히 명시되지 않는다.
+$Y=AX$ ($A:m\times p,X:p\times q$)이면 $dY=A\,dX$이다. 각 열마다 같은 $A$가 작용하므로 $J=I_q\otimes A$의 크기는 $mq\times pq$이다. $Y=XB$ ($X:m\times p,B:p\times n$)이면 $J=B^T\otimes I_m$의 크기는 $mn\times mp$이다. $Y=X^2$ ($X:n\times n$)에서는 $dY=X\,dX+(dX)X$이므로 첫 항은 $I_n\otimes X$, 둘째 항은 $X^T\otimes I_n$이다. 따라서 $J$는 $n^2\times n^2$이다. 이 공식은 원소별 편미분을 $\text{vec}$의 순서에 맞게 배열한 것이며 단순한 $\partial Y/\partial X$라는 기호만으로는 배치 규약이 충분히 명시되지 않는다.
 
-직사각 $X:m\times n$에서 $d(X^TX)=X^TdX+dX^TX$이다. 첫 번째 vec 항은 $(I_n\otimes X^T)\operatorname{vec}(dX)$, 두 번째는 $(X^T\otimes I_n)K_{m,n}\operatorname{vec}(dX)$이다. 두 Kronecker 행렬은 모두 $n^2\times mn$이고 $K$는 $mn\times mn$이다. 이처럼 각 행렬의 크기를 확인하면 잘못된 전치 및 Kronecker 인수 순서를 방지할 수 있다.
+직사각 $X:m\times n$에서 $d(X^TX)=X^TdX+dX^TX$이다. 첫 번째 vec 항은 $(I_n\otimes X^T)\text{vec}(dX)$, 두 번째는 $(X^T\otimes I_n)K_{m,n}\text{vec}(dX)$이다. 두 Kronecker 행렬은 모두 $n^2\times mn$이고 $K$는 $mn\times mn$이다. 이처럼 각 행렬의 크기를 확인하면 잘못된 전치 및 Kronecker 인수 순서를 방지할 수 있다.
 
-**역행렬 함수 자체의 Jacobian.** $Y=X^{-1}$이므로 $dY=-X^{-1}dX\,X^{-1}$이다. vec 공식에 의해 $J_Y=-(X^{-T}\otimes X^{-1})$이다. $f(X)=b^TX^{-1}a$의 경우 $df=-b^TX^{-1}dX\,X^{-1}a=\operatorname{tr}[-X^{-1}ab^TX^{-1}dX]$이므로 이를 $\operatorname{tr}(G^TdX)$와 비교해 $G=-X^{-T}ba^TX^{-T}$를 얻는다.
+**역행렬 함수 자체의 Jacobian.** $Y=X^{-1}$이므로 $dY=-X^{-1}dX\,X^{-1}$이다. vec 공식에 의해 $J_Y=-(X^{-T}\otimes X^{-1})$이다. $f(X)=b^TX^{-1}a$의 경우 $df=-b^TX^{-1}dX\,X^{-1}a=\text{tr}[-X^{-1}ab^TX^{-1}dX]$이므로 이를 $\text{tr}(G^TdX)$와 비교해 $G=-X^{-T}ba^TX^{-T}$를 얻는다.
 
-실수 행렬에서 $\log\det X$는 행렬식이 양수인 가역행렬 전부에서 정의된다. PD는 이를 보장하는 충분조건이다. 일반 가역행렬에서는 $\log|\det X|$가 정의되며, 행렬식의 부호가 가역행렬의 각 연결성분에서 일정하여 미분은 동일하게 $\operatorname{tr}(X^{-1}dX)$이다. 특이행렬에서는 이 로그함수를 정의할 수 없지만 행렬식 자체는 다항식이므로 $\nabla_X\det X=\operatorname{adj}(X)^T$가 여전히 성립한다. 하나의 스칼라 $t$에 의존하는 $A(t)$에서는 $dA=A'(t)dt$를 미분식에 대입하여 $d\det A/dt=\det A\operatorname{tr}(A^{-1}A')$를 얻는다. 이 식의 가역 조건은 원래 행렬식 미분의 존재조건이 아니라 역행렬을 이용한 표현에 필요한 조건이다.
+실수 행렬에서 $\log\det X$는 행렬식이 양수인 가역행렬 전부에서 정의된다. PD는 이를 보장하는 충분조건이다. 일반 가역행렬에서는 $\log|\det X|$가 정의되며, 행렬식의 부호가 가역행렬의 각 연결성분에서 일정하여 미분은 동일하게 $\text{tr}(X^{-1}dX)$이다. 특이행렬에서는 이 로그함수를 정의할 수 없지만 행렬식 자체는 다항식이므로 $\nabla_X\det X=\text{adj}(X)^T$가 여전히 성립한다. 하나의 스칼라 $t$에 의존하는 $A(t)$에서는 $dA=A'(t)dt$를 미분식에 대입하여 $d\det A/dt=\det A\text{tr}(A^{-1}A')$를 얻는다. 이 식의 가역 조건은 원래 행렬식 미분의 존재조건이 아니라 역행렬을 이용한 표현에 필요한 조건이다.
 
-**대칭행렬의 독립 원소 미분 예제.** $X=\begin{pmatrix}x&z\\z&y\end{pmatrix}$, 상수행렬 $B=(b_{ij})$일 때 $f=\operatorname{tr}(XB)=xb_{11}+yb_{22}+z(b_{12}+b_{21})$이다. 따라서 $\nabla_{\operatorname{vech}X}f=(b_{11},b_{12}+b_{21},b_{22})^T$이다. 행렬 자체에 대한 대칭공간 Frobenius 그래디언트는 $(B+B^T)/2$이다. 비대각 원소를 독립 스칼라로 미분한 값과 행렬 내적의 그래디언트가 2배 차이를 갖는 이유는 대칭행렬의 두 위치가 같은 변수를 나타내기 때문이다.
+**대칭행렬의 독립 원소 미분 예제.** $X=\begin{pmatrix}x&z\\z&y\end{pmatrix}$, 상수행렬 $B=(b_{ij})$일 때 $f=\text{tr}(XB)=xb_{11}+yb_{22}+z(b_{12}+b_{21})$이다. 따라서 $\nabla_{\text{vech}X}f=(b_{11},b_{12}+b_{21},b_{22})^T$이다. 행렬 자체에 대한 대칭공간 Frobenius 그래디언트는 $(B+B^T)/2$이다. 비대각 원소를 독립 스칼라로 미분한 값과 행렬 내적의 그래디언트가 2배 차이를 갖는 이유는 대칭행렬의 두 위치가 같은 변수를 나타내기 때문이다.
 
 ## 7.5. Hessian과 뉴턴 방법
 
@@ -245,7 +245,7 @@ $Y=AX$ ($A:m\times p,X:p\times q$)이면 $dY=A\,dX$이다. 각 열마다 같은 
 
 $H_f=(\partial^2f/\partial x_i\partial x_j)$는 그래디언트의 Jacobian이며 $f\in C^2$이면 혼합편미분 교환으로 대칭이다. 정지점에서 $g(t)=f(x+tv)$라 하면 $g'(0)=\nabla f(x)^Tv=0$, $g''(0)=v^TH_f(x)v$이다. 국소극소이면 모든 방향에 대해 $g''(0)\ge0$이 필요하고 극대이면 $\le0$이 필요하다. 정지점에서 PD이면 최소 고윳값이 $c>0$이므로 $\tfrac12h^THh\ge c\|h\|^2/2$이며 나머지항 $o(\|h\|^2)$보다 지배적이다. 따라서 충분히 작은 영이 아닌 $h$에서 $f(x+h)>f(x)$이다. 반대로 엄격한 극소라고 Hessian이 반드시 PD인 것은 아니다. $f(x)=x^4$가 반례다.
 
-대칭 Hessian의 행렬식이 양수라고 양정치성을 판정할 수 없다. 2차원에서도 $-I_2$는 행렬식 1이지만 음정치다. 3차원에서 $\operatorname{diag}(1,-1,-1)$은 행렬식 1인 부정치다. Sylvester 판정법은 모든 선도 주행렬식이 양수인지 확인하는 것이다 (6.1절). $H=\begin{pmatrix}2&1\\1&3\end{pmatrix}$에서 첫 주행렬식 2, 전체 행렬식 5이므로 PD이다.
+대칭 Hessian의 행렬식이 양수라고 양정치성을 판정할 수 없다. 2차원에서도 $-I_2$는 행렬식 1이지만 음정치다. 3차원에서 $\text{diag}(1,-1,-1)$은 행렬식 1인 부정치다. Sylvester 판정법은 모든 선도 주행렬식이 양수인지 확인하는 것이다 (6.1절). $H=\begin{pmatrix}2&1\\1&3\end{pmatrix}$에서 첫 주행렬식 2, 전체 행렬식 5이므로 PD이다.
 
 ### Newton–Raphson 방법의 스칼라·벡터 예제
 
@@ -600,7 +600,7 @@ $$X=\begin{pmatrix}1&t_1&\cdots&t_1^d\\1&t_2&\cdots&t_2^d\\\vdots&\vdots&&\vdots
 
 $x^TAx=x^T(A+A^T)x/2$이므로 실수 이차형식에서는 대칭부분만 작용한다. $A=A^T$일 때 단위구 제약 $x^Tx=1$ 아래 $x^TAx$의 최대와 최소는 각각 최대·최소 고윳값이다 (Rayleigh 몫). Lagrange 함수 $L=x^TAx-\lambda(x^Tx-1)$의 정지 조건은 $Ax=\lambda x$이며, 고유벡터에서 목적함수값은 $\lambda$이다.
 
-$f(x)=\frac12x^TAx-b^Tx+c$에서 $A\succ0$이면 유일한 최소점은 $A^{-1}b$이다. 완전제곱으로 $f(x)=f(A^{-1}b)+\frac12(x-A^{-1}b)^TA(x-A^{-1}b)$임을 확인한다. $A\succeq0$이고 $b\in\operatorname{im}A$이면 모든 $Ax=b$가 최소점이다. $b\notin\operatorname{im}A$이면 $\ker A$ 방향 중 $b$와 내적이 영이 아닌 방향이 존재하여 아래로 유계가 아니다. 부정치이면 음의 이차형식 방향으로 역시 아래로 유계가 아니다.
+$f(x)=\frac12x^TAx-b^Tx+c$에서 $A\succ0$이면 유일한 최소점은 $A^{-1}b$이다. 완전제곱으로 $f(x)=f(A^{-1}b)+\frac12(x-A^{-1}b)^TA(x-A^{-1}b)$임을 확인한다. $A\succeq0$이고 $b\in\text{im}A$이면 모든 $Ax=b$가 최소점이다. $b\notin\text{im}A$이면 $\ker A$ 방향 중 $b$와 내적이 영이 아닌 방향이 존재하여 아래로 유계가 아니다. 부정치이면 음의 이차형식 방향으로 역시 아래로 유계가 아니다.
 
 ### 이차형식의 정의와 표현
 
@@ -627,7 +627,7 @@ $$Q(x)=a_1x_1^2+a_2x_2^2+a_3x_3^2+2a_4x_1x_2+2a_5x_1x_3+2a_6x_2x_3=x^T\begin{pma
 ## 연습문제
 
 1. 일반 행렬 $X$에 대해 $d(X^{-1})$와 $d\log\det X$의 정의역 및 유도 과정을 설명하라.
-2. $d\operatorname{vec}(X^TX)$의 Jacobian을 구하고 각 행렬의 크기를 검증하라.
+2. $d\text{vec}(X^TX)$의 Jacobian을 구하고 각 행렬의 크기를 검증하라.
 
 ### 기존 연습문제 1
 

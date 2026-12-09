@@ -312,7 +312,7 @@ $$
 
 성분이 음수이면 해당 좌표축의 음의 방향을 가리킨다. 예를 들어 $\alpha$가 제2사분면에 있으면 $v_x<0$, $v_y>0$이다.
 
-좌표로부터 방향각을 계산할 때에는 $\tan\alpha=v_y/v_x$만으로는 사분면을 결정할 수 없다. $\operatorname{atan2}(v_y,v_x)$를 사용하면 두 성분의 부호를 모두 반영할 수 있다. 이 함수가 음의 각을 반환하면 $2\pi$를 더하여 위에서 정한 범위의 각으로 변환한다. 영벡터에는 방향각이 정의되지 않는다.
+좌표로부터 방향각을 계산할 때에는 $\tan\alpha=v_y/v_x$만으로는 사분면을 결정할 수 없다. $\text{atan2}(v_y,v_x)$를 사용하면 두 성분의 부호를 모두 반영할 수 있다. 이 함수가 음의 각을 반환하면 $2\pi$를 더하여 위에서 정한 범위의 각으로 변환한다. 영벡터에는 방향각이 정의되지 않는다.
 
 **예제 3.2 (힘의 분해).** 크기 $10\,\mathrm N$인 힘이 양의 수평축과 $30^\circ$를 이룬다면
 
@@ -342,7 +342,7 @@ $$
 \mathbf F_R=\mathbf F_1+\mathbf F_2=(10,4\sqrt3)\,\mathrm N.
 $$
 
-따라서 합력의 크기는 $\sqrt{100+48}=2\sqrt{37}\,\mathrm N$, 방향각은 $\operatorname{atan2}(4\sqrt3,10)\approx34.72^\circ$이다. 삼각형법칙으로 구한 크기와 일치한다.
+따라서 합력의 크기는 $\sqrt{100+48}=2\sqrt{37}\,\mathrm N$, 방향각은 $\text{atan2}(4\sqrt3,10)\approx34.72^\circ$이다. 삼각형법칙으로 구한 크기와 일치한다.
 
 ### 3.4. 공간벡터의 크기와 방향코사인
 
@@ -588,13 +588,13 @@ $$
 **정의 및 유도.** $\hat{\mathbf v}=\mathbf v/\|\mathbf v\|$이라 하자. $\mathbf u$의 $\mathbf v$ 방향으로의 부호 있는 스칼라 투영(scalar projection)은
 
 $$
-\operatorname{comp}_{\mathbf v}\mathbf u=\|\mathbf u\|\cos\theta=\frac{\mathbf u\cdot\mathbf v}{\|\mathbf v\|}.
+\text{comp}_{\mathbf v}\mathbf u=\|\mathbf u\|\cos\theta=\frac{\mathbf u\cdot\mathbf v}{\|\mathbf v\|}.
 $$
 
 이 스칼라에 해당 방향의 단위벡터를 곱하면 벡터 정사영(vector projection)을 얻는다.
 
 $$
-\boxed{\operatorname{proj}_{\mathbf v}\mathbf u
+\boxed{\text{proj}_{\mathbf v}\mathbf u
 =\left(\frac{\mathbf u\cdot\mathbf v}{\|\mathbf v\|}\right)\hat{\mathbf v}
 =\frac{\mathbf u\cdot\mathbf v}{\|\mathbf v\|^2}\mathbf v.}
 $$
@@ -1356,7 +1356,7 @@ $$
 수선의 발은
 
 $$
-Q=A+\operatorname{proj}_{\mathbf v}\mathbf w=(1,0,0)+\frac22(0,1,1)=(1,1,1).
+Q=A+\text{proj}_{\mathbf v}\mathbf w=(1,0,0)+\frac22(0,1,1)=(1,1,1).
 $$
 
 $P-Q=(2,1,-1)$이므로 거리 $d=\sqrt{4+1+1}=\sqrt6$이다. 또한 $(P-Q)\cdot\mathbf v=1-1=0$이므로 $PQ$는 직선에 수직이다.

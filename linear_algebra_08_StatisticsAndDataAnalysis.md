@@ -10,7 +10,7 @@ TODO: 통계학 및 인과추론 연구 목적을 고려하면 다음 내용도 
 >- 구조방정식 모형에서 개입과 경로합의 행렬 표현
 >특히 쌍대공간, 수반사상, 정밀도행렬 부분은 향후 선형 구조방정식 모형과 조건부 분산 기반 인과구조 추론을 공부할 때 중요한 이론적 기반이 된다.
 
-> **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\operatorname{rank}A$, $\operatorname{Col}(A)=\operatorname{im}A$로 쓴다.
+> **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\text{rank}A$, $\text{Col}(A)=\text{im}A$로 쓴다.
 
 ## 8.1. 평균행렬과 중심화행렬
 
@@ -22,7 +22,7 @@ $n\ge1$에서 $r(P_1)=1$, $r(M)=n-1$이다. $n>1$이면 자료행렬 $X$ (행은
 
 ### 합벡터, 평균과 중심화의 계산
 
-$\mathbf1_n$은 모든 성분이 1인 벡터다. $\mathbf1_n^Tx=\sum_ix_i$, $A\mathbf1_n$은 행합 벡터, $\mathbf1_m^TA$는 열합 행벡터다. $J_{m\times n}=\mathbf1_m\mathbf1_n^T$는 모든 성분이 1인 행렬이다. 정사각 $J_n$은 $J_n^k=n^{k-1}J_n$ ($k\ge1$), $r(J_n)=1$, $J_n^T=J_n$이다. 평균행렬 $P_1=J_n/n$은 $P_1^2=P_1$이고 $M=I-P_1$도 멱등이다. $M\mathbf1_n=0$, $MJ_n=J_nM=0$이다. $\operatorname{im}P_1=\operatorname{span}\mathbf1_n$, $\ker P_1=\{x:\sum_ix_i=0\}$이며 $\operatorname{tr}P_1=1$, $\operatorname{tr}M=n-1$이다.
+$\mathbf1_n$은 모든 성분이 1인 벡터다. $\mathbf1_n^Tx=\sum_ix_i$, $A\mathbf1_n$은 행합 벡터, $\mathbf1_m^TA$는 열합 행벡터다. $J_{m\times n}=\mathbf1_m\mathbf1_n^T$는 모든 성분이 1인 행렬이다. 정사각 $J_n$은 $J_n^k=n^{k-1}J_n$ ($k\ge1$), $r(J_n)=1$, $J_n^T=J_n$이다. 평균행렬 $P_1=J_n/n$은 $P_1^2=P_1$이고 $M=I-P_1$도 멱등이다. $M\mathbf1_n=0$, $MJ_n=J_nM=0$이다. $\text{im}P_1=\text{span}\mathbf1_n$, $\ker P_1=\{x:\sum_ix_i=0\}$이며 $\text{tr}P_1=1$, $\text{tr}M=n-1$이다.
 
 스칼라 평균은 $\bar x=\mathbf1^Tx/n$이다. $x^TJ_nx/n=(\sum_ix_i)^2/n=n\bar x^2$로 다른 값이다. 임의의 실수 자료벡터 $W,Z$에 대해
 
@@ -30,25 +30,25 @@ $$\begin{aligned}S_{WW}&=\sum_i(W_i-\bar W)^2=W^TW-\frac{(\mathbf1^TW)^2}{n}=W^T
 
 이는 $MW=W-\bar W\mathbf1$이고 $M^TM=M$이기 때문에 성립한다. 표본공분산은 $S_{ZW}/(n-1)$이고, 두 표본분산이 양수일 때 표본상관은 $r_{ZW}=Z^TMW/\sqrt{(Z^TMZ)(W^TMW)}$이다. 이는 중심화된 두 벡터의 코사인이다.
 
-**예제.** $W=(1,2,3)^T$이면 $P_1W=(2,2,2)^T$, $MW=(-1,0,1)^T$, $S_{WW}=2$이고 표본분산은 1이다. Helmert 행렬 $H$를 이용하면 $H\mathbf1=\sqrt n e_1$이며 $HMH^T=\operatorname{diag}(0,I_{n-1})$이다. 즉 평균 방향을 제거하고 $n-1$개 직교대비를 남기는 연산이다.
+**예제.** $W=(1,2,3)^T$이면 $P_1W=(2,2,2)^T$, $MW=(-1,0,1)^T$, $S_{WW}=2$이고 표본분산은 1이다. Helmert 행렬 $H$를 이용하면 $H\mathbf1=\sqrt n e_1$이며 $HMH^T=\text{diag}(0,I_{n-1})$이다. 즉 평균 방향을 제거하고 $n-1$개 직교대비를 남기는 연산이다.
 
 ## 8.2. 이차형식의 기댓값과 OLS 자유도
 
-$E[e]=\mu$, $\operatorname{Cov}(e)=\Sigma$, $C$가 고정 행렬이고 유한 이차모멘트가 존재한다고 하자.
+$E[e]=\mu$, $\text{Cov}(e)=\Sigma$, $C$가 고정 행렬이고 유한 이차모멘트가 존재한다고 하자.
 
-$$E[e^TCe]=\operatorname{tr}(C\Sigma)+\mu^TC\mu.$$
+$$E[e^TCe]=\text{tr}(C\Sigma)+\mu^TC\mu.$$
 
-**증명.** $e^TCe=\operatorname{tr}(Cee^T)$이고 $E[ee^T]=\Sigma+\mu\mu^T$이므로 대각합의 선형성을 적용한다. $\square$
+**증명.** $e^TCe=\text{tr}(Cee^T)$이고 $E[ee^T]=\Sigma+\mu\mu^T$이므로 대각합의 선형성을 적용한다. $\square$
 
-고정 설계행렬 또는 $X$에 조건부로 $y=X\beta+e$, $E[e\mid X]=0$, $\operatorname{Cov}(e\mid X)=\sigma^2I_n$라 하자. $P_X=XX^+$, $M_X=I-P_X$이면 잔차는 $M_Xy=M_Xe$이다. 따라서
+고정 설계행렬 또는 $X$에 조건부로 $y=X\beta+e$, $E[e\mid X]=0$, $\text{Cov}(e\mid X)=\sigma^2I_n$라 하자. $P_X=XX^+$, $M_X=I-P_X$이면 잔차는 $M_Xy=M_Xe$이다. 따라서
 
-$$E[\mathrm{RSS}\mid X]=E[e^TM_Xe\mid X]=\sigma^2\operatorname{tr}M_X=\sigma^2(n-r(X)).$$
+$$E[\mathrm{RSS}\mid X]=E[e^TM_Xe\mid X]=\sigma^2\text{tr}M_X=\sigma^2(n-r(X)).$$
 
 $n>r(X)$이면 $\mathrm{RSS}/(n-r(X))$는 $\sigma^2$의 불편추정량이다. 이 기댓값 유도에는 정규분포 가정이 필요하지 않다. 단, 등분산만으로는 부족하고 오차의 공분산이 $\sigma^2I$라는 조건이 필요하다. $X$가 랜덤이면 조건부 가정을 사용한다.
 
 ### 회귀 제곱합 분해 및 정규성의 역할
 
-$y=X\beta+e$에서 $X$의 열공간에 절편 방향 $\mathbf1$이 포함되어 있다고 하자. 적합값 $\hat y=P_Xy$, 잔차 $\hat e=M_Xy$는 직교하며 $\mathbf1^T\hat e=0$이다. 따라서 $M_1\hat e=\hat e$이고 $M_1y=M_1\hat y+\hat e$이다. $M_1\hat y\in\operatorname{im}X$ (적합값과 평균 방향 모두 열공간에 있기 때문)이므로 잔차에 직교한다. 따라서
+$y=X\beta+e$에서 $X$의 열공간에 절편 방향 $\mathbf1$이 포함되어 있다고 하자. 적합값 $\hat y=P_Xy$, 잔차 $\hat e=M_Xy$는 직교하며 $\mathbf1^T\hat e=0$이다. 따라서 $M_1\hat e=\hat e$이고 $M_1y=M_1\hat y+\hat e$이다. $M_1\hat y\in\text{im}X$ (적합값과 평균 방향 모두 열공간에 있기 때문)이므로 잔차에 직교한다. 따라서
 
 $$\underbrace{y^TM_1y}_{\mathrm{TSS}}=\underbrace{\hat y^TM_1\hat y}_{\mathrm{ESS}}+\underbrace{\hat e^T\hat e}_{\mathrm{RSS}}.$$
 
@@ -58,7 +58,7 @@ $r(X)=p$이고 절편이 포함되면 $P_X-P_1$은 계수 $p-1$인 정사영이�
 
 ### 랜덤 설계 및 비등방성 오차
 
-본문의 $C$가 랜덤이면 $E[e^TCe]=\operatorname{tr}(C E[ee^T])$로 무조건 바꿀 수 없다. $X$가 고정되거나 조건부 $C=C(X)$인 경우에 $E[e^TCe\mid X]=\operatorname{tr}(C E[ee^T\mid X])$로 계산해야 한다. 평균 0이고 공분산 $\Sigma\ne\sigma^2I$이면 $E[\mathrm{RSS}\mid X]=\operatorname{tr}(M_X\Sigma)$이다. 등분산이더라도 오차의 시간적·공간적 상관이 존재할 경우 일반적인 $\sigma^2(n-p)$ 항등식은 성립하지 않는다. $\operatorname{tr}P_X/n=p/n$은 관측공간 중 투영 차원의 비율을 나타낼 뿐 데이터의 설명분산 비율 $R^2$와 같다는 뜻은 아니다.
+본문의 $C$가 랜덤이면 $E[e^TCe]=\text{tr}(C E[ee^T])$로 무조건 바꿀 수 없다. $X$가 고정되거나 조건부 $C=C(X)$인 경우에 $E[e^TCe\mid X]=\text{tr}(C E[ee^T\mid X])$로 계산해야 한다. 평균 0이고 공분산 $\Sigma\ne\sigma^2I$이면 $E[\mathrm{RSS}\mid X]=\text{tr}(M_X\Sigma)$이다. 등분산이더라도 오차의 시간적·공간적 상관이 존재할 경우 일반적인 $\sigma^2(n-p)$ 항등식은 성립하지 않는다. $\text{tr}P_X/n=p/n$은 관측공간 중 투영 차원의 비율을 나타낼 뿐 데이터의 설명분산 비율 $R^2$와 같다는 뜻은 아니다.
 
 ## 8.3. Frisch–Waugh–Lovell 정리와 부분상관
 
@@ -68,7 +68,7 @@ $$\hat\beta_X=(X^TM_ZX)^{-1}X^TM_Zy.$$
 
 **증명.** 전체 목적함수는 $\|y-Z\gamma-X\beta\|^2$이다. $\beta$를 고정하면 최적 $Z\gamma$는 $P_Z(y-X\beta)$이며 남은 목적함수는 $\|M_Z(y-X\beta)\|^2$이다. 이에 정규방정식을 적용하고 $M_Z^TM_Z=M_Z$를 이용한다. 전체 최대계수로 $M_ZX$의 열이 독립이므로 역행렬이 존재한다. $\square$
 
-$$\operatorname{Col}([Z\ X])=\operatorname{Col}(Z)\oplus_\perp\operatorname{Col}(M_ZX).$$
+$$\text{Col}([Z\ X])=\text{Col}(Z)\oplus_\perp\text{Col}(M_ZX).$$
 
 이는 $X=P_ZX+M_ZX$로 분해되며 후자가 전자 공간과 직교하기 때문이다. 그래서 $P_{[Z\ X]}=P_Z+P_{M_ZX}$이다.
 
@@ -114,9 +114,9 @@ $W=\Sigma^{-1}$에 대한 내적을 $\langle u,v\rangle_W=u^TWv$로 정한다. �
 
 확률벡터 $X,Y$의 평균을 제거하고 $C=\Sigma_{YX}\Sigma_{XX}^{-1}$로 두면 $R=Y-CX$의 공분산은
 
-$$\begin{aligned}\operatorname{Cov}(R)&=\Sigma_{YY}-C\Sigma_{XY}-\Sigma_{YX}C^T+C\Sigma_{XX}C^T\\&=\Sigma_{YY}-\Sigma_{YX}\Sigma_{XX}^{-1}\Sigma_{XY}.\end{aligned}$$
+$$\begin{aligned}\text{Cov}(R)&=\Sigma_{YY}-C\Sigma_{XY}-\Sigma_{YX}C^T+C\Sigma_{XX}C^T\\&=\Sigma_{YY}-\Sigma_{YX}\Sigma_{XX}^{-1}\Sigma_{XY}.\end{aligned}$$
 
-또한 $\operatorname{Cov}(R,X)=\Sigma_{YX}-C\Sigma_{XX}=0$이다. 공동정규에서는 이 비상관성이 독립성으로 이어져 조건부 공분산이 위 Schur 보완과 같다. 일반 분포에서는 비상관과 독립이 다르며 $E[Y\mid X]$가 반드시 선형일 이유도 없다. 따라서 이 결과는 선형 잔차의 공분산에 관한 정리이고, 일반적인 조건부 독립이나 인과 방향을 자동으로 판단할 수 없다.
+또한 $\text{Cov}(R,X)=\Sigma_{YX}-C\Sigma_{XX}=0$이다. 공동정규에서는 이 비상관성이 독립성으로 이어져 조건부 공분산이 위 Schur 보완과 같다. 일반 분포에서는 비상관과 독립이 다르며 $E[Y\mid X]$가 반드시 선형일 이유도 없다. 따라서 이 결과는 선형 잔차의 공분산에 관한 정리이고, 일반적인 조건부 독립이나 인과 방향을 자동으로 판단할 수 없다.
 
 ## 8.5. 다변량 Gaussian 적분 (Aitken 적분)
 
@@ -140,7 +140,7 @@ $\Sigma\succ0$인 공분산행렬을 $\Sigma=Q\Lambda Q^T$로 분해하고 $\Sig
 
 ### PCA의 변동 최대화와 압축률 계산
 
-$k$개의 직교축 $V_k$에 대한 총 설명분산은 $\operatorname{tr}(V_k^TSV_k)=\sum_{j=1}^k v_j^TSv_j$이다. $S$의 고유기저에서 각 고유방향이 선택된 공간에 사영되는 제곱계수를 $w_i$라 하면 $0\le w_i\le1$, $\sum_iw_i=k$이다. 따라서 감소하는 $\lambda_i$에 대해 $\sum_i\lambda_iw_i\le\sum_{i=1}^k\lambda_i$이다. 상위 고유벡터를 택하면 등호를 달성한다. 복원 오차는 $\|X_c-X_cV_kV_k^T\|_F^2=\|X_c\|_F^2-(n-1)\operatorname{tr}(V_k^TSV_k)$이므로 최대분산 문제는 직교사영 복원오차 최소화와 동치다.
+$k$개의 직교축 $V_k$에 대한 총 설명분산은 $\text{tr}(V_k^TSV_k)=\sum_{j=1}^k v_j^TSv_j$이다. $S$의 고유기저에서 각 고유방향이 선택된 공간에 사영되는 제곱계수를 $w_i$라 하면 $0\le w_i\le1$, $\sum_iw_i=k$이다. 따라서 감소하는 $\lambda_i$에 대해 $\sum_i\lambda_iw_i\le\sum_{i=1}^k\lambda_i$이다. 상위 고유벡터를 택하면 등호를 달성한다. 복원 오차는 $\|X_c-X_cV_kV_k^T\|_F^2=\|X_c\|_F^2-(n-1)\text{tr}(V_k^TSV_k)$이므로 최대분산 문제는 직교사영 복원오차 최소화와 동치다.
 
 완전한 compact SVD는 양의 특잇값 성분 $r$개를 모두 저장하므로 원행렬을 정확히 복원한다. 손실압축은 $k<r$개만 저장한다. 데이터의 차원 축소는 관측별 점수 $U_k\Sigma_k$의 $n\times k$ 표현을 뜻하고 원래 공간의 복원에는 $V_k$와 중심화의 평균값도 저장해야 한다. 일반 $m\times n$ 행렬의 full matrix 저장량은 $mn$, rank-$k$ 인수 저장량은 $km+k+kn$이다. 예를 들어 $1000\times800$ 행렬에서 $k=20$이면 $800000$개의 성분을 $20(1000+800+1)=36020$개의 성분으로 줄일 수 있다. 저장량은 원래의 약 4.50%이고 압축비는 약 22.2:1이다. 실제 파일 크기는 자료형, 형식, 부가정보에 따라 달라진다. 근사오차는 버린 특잇값들의 제곱합으로 계산한다. 특잇값이 천천히 감소하면 높은 압축률을 얻더라도 오차가 커질 수 있다.
 

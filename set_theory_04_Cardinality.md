@@ -12,7 +12,7 @@ $A\sim B$로 표기하기도 한다. 등기수 관계는 집합의 원소나 구
 
 등기수 관계가 동치관계인 이유는 다음과 같다.
 
-- 반사성: 항등함수 $\operatorname{id}_A:A\to A$가 전단사이므로 $A\approx A$이다.
+- 반사성: 항등함수 $\text{id}_A:A\to A$가 전단사이므로 $A\approx A$이다.
 - 대칭성: 전단사 $f:A\to B$의 역함수 $f^{-1}:B\to A$도 전단사이므로 $A\approx B\Rightarrow B\approx A$이다.
 - 추이성: 전단사 $f:A\to B$, $g:B\to C$의 합성 $g\circ f:A\to C$도 전단사이므로 $A\approx B\land B\approx C\Rightarrow A\approx C$이다.
 
@@ -227,7 +227,7 @@ $$\forall n\in\mathbb N\,(z\ne f(n)).$$
 
 ### 정의
 
-기수(cardinality)는 집합의 크기를 나타낸다. $|A|$, $\operatorname{card}(A)$ 또는 $\#A$로 표기한다. 이 문서에서는 $|A|$를 사용한다.
+기수(cardinality)는 집합의 크기를 나타낸다. $|A|$, $\text{card}(A)$ 또는 $\#A$로 표기한다. 이 문서에서는 $|A|$를 사용한다.
 
 $$|A|=|B|\Leftrightarrow A\approx B.$$
 

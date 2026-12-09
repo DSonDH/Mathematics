@@ -30,14 +30,14 @@ $2\mid 6$은 참이고 $4\mid 6$은 거짓이다.
 
 관계 $R\subseteq A\times B$에 대해 다음을 정의한다.
 
-- 정의역(domain): $\operatorname{dom}(R)=\{a\in A\mid\exists b\in B,\ (a,b)\in R\}$이다.
-- 치역(range, image): $\operatorname{ran}(R)=\{b\in B\mid\exists a\in A,\ (a,b)\in R\}$이다.
+- 정의역(domain): $\text{dom}(R)=\{a\in A\mid\exists b\in B,\ (a,b)\in R\}$이다.
+- 치역(range, image): $\text{ran}(R)=\{b\in B\mid\exists a\in A,\ (a,b)\in R\}$이다.
 
 이는 곱집합의 자연사영에 의한 상집합이다.
 
-$$\operatorname{dom}(R)=\pi_1(R),\qquad\operatorname{ran}(R)=\pi_2(R).$$
+$$\text{dom}(R)=\pi_1(R),\qquad\text{ran}(R)=\pi_2(R).$$
 
-일반적으로 $\operatorname{dom}(R)\subseteq A$, $\operatorname{ran}(R)\subseteq B$이며, 등호가 반드시 성립하는 것은 아니다.
+일반적으로 $\text{dom}(R)\subseteq A$, $\text{ran}(R)\subseteq B$이며, 등호가 반드시 성립하는 것은 아니다.
 
 ### 관계, 대응 및 함수
 
@@ -65,8 +65,8 @@ $$R^{-1}=\{(b,a)\in B\times A\mid(a,b)\in R\}.$$
 
 $$\begin{aligned}
 (R^{-1})^{-1}&=R,\\
-\operatorname{dom}(R^{-1})&=\operatorname{ran}(R),\\
-\operatorname{ran}(R^{-1})&=\operatorname{dom}(R).
+\text{dom}(R^{-1})&=\text{ran}(R),\\
+\text{ran}(R^{-1})&=\text{dom}(R).
 \end{aligned}$$
 
 역관계는 항상 정의되지만, 함수의 역관계가 역함수가 되려면 원래 함수가 전단사여야 한다(정의역과 공역을 서로 교환하는 역함수 기준).
@@ -327,11 +327,11 @@ $$R_\Pi=\{(x,y)\in X\times X\mid\exists B\in\Pi,\ (x\in B\land y\in B)\}.$$
 
 ### 동치관계와 분할의 일대일 대응
 
-$\operatorname{Eq}(X)$를 $X$ 위의 모든 동치관계의 집합, $\operatorname{Part}(X)$를 $X$의 모든 분할의 집합이라 하자. 다음 두 사상을 정의한다.
+$\text{Eq}(X)$를 $X$ 위의 모든 동치관계의 집합, $\text{Part}(X)$를 $X$의 모든 분할의 집합이라 하자. 다음 두 사상을 정의한다.
 
 $$\begin{aligned}
-\Phi:\operatorname{Eq}(X)&\to\operatorname{Part}(X),\qquad E\mapsto X/E,\\
-\Psi:\operatorname{Part}(X)&\to\operatorname{Eq}(X),\qquad\Pi\mapsto R_\Pi.
+\Phi:\text{Eq}(X)&\to\text{Part}(X),\qquad E\mapsto X/E,\\
+\Psi:\text{Part}(X)&\to\text{Eq}(X),\qquad\Pi\mapsto R_\Pi.
 \end{aligned}$$
 
 **정리 7.** $\Phi$와 $\Psi$는 서로의 역함수이다. 즉,
@@ -360,7 +360,7 @@ y\in[x]_{R_\Pi}
 
 따라서 $[x]_{R_\Pi}=B_x$이고 모든 동치류는 분할의 블록이다. 반대로 모든 블록은 비공집합이므로 각 블록에서 원소 $x$ 하나를 택해 그 블록이 $[x]_{R_\Pi}$와 같음을 보일 수 있다. 따라서 $X/R_\Pi=\Pi$이다.
 
-결국 $\Psi\circ\Phi=\operatorname{id}_{\operatorname{Eq}(X)}$이고 $\Phi\circ\Psi=\operatorname{id}_{\operatorname{Part}(X)}$이므로 두 집합 사이에 전단사가 존재한다.
+결국 $\Psi\circ\Phi=\text{id}_{\text{Eq}(X)}$이고 $\Phi\circ\Psi=\text{id}_{\text{Part}(X)}$이므로 두 집합 사이에 전단사가 존재한다.
 
 주의: $X/(X/E)=E$라는 표현은 적절하지 않다. $X/E$는 분할로서 순서쌍의 관계가 아니므로, 관계를 복원할 때에는 $R_{X/E}$라는 별도의 연산을 사용해야 한다.
 
