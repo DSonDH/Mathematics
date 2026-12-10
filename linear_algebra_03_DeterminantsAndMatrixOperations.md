@@ -5,7 +5,7 @@
 ## 공통 표기와 범위
 
 - $F$는 기본적으로 $\mathbb R$ 또는 $\mathbb C$이다. 내적에 의존하지 않는 행렬식과 행렬곱 정리는 임의의 체에서도 성립한다. 행렬의 성분은 가환성을 갖는다고 가정한다.
-- $A^T$는 전치, $A^*=\overline A^T$는 켤레전치, $\text{adj}A$는 여인수로 구성한 고전적 수반행렬(adjugate)이다. 세 기호를 혼동하지 않는다.
+- $A^T$는 전치, $A^*=\overline A^T$는 켤레전치, $\text{adj}A$는 여인수로 구성한 고전적 수반행렬(adjugate)이다. 
 - $[n]=\{1,\ldots,n\}$, $S_n$은 $[n]$의 순열 전체, $I_n$은 단위행렬이다. $I,J$가 행·열 인덱스 집합일 때 $A[I,J]$는 각각 오름차순으로 선택한 소행렬이다.
 - $r(A)=\text{rank}A$이며 계수에 관한 증명은 02장의 결과를 사용한다. 행렬식은 정사각행렬에만 정의한다. $0\times0$ 행렬의 행렬식은 1로 규약한다.
 - 04장에서 내적·정사영, 05장에서 고윳값·스펙트럼, 06장에서 양정치성·행렬분해, 07장에서 행렬미분, 08장에서 통계 응용을 상세히 다룬다. 이 장은 그 과정에서 사용될 대수적 항등식의 증명을 담당한다.
@@ -23,8 +23,9 @@ $$A=[u\ v]=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad\det A=ad-bc.$$
 일반 복소수 행렬의 행렬식은 복소수일 수 있다. 따라서 실수의 부호와 방향이라는 설명은 실수 선형공간에 적용하는 기하학적 해석이며, 복소수에서는 동일한 대수적 정의를 사용한다.
 
 ### 1.2. 순열 (permutation)과 부호
+Leibniz 공식으로 행렬식을 정의하기 위해 순열을 먼저 소개한다.
 
-**정의 1.1.** 순열은 $[n]\to[n]$인 전단사 $\sigma$다. 이를 $(\sigma(1),\ldots,\sigma(n))$으로 표기한다. 가능한 순열의 개수는 $n!$이다. 순열에서 위치 $i<j$임에도 $\sigma(i)>\sigma(j)$인 쌍을 역전(inversion)이라 한다.
+**정의 1.1.** 순열은 $[n]\to[n]$인 전단사 $\sigma$다. 이를 $(\sigma(1),\ldots,\sigma(n))$으로 표기한다. 가능한 순열의 개수는 $n!$이다. 순열에서 위치 $i<j$임에도 $\sigma(i)>\sigma(j)$인 쌍을 역전(inversion)이라 한다. $\#$은 원소갯수를 의미한다.
 
 $$\text{inv}(\sigma)=\#\{(i,j):1\le i<j\le n,\ \sigma(i)>\sigma(j)\}.$$
 
@@ -40,11 +41,45 @@ $$\text{sgn}(\sigma)=(-1)^{\text{inv}(\sigma)}$$
 
 $$\text{sgn}(\sigma\circ\tau)=\text{sgn}\sigma\text{sgn}\tau,\qquad\text{sgn}(\sigma^{-1})=\text{sgn}\sigma.$$
 
-**증명.** 인접한 두 위치를 교환하면 그 두 원소의 역전 여부만 뒤집힌다. 다른 원소와의 역전 관계 수의 합은 바뀌지 않으므로 역전 수의 홀짝이 바뀐다. 위치 $i<j$의 두 원소를 교환하는 연산은 인접 교환 $2(j-i)-1$번으로 구성되므로 역시 부호가 반전된다.
+**증명.** 
+**합성의 부호**. 합성은 $(\rho\circ t)(i)=\rho(t(i))$로 쓴다. 따라서 순열 $\rho$의 목록에서 두 위치를 바꾸는 것은 그 위치를 교환하는 전치 $t$를 오른쪽에 합성하는 것이다.
 
-모든 순열은 인접한 역전쌍을 반복하여 교환함으로써 항등순열로 만들 수 있다. 매 교환마다 역전 수가 1씩 줄어드므로 $\sigma$는 역전 수와 같은 횟수의 인접 전치로 표현된다. 임의의 $\tau$를 전치들의 합성으로 나타내고 이를 $\sigma$와 합성하면 전치 하나마다 부호가 반전된다. 따라서 합성의 부호는 각 부호의 곱이다. 마지막으로 $\sigma\sigma^{-1}=\text{id}$의 부호가 1이므로 $\text{sgn}(\sigma^{-1})=(\text{sgn}\sigma)^{-1}=\text{sgn}\sigma$이다. $\square$
+이제 $k=\operatorname{inv}(\tau)$라 하자. 순열에 인접한 역전쌍이 없으면 목록 전체가 증가하므로 항등순열 ($\mathrm{id}=(1,2,\ldots,n)$) 이다. 따라서 현재 순열이 항등순열이 아닌 동안 인접한 역전쌍을 하나씩 교환할 수 있다. 각 교환에서 역전 수가 정확히 $1$씩 줄어드므로, 적용한 전치를 순서대로 $t_1,\ldots,t_k$라 하면
 
-### 1.3. Leibniz 공식
+$$\tau\circ t_1\circ\cdots\circ t_k=\mathrm{id}.$$
+
+각 전치는 자기 자신의 역이므로 양변을 정리하면
+
+$$
+\tau=(t_1\circ\cdots\circ t_k)^{-1}
+=t_k\circ\cdots\circ t_1.
+$$
+
+이 등식을 $\sigma\circ\tau$에 대입한다.
+
+$$\sigma\circ\tau=\sigma\circ t_k\circ\cdots\circ t_1.$$
+
+오른쪽 식은 $\sigma$에서 시작하여 $t_k,t_{k-1},\ldots,t_1$을 차례로 오른쪽에 합성한 결과다. 매번 부호가 뒤집히므로
+
+$$
+\operatorname{sgn}(\sigma\circ\tau)
+=(-1)^k\operatorname{sgn}(\sigma)
+=\operatorname{sgn}(\tau)\operatorname{sgn}(\sigma).
+$$
+
+마지막 등식은 $k=\operatorname{inv}(\tau)$라는 정의에서 따른다.
+
+**역순열의 부호**. 방금 증명한 합성 공식을 적용하면
+
+$$
+1=\operatorname{sgn}(\mathrm{id})
+=\operatorname{sgn}(\sigma\circ\sigma^{-1})
+=\operatorname{sgn}(\sigma)\operatorname{sgn}(\sigma^{-1}).
+$$
+
+$\operatorname{sgn}(\sigma)\in\{-1,1\}$이므로 $\operatorname{sgn}(\sigma^{-1})=\operatorname{sgn}(\sigma)$이다. $\square$
+
+### 1.3. Leibniz 공식 (라이프니츠 공식)
 
 **정의 1.3 (행렬식, determinant).** $A=(a_{ij})\in F^{n\times n}$에 대해
 
@@ -1065,8 +1100,6 @@ $$[A\otimes B_1\quad A\otimes B_2]=\begin{pmatrix}1&0&2&0\\0&1&0&2\end{pmatrix}.
 
 ## 12. 연습문제
 
-기존 03의 문제와 수치를 유지하고, 새로 도입한 정리 및 실제 행렬 계산에 관한 문제를 추가하였다.
-
 **1.** 행렬식의 각 열에 대한 선형성과 행렬 전체에 대한 비선형성을 구별하여 설명하고 반례를 제시하라.
 
 **2.** Woodbury 항등식을 직접 곱하여 증명하고 필요한 가역성 조건을 명시하라.
@@ -1347,5 +1380,3 @@ $$A\otimes B=\begin{pmatrix}2B&B\\0&3B\end{pmatrix}=\begin{pmatrix}2&4&1&2\\0&8&
 3. H. C. Pinkham, *Linear Algebra*, §11.8 The Cauchy–Binet Theorem. [Columbia University 교재](https://www.math.columbia.edu/department/pinkham/HCP_LinearAlgebra.pdf). 직사각행렬 곱의 소행렬식 전개.
 4. Stephen Boyd and Lieven Vandenberghe (2004), *Convex Optimization*, Appendix A.5.5 Schur complement. [공개 교재](https://web.stanford.edu/~boyd/cvxbook/). 블록 소거, Schur 보완 및 양정치성의 연결.
 5. Kaare Brandt Petersen and Michael Syskind Pedersen (2012), *The Matrix Cookbook*. [DTU 공개 자료](https://www2.imm.dtu.dk/pubdb/pubs/3274-full.html). 행렬식·역행렬·대각합 및 저계수 갱신·Kronecker 곱의 항등식.
-
-위 자료의 정의 및 정리와 비교 검토하였으며 각 항등식의 증명과 수치 예제는 이 노트의 표기법에 맞추어 직접 전개하였다.
