@@ -1,1430 +1,507 @@
-# 5. 고윳값과 스펙트럼 이론
+# 05. 고윳값과 스펙트럼 이론
 
-> **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\text{rank}A$, $\text{Col}(A)=\text{im}A$로 쓴다.
+고윳값은 선형사상이 벡터를 한 고유방향에서 얼마나 늘리거나 줄이는지를 나타낸다. 고유벡터로 기저를 만들 수 있으면 행렬을 대각화할 수 있다. 이 장에서는 고유벡터가 부족할 때의 Jordan 표준형과, 정규직교 고유기저가 존재할 때의 스펙트럼 분해까지 다룬다.
 
-TODO: 개념 추가: 불변부분공간과 제한사상, 다항식 환과 Bézout 항등식
+$F=\mathbb R$ 또는 $\mathbb C$, $A\in F^{n\times n}$, $n\ge1$을 기본으로 한다. 벡터는 열벡터이며 $I=I_n$이다. 04와 같이 내적은 두 번째 인수에 선형인 $\langle x,y\rangle=x^*y$를 사용한다. 행렬의 계수는 $r(A)=\dim\text{im}A$로 쓴다.
 
-## 5.0. 복소벡터공간과 복소내적공간 (Complex vector and inner product spaces)
+## 5.0. 복소수체 위에서 행렬을 읽는 법
 
-실수 행렬만 다루더라도 특성다항식의 근이 복소수일 수 있다. 또한 실수 행렬의 직교 대각화보다 더 일반적인 유니터리 대각화를 이해하기 위해서는 복소수체 위의 벡터공간, 복소켤레, 복소내적 및 켤레전치의 개념을 먼저 정의해야 한다.
+$z\in\mathbb C^n$은 유일하게 $z=a+ib$ ($a,b\in\mathbb R^n$)로 쓰인다. $\text{Re}z=a$, $\text{Im}z=b$, $\bar z=a-ib$이다. $\mathbb C^n$의 복소기저는 $(e_1,\ldots,e_n)$이다. 실수 스칼라만 사용하면 $(e_1,\ldots,e_n,ie_1,\ldots,ie_n)$이 기저다. 실수계수 선형결합의 실수부와 허수부를 각각 비교하면 독립성이 나오고 $a+ib$ 표현으로 생성성이 나오므로, 두 차원은 각각 $n$과 $2n$이다.
 
-### 5.0.1. 복소벡터공간의 정의
-
-**정의.** 복소수체 $\mathbb C$ 위의 벡터공간을 복소벡터공간 (complex vector space)이라 한다. 집합 $V$에 덧셈 $V\times V\to V$과 스칼라배 $\mathbb C\times V\to V$가 정의되어 있고, 벡터공간 공리를 만족한다. 즉 $(V,+)$는 아벨군이며, 모든 $a,b\in\mathbb C$, $u,v\in V$에 대해
-
-$$a(bv)=(ab)v,\quad 1v=v,\quad a(u+v)=au+av,\quad (a+b)v=av+bv$$
-
-가 성립한다. 복소수체 위의 가군이라는 표현과 동치다.
-
-**예제.** 모든 복소 $n$-튜플의 집합
-
-$$\mathbb C^n=\{(z_1,\ldots,z_n)^T:z_j\in\mathbb C\}$$
-
-은 성분별 연산 아래 복소벡터공간을 이룬다. 복소수체 기준으로 차원은 $n$이다. 스칼라를 실수로 제한하면 같은 집합을 실수벡터공간으로 간주할 수 있으며 차원은 $2n$이다. 실제로 복소기저 $e_1,\ldots,e_n$에서 실수기저 $e_1,\ldots,e_n,ie_1,\ldots,ie_n$을 얻는다. 따라서 차원은 반드시 어떤 체에 대한 차원인지 명시해야 한다.
-
-### 5.0.2. 실수부, 허수부와 복소켤레
-
-벡터 $v\in\mathbb C^n$의 각 성분을 $v_j=a_j+ib_j$ ($a_j,b_j\in\mathbb R$)로 표현하자. 그러면
-
-$$v=(a_1+ib_1,\ldots,a_n+ib_n)^T=a+ib,$$
-
-$$\text{Re}(v)=a=(a_1,\ldots,a_n)^T,\qquad \text{Im}(v)=b=(b_1,\ldots,b_n)^T.$$
-
-**정의.** 벡터의 복소켤레 (complex conjugate)는 각 성분의 켤레를 취한 벡터다.
-
-$$\bar v=(\overline{v_1},\ldots,\overline{v_n})^T=a-ib.$$
-
-행렬 $A=(a_{ij})\in\mathbb C^{m\times n}$에 대해서도 성분별로 $\bar A=(\overline{a_{ij}})$를 정의한다. 켤레는 행과 열의 위치를 바꾸지 않는다.
-
-| 구분 | 성질 | 가정 |
-|---|---|---|
-| 이중 켤레 | $\overline{\bar v}=v$, $\overline{\bar A}=A$ | 일반 복소벡터·행렬 |
-| 실수 성분 판정 | $\bar v=v$, $\bar A=A$ | 각각 실수벡터·실수행렬과 동치 |
-| 덧셈과 뺄셈 | $\overline{u\pm v}=\bar u\pm\bar v$ | 같은 크기 |
-| 스칼라배 | $\overline{cv}=\bar c\bar v$, $\overline{cA}=\bar c\bar A$ | $c\in\mathbb C$ |
-| 행렬의 합과 차 | $\overline{A\pm B}=\bar A\pm\bar B$ | 같은 크기 |
-| 행렬곱 | $\overline{AB}=\bar A\bar B$ | 크기가 호환됨 |
-| 전치와 켤레 | $\overline{A^T}=(\bar A)^T$ | 일반 복소행렬 |
-
-**증명.** 벡터와 행렬의 합, 차, 스칼라배는 성분별로 계산되므로 복소수의 켤레 연산법칙을 적용하면 된다. 행렬곱은 $\overline{(AB)_{ij}}=\overline{\sum_k a_{ik}b_{kj}}=\sum_k\bar a_{ik}\bar b_{kj}=(\bar A\bar B)_{ij}$이다. 따라서 켤레만 취할 때에는 곱의 순서가 바뀌지 않는다. $\square$
-
-**주의.** 켤레사상 $v\mapsto\bar v$는 실수에 대해서는 선형이지만 복소수에 대해서는 켤레선형 (conjugate-linear)이다. 예를 들어 $\overline{iv}=-i\bar v$이므로 일반적으로 $\overline{iv}\ne i\bar v$이다.
-
-### 5.0.3. 복소내적 (Complex inner product)
-
-**정의.** 복소벡터공간 $V$의 내적은 $\langle\cdot,\cdot\rangle:V\times V\to\mathbb C$인 함수로 다음 조건을 만족한다. 이 노트의 규약은 **두 번째 인수에 대해 선형**이다.
-
-1. 켤레대칭성: $\langle u,v\rangle=\overline{\langle v,u\rangle}$.
-2. 두 번째 인수의 선형성: $\langle u,av+bw\rangle=a\langle u,v\rangle+b\langle u,w\rangle$.
-3. 양의 정부호성: $\langle v,v\rangle\ge0$, 그리고 $\langle v,v\rangle=0\iff v=0$이다.
-
-첫 번째 인수의 켤레선형성은 첫 두 조건에서 유도된다.
-
-$$\begin{aligned}\langle au+bv,w\rangle&=\overline{\langle w,au+bv\rangle}\\&=\overline{a\langle w,u\rangle+b\langle w,v\rangle}\\&=\bar a\langle u,w\rangle+\bar b\langle v,w\rangle.\end{aligned}$$
-
-복소 내적을 두 인수 모두에 대해 선형으로 정의하면 $\langle iv,iv\rangle=i^2\langle v,v\rangle=-\langle v,v\rangle$가 되어 양의 정부호성과 모순이다. 따라서 하나의 인수에는 반드시 켤레선형성을 사용한다.
-
-**표준 복소내적.** $u,v\in\mathbb C^n$에서
-
-$$\boxed{\langle u,v\rangle=u^*v=\sum_{j=1}^n\overline{u_j}v_j}.$$
-
-이는 켤레대칭성 및 선형성을 만족하며 $\langle v,v\rangle=\sum_j|v_j|^2\ge0$이고 영일 필요충분조건은 모든 $v_j=0$인 것이다. 따라서 내적의 세 공리를 만족한다. 내적에서 유도되는 노름은
-
-$$\|v\|=\sqrt{v^*v}=\sqrt{\sum_{j=1}^n|v_j|^2}$$
-
-이며 거리 $d(u,v)=\|u-v\|$, 직교성 $u\perp v\iff u^*v=0$을 정의할 수 있다.
-
-06 원본에서는 첫 번째 인수에 대해 선형인 규약 $\langle u,v\rangle_{\rm alt}=\sum_j u_j\overline{v_j}$을 사용하였다. 이 규약도 유효하나 $\langle u,v\rangle_{\rm alt}=\overline{\langle u,v\rangle}$이므로 05 원본의 표준 규약과 혼용해서는 안 된다. 이 통합본에서는 전체 증명과 연습문제에 05의 규약을 적용한다.
-
-**Cauchy–Schwarz 부등식.** $u\ne0$이면 $c=\langle u,v\rangle/\|u\|^2$에 대해
-
-$$0\le\|v-cu\|^2=\|v\|^2-\frac{|\langle u,v\rangle|^2}{\|u\|^2}.$$
-
-따라서 $|\langle u,v\rangle|\le\|u\|\|v\|$이다. $u=0$일 때도 자명하며 등호는 두 벡터가 선형종속일 때 성립한다. Gram–Schmidt에서 정사영 성분은 $q\langle q,v\rangle$이다. 이 내적 규약은 복소 고유공간에서 정규직교기저를 구성할 때에도 동일하게 적용한다.
-
-**계산 예제.** $u=(1+i,2)^T$, $v=(i,1-i)^T$이면
-
-$$\langle u,v\rangle=(1-i)i+2(1-i)=3-i,\quad\langle v,u\rangle=3+i.$$
-
-또한 $\|u\|=\sqrt6$, $\|v\|=\sqrt3$이다. 복소내적은 일반적으로 복소수지만 자신의 노름 제곱에 해당하는 내적은 음이 아닌 실수다.
-
-### 5.0.4. 켤레전치와 수반사상 (Conjugate transpose and adjoint)
-
-**정의.** $A=(a_{ij})\in\mathbb C^{m\times n}$의 켤레전치 또는 에르미트 전치 (conjugate transpose, Hermitian transpose)는 다음과 같다.
-
-$$A^*=\overline{A^T}=(\bar A)^T\in\mathbb C^{n\times m},\qquad (A^*)_{ij}=\overline{a_{ji}}.$$
-
-$A^H$로 표기하기도 한다. 실수행렬에서는 $A^*=A^T$이다. 여인수행렬의 전치를 의미하는 $\text{adj}(A)$와도 구별해야 한다.
-
-**예제.**
-
-$$A=\begin{pmatrix}1+i&2-3i\\4&i\end{pmatrix},\qquad A^*=\begin{pmatrix}1-i&4\\2+3i&-i\end{pmatrix}.$$
-
-**정리 (켤레전치의 성질).** 크기가 호환되는 복소행렬 $A,B$와 $c\in\mathbb C$에 대해
-
-$$ (A^*)^*=A,\qquad (A\pm B)^*=A^*\pm B^*,\qquad (cA)^*=\bar c A^*,\qquad (AB)^*=B^*A^*.$$
-
-**증명.** 켤레와 전치의 성질을 연속 적용하면 $(AB)^*=\overline{(AB)^T}=\overline{B^TA^T}=\bar B^T\bar A^T=B^*A^*$이다. 나머지 식은 성분별 계산으로 확인할 수 있다. $\square$
-
-표준 복소내적에 대해 $A:\mathbb C^n\to\mathbb C^m$의 수반사상은 $A^*:\mathbb C^m\to\mathbb C^n$으로 표현된다. 실제로
-
-$$\langle Ax,y\rangle=(Ax)^*y=x^*A^*y=\langle x,A^*y\rangle.$$
-
-이 항등식은 5.6절 스펙트럼 정리의 불변부분공간 및 고유벡터 직교성 증명에 사용된다.
-
-## 5.1. 고윳값, 고유공간, 특성다항식
-
-**정의.** 정사각행렬 $A$에 대해 $Av=\lambda v$인 $v\ne0$가 존재하면 $\lambda$를 고윳값, $v$를 고유벡터라 한다. 고유공간은 $E_\lambda=\ker(A-\lambda I)$이다. 고유공간은 영벡터를 포함하지만 영벡터 자체는 고유벡터가 아니다.
-
-특성다항식은 $\chi_A(t)=\det(tI-A)$이다. $\lambda$가 고윳값일 필요충분조건은 $\chi_A(\lambda)=0$이다. 이는 $A-\lambda I$의 핵이 자명하지 않다는 조건과 가역성 정리에서 따른다.
-
-복소수에서는 대수학의 기본정리에 의해 $n$개의 근이 대수적 중복도를 포함하여 존재한다. 실수에서는 특성다항식이 실수 근으로 분해되지 않을 수 있다. 예컨대 90도 평면 회전행렬은 실수 고윳값이 없다.
-
-실수 행렬 $A$에서 $Av=\lambda v$이면 켤레를 취하여 $A\bar v=\bar\lambda\bar v$를 얻는다. 따라서 비실수 고윳값은 켤레쌍으로 나타난다. 실수 고윳값이면 실수 고유벡터를 선택할 수 있으나 모든 복소 고유벡터가 실수라는 뜻은 아니다. 또한 $\chi_{A^T}=\chi_A$이므로 전치행렬은 같은 고윳값을 갖지만 같은 고유벡터를 가질 필요는 없다.
-
-### 실수행렬의 복소 고윳값과 켤레쌍에 관한 정리
-
-**정리.** $A\in\mathbb R^{n\times n}$, $v\in\mathbb C^n\setminus\{0\}$, $\lambda\in\mathbb C$에서 $Av=\lambda v$라면 $A\bar v=\bar\lambda\bar v$이다. 특히 $\lambda$가 비실수이면 $\bar\lambda\ne\lambda$이고, 두 값은 대수적 중복도와 기하적 중복도가 각각 같다.
-
-**증명.** $A=\bar A$이므로 $\overline{Av}=\bar A\bar v=A\bar v=\bar\lambda\bar v$이다. $v\ne0$이면 $\bar v\ne0$이다. 특성다항식은 실수 계수이므로 $\chi_A(\bar\lambda)=\overline{\chi_A(\lambda)}=0$이고 근의 중복도도 같다. 켤레사상은 $E_\lambda$와 $E_{\bar\lambda}$ 사이에서 전단사 켤레선형사상이므로 독립인 기저를 독립인 기저로 보내며 두 공간의 복소차원도 같다. $\square$
-
-**따름정리.** $\lambda\in\mathbb R$인 경우 $v=a+ib$를 대입하면 $Aa+iAb=\lambda a+i\lambda b$이다. 실수부와 허수부를 각각 비교하여 $Aa=\lambda a$, $Ab=\lambda b$를 얻는다. $a,b$ 중 적어도 하나가 영이 아니므로 실수 고유벡터를 선택할 수 있다. 이 결과에는 $\lambda>0$이라는 조건이 필요하지 않다.
-
-**예제.** $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$에서 $\lambda^2+1=0$이므로 복소 고윳값은 $i,-i$이다. 각각 $v=(1,-i)^T$, $\bar v=(1,i)^T$를 고유벡터로 택할 수 있다. $\mathbb R$ 위에서는 고유벡터가 없지만 $\mathbb C$ 위에서는 독립인 두 고유벡터가 있어 대각화가 가능하다.
-
-**2차 실수행렬의 판별식.** $\chi_A(t)=t^2-\text{tr}(A)t+\det A$이므로 $\Delta=(\text{tr}A)^2-4\det A<0$이면
-
-$$\lambda_{1,2}=\frac{\text{tr}A\pm i\sqrt{-\Delta}}{2}$$
-
-인 서로 다른 비실수 켤레쌍을 갖는다. 이 식은 06 원본의 켤레 고윳값 연습문제에서 사용된다.
-
-**정리.** 다항식 $p$에 대해 $Av=\lambda v$이면 $p(A)v=p(\lambda)v$이다. 귀납적으로 $A^kv=\lambda^kv$를 얻고 선형결합하면 된다. 특히 $cA$, $A^k$, 가역일 때 $A^{-1}$의 대응 고윳값은 각각 $c\lambda$, $\lambda^k$, $\lambda^{-1}$이다.
-
-### 고윳값의 존재조건과 다항식에 의한 변화
-
-자기사상 $T:V\to V$가 영이 아닌 벡터 $v$에 대해 $T(v)=\lambda v$를 만족하면 그 1차원 방향이 보존된다. $\lambda=0$은 그 방향이 영벡터로 붕괴한다는 의미다. 일반 벡터는 여러 고유방향의 결합일 수 있으며, 모든 행렬이 고유벡터만으로 기저를 구성할 수 있는 것은 아니다.
-
-정사각행렬의 고윳값 여부는 $Av=\lambda v$ ($v\ne0$)와 $(A-\lambda I)v=0$ 사이의 동치로부터 시작한다. 비자명한 핵, 비가역, 행렬식 0은 3장 정리에 의해 동치다. 대우로 $\lambda$가 고윳값이 아니면 $A-\lambda I$가 가역이다.
-
-다항식 $p(t)=\sum_{k=0}^s c_kt^k$에 대해 $p(A)v=\sum_kc_kA^kv=\sum_kc_k\lambda^kv=p(\lambda)v$이다. 이는 원래 고유벡터가 새로운 행렬의 고유벡터로 남는다는 뜻이지 두 행렬의 고유공간 집합이 항상 같다는 뜻은 아니다. 예컨대 $A=\text{diag}(1,-1)$에서 $A^2=I$이므로 원래의 두 고유공간이 하나로 합쳐진다. $c=0$인 스칼라배에서도 같은 일이 발생한다. 행렬 지수함수는 $e^Av=e^\lambda v$이다. 복소수에서 $e^{\lambda_1}=e^{\lambda_2}$일 수 있어 역시 역방향의 고유벡터 일치가 보장되지 않는다.
-
->### 고윳값의 합과 곱
->$n \times n$ 행렬 $A$의 고윳값을 $\lambda_1, \lambda_2, \dots, \lambda_n$이라 하면 (중복도 포함)
->
->**고윳값의 합:**
->
->$$\sum_{i=1}^n \lambda_i = \text{tr}(A)$$
->
->여기서 $\text{tr}(A)$는 대각합(trace), 즉 대각성분들의 합이다.
->
->**고윳값의 곱:**
->
->$$\prod_{i=1}^n \lambda_i = \det(A)$$
->
->**증명 스케치:**  
->고유다항식 $\det(\lambda I - A)$는 $n$차 다항식이며 $\det(\lambda I - A) = (\lambda - \lambda_1)(\lambda - \lambda_2) \cdots (\lambda - \lambda_n)$ 로 인수분해된다.
->
->이를 전개하면
->- $\lambda^{n-1}$의 계수는 $-(\lambda_1 + \lambda_2 + \cdots + \lambda_n)$
->- 상수항은 $(-1)^n \lambda_1 \lambda_2 \cdots \lambda_n$
->
->한편 $\det(\lambda I - A)$를 직접 계산하면
->- $\lambda^{n-1}$의 계수는 $-\text{tr}(A)$
->- 상수항은 $(-1)^n \det(A)$
->
->따라서 계수를 비교하면 위의 결과를 얻는다.
->
->--- 
->
->추가 성질:
->
->실수 대칭행렬에서는 $\text{tr}(A^TA)=\sum_{i=1}^n\lambda_i^2$이다. 일반 행렬에서는 이 식이 성립하지 않는다. 복소 정규행렬에서는 $\text{tr}(A^*A)=\sum_{i=1}^n|\lambda_i|^2$이며, 임의의 행렬에서는 $\text{tr}(A^*A)$가 특잇값 제곱의 합이다 (5.7절).
->
->가역인 행렬에 대해서는 $\text{tr}(A^{-1}) = \sum_{i=1}^n \lambda_i^{-1}$이다.
->
->
->### 고윳값 관련 성질들
->
->$A\in\mathbb F^{n\times n}$, $\lambda\in\mathbb F$에 대하여 다음 명제들은 모두 동치다.
->
->$$
->\boxed{
->\begin{aligned}
->&(1)\ \lambda\text{는 }A\text{의 고윳값이다}\\
->\Longleftrightarrow\;&(2)\ \ker(A-\lambda I)\neq\{\mathbf0\}\\
->\Longleftrightarrow\;&(3)\ A-\lambda I\text{는 가역행렬이 아니다}\\
->\Longleftrightarrow\;&(4)\ \det(A-\lambda I)=0.
->\end{aligned}}
->$$
->
->따라서 그 대우로
->
->$$
->\boxed{
->\lambda\text{가 }A\text{의 고윳값이 아니다}
->\iff A-\lambda I\text{는 가역행렬이다}
->}
->$$
->
->가 성립한다.
->
->---
->
->1. 고윳값과 영공간의 관계
->
->고윳값의 정의에 따르면 $\lambda$가 $A$의 고윳값이라는 것은 영이 아닌 벡터 $\mathbf v$가 존재하여 $A\mathbf v=\lambda\mathbf v$ 를 만족한다는 뜻이다.  
->이 식을 이항하면 $A\mathbf v-\lambda\mathbf v=0.$ 그리고 $\lambda\mathbf v=\lambda I\mathbf v$이므로 $(A-\lambda I)\mathbf v=0.$
->
->따라서 $\lambda$ 가 고윳값 이라는 것은 정확히 $\mathbf v\neq0,\quad \mathbf v\in\ker(A-\lambda I)$ 인 벡터가 존재한다는 뜻이다. 즉,
->
->$$
->\boxed{
->\lambda\text{가 }A\text{의 고윳값} \iff \ker(A-\lambda I)\neq\{\mathbf0\}
->}
->$$
->
->---
->
->2. 영공간이 자명하지 않으면 왜 비가역인가
->
->일반적인 정사각행렬 $B\in\mathbb F^{n\times n}$를 생각하자. 먼저 $B$가 가역행렬이라고 가정하자. 만약 $B\mathbf v=0$ 이면 $B^{-1}B\mathbf v=B^{-1}0$ 이므로 $\mathbf v=0$ 이다. 즉, 가역행렬의 영공간은 반드시 $\ker(B)=\{\mathbf0\}$ 이다. 그러므로 그 대우에 의해 $\ker(B)\neq\{\mathbf0\} \Rightarrow B\text{는 가역이 아니다}$
->
->반대 방향도 증명할 수 있다. $\ker(B)=\{\mathbf0\}$라고 하자. 이는 선형사상
->
->$$
->T_B:\mathbb F^n\to\mathbb F^n,\quad T_B(\mathbf v)=B\mathbf v
->$$
->
->가 단사라는 뜻이다.
->
->rank-nullity 정리에 의해 $\dim\ker(B)+\text{rank}(B)=n$ 이다. $\dim\ker(B)=0$이므로 $\text{rank}(B)=n.$ 따라서 $B$의 상공간은 $n$차원이고, $\text{Im}(B)=\mathbb F^n$ 이다. 즉, $T_B$는 전사다. 결국 $T_B$는 일대일 대응이므로 역선형사상이 존재한다. 따라서 $B$는 가역이다.
->
->그러므로 $\ker(B)=\{\mathbf0\} \iff B\text{는 가역이다}$ 이며, 동치의 부정을 취하면
->
->$$
->\boxed{
->\ker(B)\neq\{\mathbf0\} \iff B\text{는 가역이 아니다}
->}
->$$
->
->이다. 여기서 $B=A-\lambda I$를 대입하면
->
->$$
->\boxed{
->\ker(A-\lambda I)\neq\{\mathbf0\} \iff A-\lambda I\text{는 가역이 아니다}
->}
->$$
->
->를 얻는다.
->
->---
->
->3. 행렬식과 가역성의 관계
->
->정사각행렬 $B$에 관한 가역행렬 정리에 의해 $B$ 가 가역 $\iff \det(B)\neq0$ 이다. 따라서 $B$ 가 비가역 $\iff \det(B)=0$
->
->$B=A-\lambda I$를 대입하면
->
->$$
->\boxed{
->A-\lambda I\text{가 비가역} \iff \det(A-\lambda I)=0
->}
->$$
->
->따라서 특성방정식 $\det(A-\lambda I)=0$ 의 해가 바로 $A$의 고윳값이 된다.
->
->---
->
->4.  $\lambda$ 가 고윳값이 아니면 $A-\lambda I$ 는 가역이다 
->
->$\lambda$가 $A$의 고윳값이 아니라고 가정한다. 그러면 고윳값의 정의에 의해 $A\mathbf v=\lambda\mathbf v$ 를 만족하는 영이 아닌 벡터 $\mathbf v$가 존재하지 않는다. 그런데
->
->$A\mathbf v=\lambda\mathbf v \iff (A-\lambda I)\mathbf v=0$ 이므로 $(A-\lambda I)\mathbf v=0$ 의 해는 $\mathbf v=0$뿐이다. 따라서
->
->$$
->\ker(A-\lambda I)=\{\mathbf0\}.
->$$
->
->rank-nullity 정리에 의해 $\text{rank}(A-\lambda I) =n-\dim\ker(A-\lambda I) =n.$  
->즉, $A-\lambda I$는 완전계수 정사각행렬이므로 가역이다. 따라서
->
->$$
->\boxed{
->\lambda\text{가 고윳값이 아니면 } A-\lambda I\text{는 가역이다}
->}
->$$
->
->---
->5. 일반 행렬에서 서로 다른 고윳값에 대응하는 고유벡터들은 선형독립이지만, 반드시 직교하지는 않는다. 실수 대칭행렬 또는 복소 정규행렬이면 서로 다른 고윳값의 고유벡터들은 서로 직교한다.
->
->---
->
->6. $A$가 $n\times n$ 정사각행렬이고 $C$가 가역행렬이면, $A$와 $CAC^{-1}$는 같은 특성다항식과 같은 고윳값을 갖는다. 특히 $C$가 직교행렬이면 $C^{-1}=C^T$이므로 $A$와 $CAC^T$는 같은 고윳값을 갖는다. 
-
-
-### 멱등행렬과 직교행렬의 고유치
-**정리 1 (직교행렬의 고유치):**  
-FIXME: 직교행렬의 고윳값은 반드시 \(\pm1\)이라는 주장
-
-$A$가 $n \times n$ 직교행렬이면, $A$의 고유치는 $\pm 1$이다.
-
-**설명:**  
-직교행렬 $A$는 $AA^T = A^TA = I$를 만족한다. $\lambda$가 고유치, $\mathbf{v}$가 대응하는 고유벡터라면 $A\mathbf{v} = \lambda\mathbf{v}$이다.
-
-**정리 2 (멱등행렬의 고유치):**  
-$n \times n$ 차 멱등행렬(idempotent matrix) $B$ (즉, $B^2 = B$)의 고유치는 0 또는 1이다.
-
-**설명:**  
-$B\mathbf{v} = \lambda\mathbf{v}$이면 $B^2\mathbf{v} = \lambda^2\mathbf{v}$이다. $B^2 = B$이므로 $B\mathbf{v} = \lambda^2\mathbf{v}$이다. 따라서 $\lambda\mathbf{v} = \lambda^2\mathbf{v}$이므로 $\lambda(\lambda - 1) = 0$, 즉 $\lambda = 0$ 또는 $\lambda = 1$이다.
-
-**정리 3 (멱등행렬의 고유치와 계수):**  
-$B$가 계수(rank) $r$을 갖는 $n \times n$ 차 멱등행렬이라면:
-- $B$는 정확히 $r$개의 1을 고유치로 갖는다 (1의 대수적 중복도는 $r$)
-- 0의 대수적 중복도는 $n - r$이다
-
-**설명:**  
-멱등행렬의 경우 $\text{rank}(B) = \text{tr}(B)$가 성립한다. 고유치의 합이 대각합과 같으므로, 1이 $r$개, 0이 $n-r$개 존재한다.
-
-### 대칭 비음정치행렬의 고유치
-**정의:**  
-- 양정치행렬(positive definite): 모든 $\mathbf{x} \neq \mathbf 0$에 대해 $\mathbf{x}^TA\mathbf{x} > 0$
-- 양반정치행렬(positive semidefinite): 모든 $\mathbf{x}$에 대해 $\mathbf{x}^TA\mathbf{x} \geq 0$
-- 비음정치행렬: 양반정치행렬과 동일한 의미
-
-**정리 4 (양정치행렬의 필요충분조건):**  
-대칭행렬 $A$가 양정치행렬이 되는 필요충분조건은 $A$의 모든 고유치가 양수인 것이다.
-
-**증명**: 대칭행렬은 대각화 가능하고, $A = Q\Lambda Q^T$ (스펙트럼 정리)에서 $\Lambda = \text{diag}(\lambda_1, \ldots, \lambda_n)$이고 $Q$는 직교행렬이면, $x^TAx = x^TQ\Lambda Q^Tx = y^T\Lambda y = \sum \lambda_i y_i^2$ (여기서 $y = Q^Tx$는 치환)이다. 모든 $x \neq 0$에 대해 $x^TAx > 0$ $\Leftrightarrow$ 모든 $\lambda_i > 0$
-
-* **모든 주 소행렬식(leading principal minor)이 양수이다**   
-  **증명**: $k \times k$ 좌상단 부분행렬 $A_k$는 양정치이고, 귀납적으로 $\det(A_k) > 0$임을 보인다. (Sylvester 판정법)
-
-* **$A = B^TB$로 표현될 때 $B$가 열 최대계수 행렬이다**   
-  **증명**: $A$가 양정치이면 $A = Q\Lambda Q^T$에서 $B = Q\Lambda^{1/2}$로 놓으면 $B^TB = \Lambda^{1/2}Q^TQ\Lambda^{1/2} = A$. $B$의 계수는 $\Lambda^{1/2}$의 0이 아닌 대각원소 개수이며, 모든 $\lambda_i > 0$이므로 $\text{rank}(B) = n$ (열 최대계수)
-
-* **$\Sigma = \Sigma^{1/2} (\Sigma^{1/2})^T$ 인 실수가 원소인 대칭행렬 $\Sigma^{1/2}$가 존재한다**    
-  **증명**: 위의 세 번째 조건과 동일하다. $\Sigma^{1/2}$는 $A$의 제곱근 행렬이고, 대칭인 양정치 행렬의 제곱근 역시 대칭 양정치이다.
-
-**정리 5 (양반정치행렬의 필요충분조건 1):**  
-$A$가 대칭행렬일 때, $A$가 양반정치행렬이 될 필요충분조건은 $A$의 모든 고유치가 0 이상이고, 적어도 하나의 고유치는 0인 것이다.
-FIXME: 	양반정치행렬은 반드시 영인 고윳값을 가진다는 주장
-
-
-**정리 6 (비음정치행렬의 필요충분조건 2):**  
-$A$가 대칭행렬일 때, $A$가 비음정치행렬이 될 필요충분조건은 $A$의 모든 주소행렬식(principal minor)이 0 이상인 것이다.
-
-
-### 직적과 직합의 고유치
-#### 크로네커 곱의 고유치
-**정리 (직적의 고유치):**  
-$A$가 $m \times m$ 행렬, $B$가 $n \times n$ 행렬이라 하자. $\lambda$와 $\mathbf{x}$가 $A$의 고유치와 그에 대응하는 고유벡터를, $\mu$와 $\mathbf{y}$가 $B$의 고유치와 그에 대응하는 고유벡터를 나타낸다고 하자. 그러면:
-- $\lambda\mu$는 $A \otimes B$의 고유치가 된다.
-- $\mathbf{x} \otimes \mathbf{y}$는 대응하는 고유벡터이다.
-
-**증명:** 
- 
+실수행렬 $A$는 같은 성분을 써서 $\mathbb C^n$에도 작용한다. 구체적으로 $A(a+ib)=Aa+iAb$이다. 이때 고윳값을 찾는 체까지 $\mathbb C$로 확장할 수 있다. 벡터와 행렬의 켤레는 성분별로 취한다. 예를 들어
 $$
-(A \otimes B)(\mathbf{x} \otimes \mathbf{y}) = (A\mathbf{x}) \otimes (B\mathbf{y}) = (\lambda\mathbf{x}) \otimes (\mu\mathbf{y}) = \lambda\mu(\mathbf{x} \otimes \mathbf{y})
+\overline{(AB)_{ij}}=\sum_k\bar a_{ik}\bar b_{kj},
+\qquad
+\overline{az+bw}=\bar a\bar z+\bar b\bar w.
 $$
+따라서 $\overline{AB}=\bar A\bar B$이며, 켤레사상은 실수선형이고 복소수에 대해 켤레선형이다. $z\ne0$에서 $\overline{iz}=-i\bar z$이므로 복소선형성은 성립하지 않는다.
 
-**따름정리 (크로네커 곱의 계수):** 
- 
-$$\text{rank}(A \otimes B) = \text{rank}(A) \times \text{rank}(B)$$
+켤레전치는 $A^*=\bar A^T$이며 $(A^*)_{ij}=\bar a_{ji}$이다. 따라서 $(AB)^*_{ij}=\sum_k\bar b_{ki}\bar a_{jk}=(B^*A^*)_{ij}$이다. $A\in F^{m\times n}$에 대해 $(Ax)^*y=x^*A^*y$이므로 표준내적에서 수반의 행렬은 $A^*$이다. 추상 수반 및 일반 기저에서의 표현은 04 §4.4.2를 참조한다. 03의 $\text{adj}(A)$는 수반사상과 구별되는 수반행렬 표기로, 여인수행렬의 전치이다.
 
-#### 직합의 고유치
-**정리 (직합의 고유치):**  
-$A$가 $m \times m$ 행렬, $B$가 $n \times n$ 행렬이라 하자. $\lambda$와 $\mathbf{x}$가 $A$의 고유치와 그에 대응하는 고유벡터를, $\mu$와 $\mathbf{y}$가 $B$의 고유치와 그에 대응하는 고유벡터를 나타낸다고 하자. 그러면:
+## 5.1. 불변부분공간, 고윳값과 특성다항식
 
-FIXME: 직합의 고윳값이 \(\lambda+\mu\)라는 주장
-- $\lambda + \mu$는 $A \oplus B$의 고유치가 된다.
-- $\mathbf{x} \oplus \mathbf{y}$는 대응하는 고유벡터이다.
+**정의 5.1.** 선형사상 $T:V\to V$와 부분공간 $W\le V$에 대해 $T(W)\subseteq W$이면 $W$가 $T$ 아래 불변이라고 한다. 이때 $T|_W:W\to W$는 $T|_W(w)=T(w)$인 제한사상이다. $T|_W$를 자기 사상으로 쓸 수 있는 근거가 불변성이다.
 
-**설명:**  
-직합 $A \oplus B = \begin{pmatrix} A & 0 \\ 0 & B \end{pmatrix}$는 블록 대각행렬이므로, $A \oplus B$의 고유치는 $A$의 고유치와 $B$의 고유치의 합집합이다.
+$W$의 기저를 $V$의 기저 앞부분에 둔다. 처음 $\dim W$개 열에 대응하는 기저벡터들의 상은 $W$ 안에 있으므로 행렬은 $\begin{pmatrix}B&C\\0&D\end{pmatrix}$ 꼴이다. $B$가 $T|_W$의 행렬이다. 두 번째 기저벡터들이 생성하는 공간도 불변이면 $C=0$이다. 예를 들어 $J=\begin{pmatrix}1&1\\0&1\end{pmatrix}$에서 $\text{span}(e_1)$은 불변이고, $Je_2=e_1+e_2$이므로 $\text{span}(e_2)$는 불변이 아니다.
 
-### AB, BA의 고유치 관계
-FIXME: 	\(AB,\ BA\)의 특성다항식 관계에서 부호 오류
+**정의 5.2.** $Ax=\lambda x$를 만족하는 $x\ne0$이 있으면 $\lambda\in F$는 $A$의 고윳값이고 $x$는 그에 대응하는 고유벡터다. $E_\lambda(A)=\ker(A-\lambda I)$가 고유공간이다. 고유공간에는 $0$도 포함되며, 그 안의 비영벡터들이 고유벡터다. $\lambda=0$이면 해당 방향은 영벡터로 사상된다. 고윳값 전체의 집합을 $\text{spec}_F(A)$로 표시한다.
 
-**정리 (AB와 BA의 고유치 관계):**  
-$A$를 $m \times n$ 행렬, $B$를 $n \times m$ 행렬이라 하자. ($n \geq m$)
+**정리 5.1.** 특성다항식 $\chi_A(t)=\det(tI-A)$에 대해
+$$
+\lambda\in\text{spec}_F(A)
+\iff\ker(A-\lambda I)\ne\{0\}
+\iff A-\lambda I\text{가 비가역}
+\iff\chi_A(\lambda)=0.
+$$
+첫 동치는 $Ax=\lambda x$를 이항하여 얻는다. 두 번째 동치는 계수–널리티 정리에 의해 정사각행렬에서 단사와 가역이 동치라는 사실을 쓴다. 마지막 동치는 03의 행렬식 가역 판정과 $\lambda I-A=-(A-\lambda I)$에서 따른다.
 
-**(1) 고유다항식의 관계:**
+### 5.1.1. 고윳값의 합과 곱
 
-$$|\lambda I_n - BA| = (-\lambda)^{n-m}|\lambda I_m - AB|$$
+특성다항식은 최고차항 계수가 $1$인 $n$차 다항식이다. $\mathbb C$에서는 대수학의 기본정리에 의해 중복도를 포함해 $n$개의 근을 얻는다. Leibniz 전개에서 항등순열 외의 순열은 적어도 두 위치를 움직이므로 차수가 $n-2$ 이하이다. 항등순열 항 $\prod_i(t-a_{ii})$의 $t^{n-1}$ 계수는 $-\text{tr}A$이다. 상수항은 $\det(-A)=(-1)^n\det A$이다. 따라서 $\chi_A(t)=\prod_{i=1}^n(t-\lambda_i)$와 계수를 비교하면
+$$\text{tr}A=\sum_{i=1}^n\lambda_i,\qquad \det A=\prod_{i=1}^n\lambda_i.$$
+실수행렬에서도 위 식의 $\lambda_i$는 복소근까지 포함한다.
 
-**(2) 0이 아닌 고유치의 일치:**
-- $BA$의 0이 아닌 고유치들은 $AB$의 0이 아닌 고유치들과 정확히 일치한다.
-- 각 0이 아닌 고유치의 대수적 중복도도 $AB$와 $BA$에서 동일하다.
+**전체 계수와 주행렬식.** $A[J,J]$를 행과 열 양쪽에서 같은 첨자 집합 $J\subseteq\{1,\ldots,n\}$을 선택한 주부분행렬이라 하자. $1\le k\le n$이면
+$$
+\sum_{1\le i_1<\cdots<i_k\le n}\lambda_{i_1}\cdots\lambda_{i_k}
+=\sum_{|J|=k}\det A[J,J].
+$$
+왼쪽 합은 $\prod_i(t-\lambda_i)$에서 $t^{n-k}$의 계수에 $(-1)^k$를 곱한 값이다. 오른쪽은 $\det(tI-A)$를 열별로 전개하여 얻는다. $-A$에서 고른 열의 첨자 집합을 $J$라 하면, 나머지 열은 $te_j$다. Leibniz 전개에서 그 열의 행은 같은 첨자에 고정되므로 남는 행렬식은 $t^{n-k}(-1)^k\det A[J,J]$이다. 가능한 $J$를 모두 더하고 두 계수를 비교한다. $k=1$은 대각합 공식이고 $k=n$은 행렬식 공식이다.
 
-**(3) 정사각행렬의 경우:**  
-$m = n$이면, $BA$의 모든 고유치(0 포함)는 $AB$의 고유치와 같다.
+**계산 예제.** 
+$$A=\begin{pmatrix}2&1&0\\0&2&1\\0&0&-1\end{pmatrix}.$$
+삼각행렬이므로 고윳값 목록은 $(2,2,-1)$이다. 합은 $3$, 곱은 $-4$, 두 개씩 곱한 값의 합은 $4-2-2=0$이다. 따라서 $\chi_A(t)=t^3-3t^2+4$이다. 한편 $E_2(A)=\text{span}(e_1)$이므로 대각화할 수 없어도 이 세 공식은 성립한다.
 
-**설명:**
-- $AB$와 $BA$는 일반적으로 서로 다른 크기의 행렬이지만, 0이 아닌 고유치는 공유한다.
-- $n > m$인 경우, $BA$는 추가로 $(n-m)$개의 0을 고유치로 갖는다.
-- 고유벡터는 일반적으로 다르다.
+### 5.1.2. 실수행렬의 복소 고윳값
 
-**증명 개요 (2번 성질):**  
-$\lambda \neq 0$가 $AB$의 고유치이고 $\mathbf{v}$가 대응하는 고유벡터라 하자. 즉, $AB\mathbf{v} = \lambda\mathbf{v}$.
+**실수행렬의 켤레쌍.** $Av=\lambda v$이면 $A\bar v=\bar\lambda\bar v$이다. 켤레는 $E_\lambda$와 $E_{\bar\lambda}$를 서로 보내고 두 번 적용하면 항등이다. 독립인 목록의 켤레가 종속이면 계수를 켤레 취해 원래 목록의 종속관계를 얻으므로, 두 고유공간의 복소차원은 같다. 또한 $\chi_A$의 계수가 실수라서 $(t-\lambda)^k\mid\chi_A$를 계수별로 켤레하면 $(t-\bar\lambda)^k\mid\chi_A$이다. 따라서 두 근의 대수적 중복도도 같다. $\lambda$가 실수이면 $v=a+ib$에서 $Aa=\lambda a$, $Ab=\lambda b$이며 둘 중 하나는 비영이다. 같은 이유로 $E_\lambda(A;\mathbb R)$의 실수기저는 $E_\lambda(A;\mathbb C)$의 복소기저이기도 하다.
 
-양변에 왼쪽에서 $B$를 곱하면
+**예제 5.1.** $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$의 특성다항식은 $t^2+1$이다. 따라서 실수 고윳값은 없다. 복소수에서 $-x_2=ix_1$을 풀면 $E_i=\text{span}_{\mathbb C}((1,-i)^T)$이고, 켤레를 취하면 $E_{-i}=\text{span}_{\mathbb C}((1,i)^T)$이다. $R^TR=I$인 실수 직교행렬이므로, 복소 고윳값까지 포함하면 직교행렬의 고윳값이 항상 $\pm1$이라는 주장은 이 예에서 성립하지 않는다.
 
-$$B(AB\mathbf{v}) = B(\lambda\mathbf{v})$$
+**2차 판별식.** $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$이면 $\chi_A(t)=(t-a)(t-d)-bc=t^2-\text{tr}(A)t+\det A$이다. 실수행렬에서 $\Delta=(\text{tr}A)^2-4\det A<0$이면 두 근은 $(\text{tr}A\pm i\sqrt{-\Delta})/2$이다.
 
-$$(BA)(B\mathbf{v}) = \lambda(B\mathbf{v})$$
+## 5.2. 닮음과 대각화
 
-$\lambda \neq 0$이므로 $\mathbf{v} \neq \mathbf 0$이고, 따라서 $B\mathbf{v} \neq \mathbf 0$이다.
-즉, $B\mathbf{v}$는 $BA$의 고유치 $\lambda$에 대응하는 고유벡터이다.
-
-역방향도 유사하게 증명되므로, $AB$와 $BA$는 같은 0이 아닌 고유치를 공유한다. $\square$
-
-**응용 예:**
-- Trace 관계: $\text{tr}(AB) = \text{tr}(BA)$ (크기가 달라도 성립)
-- 순환 행렬의 고유치 분석
-- 특이값 분해에서 $A^TA$와 $AA^T$의 관계
-
-
-## 5.2. 닮음과 불변량
-
-$B=P^{-1}AP$ ($P$ 가역)이면 $A,B$는 닮음 (similarity) 관계다. 동일한 선형사상의 서로 다른 기저표현이다.
-
-$$tI-B=P^{-1}(tI-A)P.$$
-
-따라서 특성다항식, 고윳값과 대수적 중복도, 행렬식, 대각합, 계수가 불변이다. 핵의 차원도 보존되므로 기하적 중복도도 같다. 일반적인 행렬의 원소나 유클리드 노름은 닮음 아래 불변이 아니다.
-
-### 닮음 불변량의 목록과 증명
-
-$B=P^{-1}AP$에 대해 다음 불변량을 구분한다.
+$P$가 가역이고 $B=P^{-1}AP$이면 $A$와 $B$가 닮음이라고 한다. $P$의 열이 새 기저이고 $x=Py$이면 $Ax=PB y$이다. 따라서 $y$ 좌표에서 $A$의 작용을 나타내는 행렬이 $B$다.
 
 | 불변량 | 근거 |
 |---|---|
-| 크기, 가역성 | $P$ 가역이고 정사각 크기가 동일하다. |
-| 계수, 널리티 | 좌우 가역행렬은 차원을 보존한다. |
-| 특성다항식, 행렬식 | $tI-B=P^{-1}(tI-A)P$이다. |
-| 고윳값, 대수적 중복도 | 특성다항식이 같기 때문이다. |
-| 고유공간 차원, 기하적 중복도 | $B-\lambda I=P^{-1}(A-\lambda I)P$이므로 핵 차원이 같다. |
-| 대각합 | 순환 성질로 $\text{tr}(P^{-1}AP)=\text{tr}A$이다. |
-| 최소다항식 | $p(B)=P^{-1}p(A)P$이므로 소멸다항식 집합이 같다. |
+| 특성다항식, 고윳값과 대수적 중복도 | $tI-B=P^{-1}(tI-A)P$에 행렬식을 적용한다. |
+| 계수, 핵 차원과 가역성 | $\text{im}B=P^{-1}\text{im}A$, $\ker B=P^{-1}\ker A$이다. |
+| 고유공간의 차원 | $E_\lambda(B)=P^{-1}E_\lambda(A)$이다. |
+| 대각합과 행렬식 | 특성다항식의 계수로 정해진다. |
+| 최소다항식, 각 거듭제곱의 계수 | $p(B)=P^{-1}p(A)P$에 각각 소멸다항식 또는 $p(t)=t^k$를 적용한다. |
 
-고유공간 자체가 같다는 뜻은 아니다. $Av=\lambda v$이면 $B(P^{-1}v)=\lambda P^{-1}v$이므로 $E_\lambda(B)=P^{-1}E_\lambda(A)$이다. 정규직교 기저변환은 닮음의 특수한 경우이며, 일반 가역 기저변환과 달리 내적, 거리, 특잇값도 보존한다. 합동 $P^*AP$은 일반적으로 닮음이 아니며 고윳값을 보존하지 않는다.
+예를 들어 $\text{diag}(2,3)$과 $\begin{pmatrix}2&1\\0&3\end{pmatrix}$는 닮음이지만 $\text{tr}(A^*A)$는 각각 13과 14다. $P$가 유니터리이면 $P^{-1}=P^*$이고 $B^*B=P^*(A^*A)P$이므로 이 경우 특잇값도 보존된다. 합동 $P^*AP$는 이차형식 $x^*Ax$에 $x=Py$를 대입할 때 나타난다. 예를 들어 $A=I$, $P=2I$이면 $P^*AP=4I$이고 고윳값이 달라진다.
 
-## 5.3. 대각화
+### 5.2.1. 고유공간의 직합과 중복도
 
-**정리.** $A=PDP^{-1}$ ($D$ 대각, $P$ 가역)일 필요충분조건은 $A$가 $n$개의 독립인 고유벡터를 가진다는 것이다.
+**정리 5.2.** 서로 다른 고윳값 $\lambda_1,\ldots,\lambda_s$의 고유공간의 합은 직합이다.
 
-**증명.** $AP=PD$는 각 열 $p_i$에 대해 $Ap_i=d_{ii}p_i$라는 뜻이다. $P$의 가역성은 열들의 독립성과 동치다. $\square$
+**증명.** $x_i\in E_{\lambda_i}$, $\sum_i x_i=0$이라고 하자. 고정한 $i$에 대해 양변에 $\prod_{j\ne i}(A-\lambda_j I)$를 적용하면 $x_h$ ($h\ne i$)가 모두 소거되고
+$$\left(\prod_{j\ne i}(\lambda_i-\lambda_j)\right)x_i=0$$
+을 얻는다. 계수가 비영이므로 $x_i=0$이다. 각 $i$에 성립하므로 직합이다. 특히 각 공간에서 비영벡터 하나씩 고르면 독립이다. $\square$
 
-**정리.** 서로 다른 고윳값에 대응하는 고유벡터들은 선형독립이다.
+**정의 5.3.** 고윳값 $\lambda$의 대수적 중복도 $a_\lambda$는 $\chi_A(t)$에서 $(t-\lambda)$가 나타나는 지수다. 기하적 중복도는 $g_\lambda=\dim E_\lambda(A)$이다.
 
-**증명.** 최소 개수의 비자명한 종속관계 $\sum_{i=1}^k c_iv_i=0$가 존재한다고 가정한다. $A-\lambda_kI$를 적용하면 $\sum_{i<k}c_i(\lambda_i-\lambda_k)v_i=0$이다. 계수들이 영이 아니므로 더 짧은 종속관계가 생겨 최소성에 모순이다. $\square$
+**정리 5.3.** $1\le g_\lambda\le a_\lambda$이다. $E_\lambda$의 기저를 전체 기저 앞으로 확장하면 행렬은
+$$\begin{pmatrix}\lambda I_{g_\lambda}&C\\0&D\end{pmatrix}$$
+이다. 닮음 불변성과 블록 삼각행렬의 행렬식으로 $\chi_A(t)=(t-\lambda)^{g_\lambda}\det(tI-D)$이다. 부등식 $1\le g_\lambda$는 고유벡터가 존재한다는 정의에서 나온다.
 
-대수적 중복도 $a_\lambda$는 특성다항식에서 $(t-\lambda)$의 지수이며, 기하적 중복도 $g_\lambda=\dim E_\lambda$이다. $1\le g_\lambda\le a_\lambda$이다. 증명은 고유공간 기저를 전체 기저로 확장하면 표현행렬의 좌상단에 $\lambda I_{g_\lambda}$가 있고 좌하단 블록이 0이 되어 특성다항식이 $(t-\lambda)^{g_\lambda}$로 나누어진다는 사실을 이용한다.
+### 5.2.2. 대각화 판정과 계산
 
-특성다항식이 $F$에서 일차인수로 완전히 분해될 때, 대각화 가능성은 모든 고윳값에서 $g_\lambda=a_\lambda$인 것과 동치다. 서로 다른 고유공간들의 합은 직합이므로 전체 차원까지 합해지는지 확인하면 된다.
+**정리 5.4.** 다음 조건은 동치다.
 
-**반례.** $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$의 고윳값 1은 대수적 중복도 2이지만 고유공간은 $\text{span}(e_1)$이므로 대각화할 수 없다.
+1. 어떤 가역행렬 $P$와 대각행렬 $D$에 대해 $P^{-1}AP=D$이다.
+2. $F^n$에 고유벡터로 이루어진 기저가 존재한다.
+3. $\sum_{\lambda\in\text{spec}_F(A)}g_\lambda=n$이다.
+4. $\chi_A$가 $F$에서 일차인수로 완전히 분해되고, 모든 근에서 $g_\lambda=a_\lambda$이다.
 
-### 대각화의 판정 절차와 예제
+**증명.** $AP=PD$를 열별로 읽으면 $Ap_j=d_{jj}p_j$이다. $P$의 가역성과 열의 독립성이 동치이므로 1과 2가 동치다. 5.2에 의해 고유공간별 기저를 이어 붙이면 독립이므로 2와 3이 동치다. 4에서는 $a_\lambda$의 합이 $n$이므로 3이 따른다. 1에서 $\chi_A=\chi_D$이므로 일차인수로 분해된다. 또한 $D$의 한 고윳값에 대해 대각에서 같은 값이 나타나는 횟수가 고유공간 차원과 같으므로 $A$에서도 중복도가 일치한다. $\square$
 
-우선 특성다항식을 인수분해해 고윳값별 대수적 중복도를 얻는다. 각 $\lambda$에 대해 $(A-\lambda I)x=0$을 풀어 고유공간의 기저와 차원을 구한다. 기하적 중복도의 총합이 $n$인 경우에만 고유기저를 만들 수 있다. $r(A-\lambda I)=n-a_\lambda$인지는 차원정리로 같은 판정이다. 서로 다른 고윳값이 $n$개이면 충분하지만 필요하지는 않다. $I_n$의 고윳값은 단 하나지만 대각화된다.
+실제로는 $\chi_A$를 인수분해하고, 각 $\lambda$에 대해 $(A-\lambda I)x=0$을 풀어 기저를 모은다. 각 기저벡터와 같은 순서로 $D$의 대각원소를 놓는다. 체에서 서로 다른 고윳값이 $n$개면 대각화된다. $I_n$은 고윳값이 하나이며 $E_1=F^n$이므로 역시 대각화된다.
 
-**예제.** $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$의 고윳값은 2와 3이고 각각 $(1,0)^T,(1,1)^T$를 고유벡터로 선택할 수 있다. 이들은 독립이지만 내적이 1이므로 직교하지 않는다. $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $D=\text{diag}(2,3)$이라 하면 $AP=PD$이고 $A=PDP^{-1}$이다. $A^k=PD^kP^{-1}$이므로 $A^k=\begin{pmatrix}2^k&3^k-2^k\\0&3^k\end{pmatrix}$이다. 행렬의 대각화는 거듭제곱 계산을 스칼라 거듭제곱으로 환원한다.
-
-대수적 중복도보다 기하적 중복도가 작은 고윳값이 있으면 결손행렬 (defective matrix)이다. 단, 특성다항식이 현재의 체에서 완전히 분해되지 않을 경우에는 실수/복소수에서의 대각화 가능성을 별도로 확인해야 한다. '정규행렬(normal)'은 자기수반과 교환하는 행렬을 의미하며 '정칙행렬(regular, nonsingular)'은 가역행렬을 의미하므로 용어를 서로 혼용하지 않는다.
-
-$n \times n$ 대칭행렬 $A$를 대각화하는 단계:
-
-**단계 1**: $\det(A - \lambda I) = 0$을 풀어 고윳값 $\lambda_1, \lambda_2, \ldots, \lambda_n$을 구한다.
-
-**단계 2**: 각 고윳값 $\lambda_i$에 대해 $(A - \lambda_i I)\mathbf{x} = 0$을 풀어 고유벡터를 구한다.
-
-**단계 3**: 중복된 고윳값(중복도가 2 이상)에 대해 그람-슈미트 정규직교화를 수행한다.
-
-**단계 4**: 모든 고유벡터를 정규화(단위벡터로)하여 정규 고유벡터를 얻는다:
-
-$$\mathbf{q}_i = \frac{\mathbf{v}_i}{\|\mathbf{v}_i\|}$$
-
-**단계 5**: 정규 고유벡터들을 열로 하는 직교행렬 $Q = [\mathbf{q}_1 \ \mathbf{q}_2 \ \cdots \ \mathbf{q}_n]$를 구성한다.
-
-**단계 6**: 고윳값을 대각원소로 하는 대각행렬 $\Lambda = \text{diag}(\lambda_1, \lambda_2, \ldots, \lambda_n)$를 구성한다.
-
-**결과**: $A = Q\Lambda Q^T$
-
-##### 10.3.1.3. 예제: $2 \times 2$ 대칭행렬의 대각화
-
-**예제**: $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$를 대각화하시오.
-
-**1단계**: 고윳값 구하기
-
+**예제 5.2.** $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$에서 $E_2$의 방정식은 $x_2=0$, $E_3$의 방정식은 $-x_1+x_2=0$이다. 따라서
 $$
-\begin{gathered}
-\det(A - \lambda I) = \det\begin{pmatrix} 1-\lambda & 2 \\ 2 & 1-\lambda \end{pmatrix} \\
-= (1-\lambda)^2 - 4 = \lambda^2 - 2\lambda - 3 = (\lambda 
-- 3)(\lambda + 1) = 0
-\end{gathered}
+P=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad D=\text{diag}(2,3),\quad
+P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}.
 $$
+두 고유벡터의 내적은 $1$이다. $AP=PD$이고 중간의 $P^{-1}P$가 소거되므로 $A^k=PD^kP^{-1}=\begin{pmatrix}2^k&3^k-2^k\\0&3^k\end{pmatrix}$이다. 한편 $J=\begin{pmatrix}1&1\\0&1\end{pmatrix}$에서는 $\chi_J(t)=(t-1)^2$, $E_1=\text{span}(e_1)$이므로 고유기저가 없다. $\chi_A$가 분해되어도 이런 차원 부족이 발생할 수 있다.
 
-따라서 $\lambda_1 = 3$, $\lambda_2 = -1$
+## 5.3. 행렬 다항식, Cayley–Hamilton 정리와 최소다항식
 
-**2단계**: 고유벡터 구하기  
-$\lambda_1 = 3$일 때:
+### 5.3.1. 다항식 연산과 Bézout 항등식
 
-$$(A - 3I)\mathbf{x} = \begin{pmatrix} -2 & 2 \\ 2 & -2 
-\end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = 0$$
+$F[t]$는 계수가 $F$에 속하는 형식적 다항식들의 환이다. $p(t)=\sum_{j=0}^d c_jt^j$이면 $p(A)=\sum_{j=0}^dc_jA^j$이며 $A^0=I$이다. $A^iA^j=A^{i+j}$이므로 계수를 전개하면 $(pq)(A)=p(A)q(A)$이다. 따라서 같은 행렬의 다항식들은 서로 교환한다. $Av=\lambda v$이면 귀납적으로 $A^jv=\lambda^jv$이고 $p(A)v=p(\lambda)v$이다. 예를 들어 $A=\text{diag}(1,-1)$이면 $A^2=I$이다. 이때 두 고유공간의 벡터는 모두 $A^2$에서 같은 고윳값에 대응한다.
 
-$-2x_1 + 2x_2 = 0 \Rightarrow x_1 = x_2$
+$f\mid g$는 $g=qf$인 $q\in F[t]$가 있다는 뜻이다. $g\ne0$이면 최고차항을 차례로 소거해 $f=qg+r$, $r=0$ 또는 $\deg r<\deg g$로 유일하게 쓸 수 있다. 유일성은 두 전개의 차에서 $(q-q')g=r'-r$의 양쪽 차수를 비교하면 나온다. 이를 반복하는 유클리드 알고리즘에서 마지막 비영 나머지를 최고차항 계수 $1$로 맞추면 최대공약수다. 각 나머지가 앞의 두 다항식의 선형결합이므로 역대입으로 $\gcd(f,g)=uf+vg$인 $u,v\in F[t]$를 얻는다. 특히 서로소이면 $uf+vg=1$이다. 예를 들어 $t-(t-1)=1$이므로 $t,t-1$은 서로소다.
 
-고유벡터: $\mathbf{v}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+### 5.3.2. Cayley–Hamilton 정리
 
-$\lambda_2 = -1$일 때:
+**정리 5.5.** $\chi_A(A)=0$이다.
 
-$$(A + I)\mathbf{x} = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = 0$$
-
-$2x_1 + 2x_2 = 0 \Rightarrow x_1 = -x_2$
-
-고유벡터: $\mathbf{v}_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$
-
-**3단계**: 정규화  
-
-$$\mathbf{q}_1 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \quad \mathbf{q}_2 = \frac{1}{\sqrt{2}}
-\begin{pmatrix} 1 \\ -1 \end{pmatrix}$$
-
-**4단계**: 직교행렬과 대각행렬 구성  
-
-$$Q = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \quad \Lambda = \begin{pmatrix} 3 & 0 \\ 
-0 & -1 \end{pmatrix}$$
-
-**검증**:
-
+**증명.** 다항식 환 위에서 여인수 항등식을 적용한다.
 $$
-\begin{gathered}
-Q\Lambda Q^T = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 3 & 0 \\ 0 & -1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \\
-= \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 3 & 3 \\ -1 & 1 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} 2 & 4 \\ 4 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} = A
-\end{gathered}
+(tI-A)\text{adj}(tI-A)=\chi_A(t)I.
 $$
+$\text{adj}(tI-A)=\sum_{j=0}^{n-1}t^jB_j$, $\chi_A(t)=\sum_{j=0}^nc_jt^j$로 놓고 $B_{-1}=B_n=0$으로 약속한다. 각 차수의 계수를 비교하면 $B_{j-1}-AB_j=c_jI$ ($0\le j\le n$)이다. 각 식을 왼쪽에서 $A^j$로 곱해 더하면
+$$
+\sum_{j=0}^n c_jA^j
+=\sum_{j=0}^n A^jB_{j-1}-\sum_{j=0}^n A^{j+1}B_j=0
+$$
+이다. 두 합은 첨자를 하나 이동하면 같고, 양 끝의 추가 항은 0이다. 이 전개에서는 $B_j$와 $A$의 곱 순서를 바꾸지 않는다. $\square$
 
-##### 10.3.1.4. 대칭행렬 대각화의 응용
+**예제 5.3.** $M=\begin{pmatrix}0&1&0\\0&0&1\\1&-3&3\end{pmatrix}$이다. 첫 행으로 전개하면 $\det(tI-M)=t(t(t-3)+3)-1=(t-1)^3$이다. 따라서 $M^3=3M^2-3M+I$이고
+$$
+M^4=3M^3-3M^2+M=6M^2-8M+3I,\qquad
+M^5=6M^3-8M^2+3M=10M^2-15M+6I.
+$$
+그러므로 $3M^5-5M^4=3I-5M=\begin{pmatrix}3&-5&0\\0&3&-5\\-5&15&-12\end{pmatrix}$이다. 일반적으로 $p$를 $\chi_A$로 나눈 나머지가 $r$이면 $p(A)=r(A)$이다.
 
-**응용 1**: 이차형식의 표준형  
-대칭행렬 $A$에 대한 이차형식 $Q(\mathbf{x}) = \mathbf{x}^TA\mathbf{x}$는 $A = Q\Lambda Q^T$를 이용하여:
+### 5.3.3. 최소다항식과 사영
 
-$$Q(\mathbf{x}) = \mathbf{x}^TQ\Lambda Q^T\mathbf{x}$$
+**정의 5.4.** $p(A)=0$인 다항식을 소멸다항식이라 한다. 그중 최고차항 계수가 $1$이고 차수가 최소인 다항식이 최소다항식 $m_A$다. 존재는 5.5에서 따른다.
 
-$\mathbf{y} = Q^T\mathbf{x}$로 치환하면 ($\mathbf{x} = Q\mathbf{y}$):
+**정리 5.6.** $p(A)=0\iff m_A\mid p$이다. 특히 $m_A\mid\chi_A$이고 $m_A$는 유일하다.
 
-$$Q(\mathbf{x}) = \mathbf{y}^T\Lambda\mathbf{y} = \sum_{i=1}^{n} \lambda_i y_i^2$$
+**증명.** $p=qm_A+r$로 나눈다. $p(A)=0$이면 $r(A)=0$이어서 $r\ne0$일 경우 최고차항 계수를 $1$로 조정해 최소성에 모순을 얻는다. 역은 $p(A)=q(A)m_A(A)=0$이다. 두 최소 후보가 존재하면 같은 차수의 최고차항 계수 $1$인 다항식이 서로 나누므로 같다. $\square$
 
-그러므로:
-- 모든 $\lambda_i > 0 \Rightarrow A$는 양정치
-- 모든 $\lambda_i \geq 0 \Rightarrow A$는 양반정치
-- $\lambda_i$가 양수와 음수를 섞어가짐 $\Rightarrow A$는 부정치
+고유벡터 $v$에 대해 $m_A(A)v=m_A(\lambda)v=0$이므로 $\lambda$는 $m_A$의 근이다. 역으로 $m_A\mid\chi_A$이므로 $m_A$의 모든 근은 $\chi_A$의 근이다. 예를 들어 $m_{I_n}=t-1$이나 $\chi_{I_n}=(t-1)^n$이다.
 
-**응용 2**: 행렬의 거듭제곱  
+**정리 5.7.** $A$가 $F$에서 대각화될 필요충분조건은 $m_A$가 서로 다른 일차인수들의 곱인 것이다.
 
-$$A^k = Q\Lambda^k Q^T = Q\begin{pmatrix} \lambda_1^k & & 
-\\ & \ddots & \\ & & \lambda_n^k \end{pmatrix}Q^T$$
+**증명.** 대각행렬 $D$에서 $p(D)=0$은 모든 대각원소 $d_i$에서 $p(d_i)=0$이라는 뜻이다. 따라서 최소다항식은 서로 다른 대각원소에 대응하는 일차인수들을 한 번씩 곱한 것이다. 닮음 아래 $p(A)=0$ 여부가 보존되므로 필요성이 따른다.
 
-따라서 $A^k$를 효율적으로 계산할 수 있다.
+역으로 $m_A(t)=\prod_{i=1}^s(t-\lambda_i)$이면
+$$
+\ell_i(t)=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j},
+\qquad \ell_i(\lambda_j)=\delta_{ij}.
+$$
+$\sum_i\ell_i(t)-1$은 차수가 $s-1$ 이하이고 서로 다른 $s$개의 근을 가지므로 영다항식이다. $P_i=\ell_i(A)$라 두면 $(A-\lambda_iI)P_i=0$이고 $\sum_iP_i=I$이다. 따라서 $x=\sum_iP_i x$는 고유공간의 합으로 분해된다. 5.4에 의해 대각화된다. $\square$
 
-**응용 3**: 행렬 함수  
+$P_i$는 $E_{\lambda_i}$에서 항등이고 다른 고유공간에서 영이다. 따라서 $P_i^2=P_i$, $P_iP_j=0$ ($i\ne j$), $A=\sum_i\lambda_iP_i$이다. 예제 5.2에서 $P_2=3I-A=\begin{pmatrix}1&-1\\0&0\end{pmatrix}$, $P_3=A-2I=\begin{pmatrix}0&1\\0&1\end{pmatrix}$이다. 예를 들어 $(x,y)^T=(x-y,0)^T+(y,y)^T$이고 각각이 이 두 사영의 출력이다. 고유공간들이 서로 직교하는 경우 이 사영들은 정사영이다.
 
-$$f(A) = Qf(\Lambda)Q^T = Q\begin{pmatrix} f(\lambda_1) & & \\ & \ddots & \\ & & f(\lambda_n) \end{pmatrix}Q^T$$
+**멱등행렬.** $P^2=P$이면 $m_P\mid t(t-1)$이므로 대각화된다. 직접 확인하면 $x=Px+(I-P)x$의 두 항은 각각 $E_1=\text{im}P$, $E_0=\ker P$에 속한다. 두 공간의 기저를 이어 붙이면 $S^{-1}PS=\text{diag}(I_r,0)$이며 $r=r(P)=\text{tr}P$이다. 04 §4.5에 의해 $P=P^*$이면 두 공간은 직교하므로 $S$를 유니터리로 택할 수 있다. $P=0$ 또는 $P=I$인 경우 한쪽 블록은 빈 블록이다.
 
-예: $\sqrt{A}$, $\log(A) = Q\begin{pmatrix} \log\lambda_1 & & \\ & \ddots & \\ & & \log\lambda_n \end{pmatrix}Q^T$
+## 5.4. 일반화 고유공간과 Jordan 표준형
 
-**응용 4**: 주성분분석(PCA)  
-공분산행렬 $\Sigma$를 대각화하면, 고유벡터 방향이 주성분 방향이 되고 고윳값이 분산을 나타낸다.
+### 5.4.1. 서로소 인수에 의한 분해
 
-**응용 5**: 동역학계 안정성 분석  
-선형 동역학계 $\frac{d\mathbf{x}}{dt} = A\mathbf{x}$ (단, $A$는 대칭)의 안정성은 고윳값의 부호로 판단한다.
+**정리 5.8.** $m_A=f_1\cdots f_s$이며 $f_i$들이 쌍별 서로소이면
+$$F^n=\bigoplus_{i=1}^s\ker f_i(A).$$
 
+**증명.** $q_i=m_A/f_i$에 대해 $\gcd(f_i,q_i)=1$이므로 $b_iq_i+c_if_i=1$인 $b_i,c_i$가 있다. $h_i=b_iq_i$는 $f_i$로 나눈 나머지가 $1$이고 다른 $f_j$로 나누어떨어진다. 그러므로 $\sum_i h_i-1$은 모든 $f_j$로 나누어떨어지고, 쌍별 서로소이므로 그 곱으로도 나누어떨어진다. 곱에 대한 나눗셈은 $f\mid gk$와 $\gcd(f,g)=1$에서 Bézout 식에 $k$를 곱해 $f\mid k$를 얻고 반복하면 된다. 따라서 $\sum_i h_i(A)=I$이다. 또한 $f_ih_i$는 $m_A$의 배수이므로 $h_i(A)x\in\ker f_i(A)$이다. $h_i(A)$는 $\ker f_i(A)$에서는 항등, 다른 항의 핵에서는 영으로 작용한다. 분해된 합이 0일 때 각각의 $h_i(A)$를 적용하면 모든 성분이 0이므로 직합이다. 각 핵은 $f_i(A)A=Af_i(A)$에 의해 $A$ 아래 불변이다. $\square$
 
-## 5.4. Cayley–Hamilton 정리와 최소다항식
+$\chi_A$가 $F$에서 분해된다고 하자. $m_A=\prod_i(t-\lambda_i)^{k_i}$에 5.8을 적용하면 $G_i=\ker(A-\lambda_iI)^{k_i}$들의 직합을 얻는다. 각 $G_i$에서 $N_i=(A-\lambda_iI)|_{G_i}$는 멱영이다. $G_j$ ($j\ne i$)에서 $A-\lambda_i I=(\lambda_j-\lambda_i)I+N_j$는 가역이다. 실제로 $(I+X)^{-1}=\sum_{h=0}^{k_j-1}(-X)^h$에 $X=N_j/(\lambda_j-\lambda_i)$를 대입하면 된다. 따라서 $\ker(A-\lambda_iI)^n=G_i$이다. 이를 $\lambda_i$의 일반화 고유공간이라 하며, 비영원소 $v$ 중 어떤 양의 정수 $h$에 대해 $(A-\lambda_iI)^h v=0$인 $v$를 일반화 고유벡터라 한다.
 
-**정리.** $\chi_A(A)=0$이다 (Cayley–Hamilton).
+### 5.4.2. 멱영사상의 사슬 기저
 
-**증명.** 다항식 환에서 $(tI-A)\text{adj}(tI-A)=\chi_A(t)I$이다. $\text{adj}(tI-A)=\sum_{j=0}^{n-1}t^jB_j$로 표현한다. 양변의 계수를 비교하면 각 $t^j$의 계수는 $B_{j-1}-AB_j=c_jI$이다 ($B_{-1}=B_n=0$). 각 식의 왼쪽에 $A^j$를 곱해 $j=0,\ldots,n$에 대해 합하면 좌변은 망원합으로 0이고 우변은 $\sum_j c_jA^j=\chi_A(A)$다. $\square$
+**정리 5.9 (Jordan 표준형).** $\chi_A$가 $F$에서 분해되면 $A$는 $J_\ell(\lambda)=\lambda I_\ell+N_\ell$ 블록들의 직합과 닮음이다. $N_\ell$은 첫 번째 위 대각선만 $1$이고 나머지는 $0$이다. 각 고윳값에서 블록의 크기와 개수는 유일하다.
 
-**정의.** $m_A(A)=0$인 최고차항 계수 1의 다항식 중 차수가 최소인 것을 최소다항식이라 한다.
+**존재성.** 5.8의 각 $G_i$에 제한된 멱영사상 $N=N_i$에 대해 증명한다. 비영공간에서 $N^k=0$인 최소 양의 정수 $k$를 택하고 $K_j=\ker N^j$ ($K_0=0$)로 둔다. $K_j/K_{j-1}$는 두 벡터의 차가 $K_{j-1}$에 속할 때 같은 벡터류로 보는 몫공간이다. $N$은
+$$K_{j+1}/K_j\longrightarrow K_j/K_{j-1},\qquad [v]\longmapsto[Nv]$$
+를 유도한다. $N(K_j)\subseteq K_{j-1}$이므로 대표원을 바꾸어도 값이 같다. $Nv\in K_{j-1}$이면 $N^jv=0$이므로 $v\in K_j$이다. 따라서 단사다.
 
-**정리.** $m_A$는 모든 소멸다항식 $p$를 나눈다. 특히 $m_A\mid\chi_A$이다.
+$K_k/K_{k-1}$의 기저를 대표하는 벡터들을 골라 길이 $k$인 사슬의 끝벡터로 둔다. 다음 층 $K_{k-1}/K_{k-2}$에서 그 벡터들의 $N$상은 위 단사성으로 독립이다. 이 목록을 몫공간의 기저로 확장하고, 추가한 대표벡터를 길이 $k-1$인 새 사슬의 끝벡터로 둔다. 일반적으로 층 $j+1$에서 선택된 기저의 $N$상으로 층 $j$의 독립 목록을 얻고, 기저로 확장한 뒤 새 대표벡터를 길이 $j$의 끝벡터로 둔다. 층 $1$까지 반복한다.
 
-**증명.** 나눗셈 알고리즘으로 $p=qm_A+r$, $\deg r<\deg m_A$라 쓰면 $r(A)=0$이다. 최소성 때문에 $r=0$이다. 이 논리로 최소다항식의 유일성도 얻는다. $\square$
+각 층의 몫기저 대표벡터들을 아래 층부터 붙이면 $K_j$의 기저가 된다. 실제로 대표벡터들이 몫을 생성하므로 그 선형결합을 빼면 나머지는 $K_{j-1}$에 속하고, 종속관계를 몫으로 내려보내면 추가한 벡터들의 계수가 모두 0이다. 따라서 전체 사슬 벡터는 $K_k$의 기저다. 길이 $\ell$의 사슬을 $(N^{\ell-1}v,\ldots,Nv,v)$ 순으로 두면 첫 벡터는 $N$으로 0에 가고 나머지는 바로 앞 벡터로 간다. 이 기저의 블록은 $N_\ell$이고 $A=N+\lambda_i I$의 블록은 $J_\ell(\lambda_i)$이다.
 
-최소다항식의 근은 정확히 고윳값이다. 고유벡터에 적용하면 $m_A(\lambda)=0$이다. 반대로 $m_A=(t-\lambda)q$이고 $A-\lambda I$가 가역이면 $q(A)=0$이어서 최소성에 모순이다.
+**유일성.** $d_j=\dim K_j-\dim K_{j-1}$라 하자. 길이 $\ell$ 블록에서 $\dim\ker N_\ell^j=\min(j,\ell)$이므로 $d_j$는 길이가 $j$ 이상인 블록의 수다. 정확히 길이 $j$인 블록 수는 $d_j-d_{j+1}$이다. $K_j$의 차원은 닮음 아래 그대로이므로 블록의 목록이 결정된다. $\square$
 
-**정리.** $A$가 $F$에서 대각화될 필요충분조건은 $m_A(t)$가 서로 다른 일차인수들의 곱인 것이다.
+각 $\lambda$에서 블록 크기의 합은 $a_\lambda=\dim G_\lambda$, 블록 수는 $g_\lambda$, 가장 큰 블록의 크기는 $m_A$에서 $(t-\lambda)$의 지수다. 첫 등식은 블록의 특성다항식, 두 번째는 각 블록에서 $\dim\ker N_\ell=1$이라는 사실에서 따른다. 마지막 결론은 $(A-\lambda I)^h$가 해당 일반화 고유공간 전체를 소멸시키는 최소 $h$가 최대 블록 크기라는 사실과 5.8의 직합에서 따른다.
 
-**증명.** 대각행렬에서는 각 서로 다른 대각원소를 근으로 갖는 최소다항식이 필요하다. 반대로 $m_A(t)=\prod_{i=1}^s(t-\lambda_i)$라 하면 Lagrange 다항식 $\ell_i(t)=\prod_{j\ne i}(t-\lambda_j)/(\lambda_i-\lambda_j)$는 $\sum_i\ell_i(t)=1$을 만족한다. 또 $(A-\lambda_iI)\ell_i(A)=0$이므로 모든 $v=\sum_i\ell_i(A)v$는 각 고유공간의 합으로 분해된다. 따라서 고유벡터 기저가 존재한다. $\square$
+**예제 5.4.** $A=\begin{pmatrix}2&0&0\\1&2&0\\0&1&2\end{pmatrix}$에서 $N=A-2I$이다. $Ne_1=e_2$, $Ne_2=e_3$, $Ne_3=0$이므로 $\ker N=\text{span}(e_3)$, $\ker N^2=\text{span}(e_2,e_3)$, $\ker N^3=F^3$이다. $d_1=d_2=d_3=1$이므로 크기 $3$인 블록 하나가 있다. 사슬 기저는 $(e_3,e_2,e_1)$이며 $S=[e_3\ e_2\ e_1]$에 대해 $S^{-1}AS=J_3(2)$, $m_A=(t-2)^3$이다.
 
-### Cayley–Hamilton 정리의 실제 사용 예제
+### 5.4.3. 행렬함수와 선형 동역학
 
-$$M=\begin{pmatrix}0&1&0\\0&0&1\\1&-3&3\end{pmatrix}.$$
+$J=\lambda I+N$이고 $N^\ell=0$이면 교환하는 두 항에 이항정리를 적용하여
+$$
+J^m=\sum_{j=0}^{\min(m,\ell-1)}\binom mj\lambda^{m-j}N^j \qquad (m\ge0)
+$$
+를 얻는다. $\lambda=0$이면 $J=N$이므로 $m\ge\ell$ 이후 모든 거듭제곱이 0이다. 예제 5.4의 블록에서 $J^4=16I+32N_3+24N_3^2$이다.
 
-직접 특성다항식을 전개하면 $\chi_M(t)=t^3-3t^2+3t-1=(t-1)^3$이다. Cayley–Hamilton 정리에 따라 $M^3=3M^2-3M+I$이다. 여기에 $M$을 곱하면 $M^4=6M^2-8M+3I$, 다시 곱하면 $M^5=10M^2-15M+6I$이다. 따라서 $3M^5-5M^4=-5M+3I$이다. 고차 행렬곱을 수행하지 않아도 다항식의 나머지로 나타낼 수 있다.
+행렬지수 $e^A=\sum_{m=0}^\infty A^m/m!$는 $\|A^m\|\le\|A\|^m$인 유도행렬노름에서 절대수렴한다. $AB=BA$이면 이항정리와 절대수렴에 의해 $e^{A+B}=e^Ae^B$이고 $(e^A)^{-1}=e^{-A}$이다. 특히
+$$
+e^{tJ}=e^{t\lambda}\sum_{j=0}^{\ell-1}\frac{t^j}{j!}N^j,\qquad
+e^{tA}=Se^{tJ}S^{-1}\quad(A=SJS^{-1}).
+$$
+멱급수는 유계 시간구간에서 도함수 급수도 균등수렴하므로 $\frac{d}{dt}e^{tA}=Ae^{tA}$이다. $\dot x=Ax$의 해는 $x(t)=e^{tA}x(0)$이고, 임의의 해에서 $\frac{d}{dt}(e^{-tA}x(t))=0$이므로 유일하다. 이산시간 $x_{m+1}=Ax_m$의 해는 $x_m=A^m x_0$이다.
 
-최소다항식에 대해 소멸다항식 $p$가 $m_A$의 배수라는 방향과 그 역은 모두 필요하다. 역은 $p(t)=q(t)m_A(t)$이면 $p(A)=q(A)m_A(A)=0$이라는 식으로 확인한다. 특히 다항식의 나눗셈 표기 $f\mid g$는 $g=qf$인 다항식 $q$가 존재한다는 의미다. $A=I_n$에서 $m_A(t)=t-1$, $\chi_A(t)=(t-1)^n$이므로 두 다항식은 일반적으로 다르다. 멱등행렬이면 $m_P\mid t(t-1)$이다.
-
-Lagrange 다항식에 의한 대각화 증명에서 $p_i(\lambda_j)=\delta_{ij}$, $\sum_i p_i(t)=1$은 각각 대입과 차수 비교(차수 $s-1$ 이하 다항식이 서로 다른 $s$개 근을 가지면 영다항식)를 통해 성립한다. 따라서 $P_i=p_i(A)$는 각 고유공간에 대한 사영이고 $P_i^2=P_i$, $P_iP_j=0$ ($i\ne j$), $\sum_iP_i=I$이다. 일반 대각화 가능 행렬에서는 이 사영들이 정사영일 필요는 없다. 정규행렬일 때만 고유공간들이 직교한다.
-
-## 5.5. Jordan 표준형과 행렬함수 (심화)
-유사표준형 (Jordan Canonical Form, canonical form under similarity, simiar canonical form)
-
-**정리 (Jordan 표준형).** 특성다항식이 $F$에서 분해될 때 모든 정사각행렬은 Jordan 블록들의 직합과 닮음이다. 블록은 $J_k(\lambda)=\lambda I_k+N_k$이며 $N_k$는 첫 번째 위 대각선이 1인 멱영행렬이다. 블록의 크기와 개수는 순서를 제외하면 유일하다. 존재성과 유일성은 아래 일반화 고유공간 및 멱영사상의 사슬 기저 구성으로 증명한다.
-
-일반화 고유공간 $\ker(A-\lambda I)^n$의 차원은 해당 고윳값의 대수적 중복도이고, Jordan 블록 수가 기하적 중복도다. 가장 큰 블록의 크기가 최소다항식에서 해당 인수의 지수다.
-
-$N_k^k=0$이므로 $J^m=\sum_{j=0}^{\min(m,k-1)}\binom mj\lambda^{m-j}N^j$이다. 행렬 지수함수는 $e^A=\sum_{j\ge0}A^j/j!$이고, $e^{tJ}=e^{t\lambda}\sum_{j=0}^{k-1}t^jN^j/j!$이다. 따라서 $A=PJP^{-1}$이면 $e^{tA}=Pe^{tJ}P^{-1}$이며 선형 미분방정식 $\dot x=Ax$의 해는 $x(t)=e^{tA}x(0)$이다.
-
-### Jordan 표준형의 상세한 구성 원리
-
-특성다항식이 $F$에서 일차인수로 분해된다고 가정한다. 최소다항식을 $m_A(t)=\prod_{i=1}^s(t-\lambda_i)^{k_i}$라 하자. 서로소 다항식들의 Bezout 항등식으로 $1=\sum_i b_i(t)\prod_{j\ne i}(t-\lambda_j)^{k_j}$인 다항식 $b_i$를 얻는다. 행렬에 대입하면 임의의 벡터 $v$는 각 항 $b_i(A)\prod_{j\ne i}(A-\lambda_j I)^{k_j}v$의 합이며 그 항은 $\ker(A-\lambda_iI)^{k_i}$에 속한다. 이 항들은 다른 일반화 고유공간에서는 0이고 해당 공간에서는 항등이므로 합은 직합이다. 따라서 문제는 각 일반화 고유공간에 제한된 멱영사상 $N=A-\lambda_iI$의 표준형을 구하는 문제로 환원된다.
-
-멱영사상 $N$에 대해 $K_j=\ker N^j$, $K_0=\{0\}$, $K_k=V$이며 $K_0\subseteq K_1\subseteq\cdots\subseteq K_k$이다. $N$은 $K_{j+1}/K_j$에서 $K_j/K_{j-1}$로 단사인 사상을 유도한다. 실제로 $v\in K_{j+1}$에서 $Nv\in K_{j-1}$이면 $N^jv=0$이라서 $v\in K_j$이다. 따라서 $d_j=\dim K_j-\dim K_{j-1}$는 감소하는 수열이다.
-
-여기서 몫공간 $U/W$ ($W\subseteq U$)는 $u-u'\in W$인 벡터들을 같은 동치류로 취급하는 벡터공간이다. $[u]=u+W$로 표기하며 연산은 $[u]+[v]=[u+v]$, $a[u]=[au]$이다. $W$의 기저를 $U$의 기저로 확장하면 추가된 기저벡터들의 동치류가 $U/W$의 기저를 이루므로 $\dim(U/W)=\dim U-\dim W$이다. 위 유도사상은 $[v]_{K_j}\mapsto[Nv]_{K_{j-1}}$이며, 다른 대표벡터를 선택해도 대표벡터의 차는 $K_j$, 그 상의 차는 $K_{j-1}$에 속하므로 잘 정의된다.
-
-가장 긴 사슬부터 기저를 선택한다. $K_k/K_{k-1}$의 기저 원상을 $v$로 선택하면 $N^{k-1}v,\ldots,Nv,v$는 길이 $k$의 사슬이다. 이 사슬들이 다음 몫공간 $K_{k-1}/K_{k-2}$에 만드는 독립 벡터 목록을 해당 몫공간의 기저로 확장한다. 추가 벡터는 길이 $k-1$ 사슬의 시작벡터가 된다. 같은 절차를 아래의 몫공간까지 반복한다. 유도사상의 단사성이 다음 단계에서 기존 사슬 벡터들의 독립성을 보장한다. 모든 단계에서 $K_j/K_{j-1}$의 기저가 만들어지므로, 전체 사슬 벡터를 모으면 $V$의 기저가 된다. 이 기저에서 각 사슬의 작용은 $Nw_1=0$, $Nw_{i+1}=w_i$인 Jordan 멱영블록이다. 이는 Jordan 존재성을 구성적으로 보이는 증명이다.
-
-길이 $j$ 이상인 블록 하나는 $d_j$에 정확히 1만큼 기여한다. 따라서 정확히 길이 $j$인 블록 수는 $d_j-d_{j+1}$이다 ($d_{k+1}=0$). 각 $K_j$의 차원은 닮음 불변량이므로 이 수들은 유일하다. 일반화 고유공간별 블록들을 합하면 Jordan 표준형이 블록 순서를 제외하고 유일하다는 결과가 나온다.
-
-**예제.** $J=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}$에서 $N=J-2I$는 $N^3=0$, $N^2\ne0$이다. $\dim\ker N=1$, $\dim\ker N^2=2$, $\dim\ker N^3=3$이므로 하나의 길이 3 사슬이 존재하고 $m_J(t)=(t-2)^3$이다. $J^h=2^hI+h2^{h-1}N+\binom h2 2^{h-2}N^2$이며 $e^{tJ}=e^{2t}(I+tN+t^2N^2/2)$이다.
-
-
->### 유사표준형의 응용
->**행렬의 거듭제곱 계산:**
->조르단 표준형을 이용하면 행렬의 거듭제곱을 효율적으로 계산할 수 있다.
->$A = PJP^{-1}$이면,
->
->$$A^n = PJ^nP^{-1}$$
->
->조르단 블록의 거듭제곱:
->
->$$J_i^n = \begin{pmatrix} 
->\lambda_i^n & \binom{n}{1}\lambda_i^{n-1} & \binom{n}{2}\lambda_i^{n-2} & \cdots \\
->& \lambda_i^n & \binom{n}{1}\lambda_i^{n-1} & \cdots \\
->& & \ddots & \ddots \\
->& & & \lambda_i^n
->\end{pmatrix}$$
->
->**미분방정식 시스템의 해:**
->선형 미분방정식 시스템 $\frac{d\mathbf{x}}{dt} = A\mathbf{x}$의 일반해는
->
->$$\mathbf{x}(t) = e^{At}\mathbf{x}(0)$$
->
->$A = PJP^{-1}$이면,
->
->$$e^{At} = Pe^{Jt}P^{-1}$$
->
->조르단 블록의 지수:
->
->$$e^{J_it} = e^{\lambda_i t}\begin{pmatrix} 
->1 & t & \frac{t^2}{2!} & \cdots \\
->& 1 & t & \cdots \\
->& & \ddots & \ddots \\
->& & & 1
->\end{pmatrix}$$
->
->**안정성 분석:**
->동적 시스템의 안정성은 조르단 표준형을 통해 분석할 수 있다.
->- 모든 고윳값의 실부가 음수이면 시스템은 안정적이다.
->- 하나라도 실부가 양수인 고윳값이 있으면 불안정하다.
->- 조르단 블록의 크기가 1보다 크고 고윳값이 0이면 임계적으로 불안정하다.
-
-### 행렬함수와 동적 시스템의 안정성
-
-행렬함수는 행렬을 입력으로 받아 스칼라·벡터·행렬을 반환할 수 있다. 다항식 $p(A)$나 지수함수 $e^A$는 정사각행렬에서 정의된다. 지수급수는 부분곱 노름에서 절대수렴하며 $e^0=I$, $AB=BA$이면 이항정리를 적용하여 $e^{A+B}=e^Ae^B$이다. 따라서 $(e^A)^{-1}=e^{-A}$이다. 교환하지 않는 두 행렬에서는 일반적으로 지수의 합을 곱으로 바꿀 수 없다.
-
-$(I-A)\sum_{j=0}^{k-1}A^j=I-A^k$는 직접 전개로 성립한다. $I-A$가 가역이면 $\sum_{j=0}^{k-1}A^j=(I-A)^{-1}(I-A^k)$이다. $\rho(A)<1$이면 Jordan 블록마다 $h^j\lambda^{h-j}\to0$이므로 $A^h\to0$이고 무한합은 $(I-A)^{-1}$이다.
-
-연속시간 선형 시스템 $\dot x=Ax$에서 $e^{tA}$의 미분은 $Ae^{tA}$이다. 모든 고윳값의 실부가 음수이면 지수 감쇠가 다항식 증가를 이겨 원점은 점근안정이다. 양의 실부 고윳값이면 불안정하다. 실부가 0인 고윳값의 블록이 모두 크기 1이고 나머지 실부는 음수이면 해가 유계여서 Lyapunov 안정이지만 일반적으로 점근안정은 아니다. 실부 0에 크기 2 이상의 블록이 있으면 다항식 증가로 불안정하다. 이산시간에서는 실부 대신 절댓값의 1보다 작음, 큼, 같음을 기준으로 구분한다.
-
-
->## (6) 대칭행렬 (Symmetric Matrix)
->실수 정사각행렬 $A$가 다음을 만족할 때 대칭행렬(symmetric matrix)이라고 한다:
->
->$$A = A^T$$
->
->### 대칭행렬의 고유치 성질
->**정리 1: 대칭행렬의 고유치는 모두 실수이다.**
->
->>**증명:**  
->>$A$를 실대칭행렬이라 하고, $\lambda$를 고유치, $\mathbf{v}$를 대응하는 고유벡터라 하자: $A\mathbf{v} = \lambda\mathbf{v}$
->>
->>양변에 켤레전치 $\overline{\mathbf{v}}^T$를 왼쪽에서 곱하면 $\overline{\mathbf{v}}^T A\mathbf{v} = \lambda \overline{\mathbf{v}}^T\mathbf{v}$
->>
->>한편, 좌변의 켤레전치를 취하면 $\overline{\mathbf{v}}^T A^T\mathbf{v} = \overline{\lambda} \overline{\mathbf{v}}^T\mathbf{v}$
->>
->>$A = A^T$이므로 $\overline{\mathbf{v}}^T A\mathbf{v} = \overline{\lambda} \overline{\mathbf{v}}^T\mathbf{v}$
->>
->>따라서 $\lambda \overline{\mathbf{v}}^T\mathbf{v} = \overline{\lambda} \overline{\mathbf{v}}^T\mathbf{v}$
->>
->>$\overline{\mathbf{v}}^T\mathbf{v} = \|\mathbf{v}\|^2 > 0$ 이므로 $\lambda = \overline{\lambda}$. 즉, $\lambda$는 실수이다. $\square$
->
->### 대칭행렬의 대각화
->**정리 2: 대칭행렬은 항상 대각화 가능하다.**
->
->**설명:**  
->실대칭행렬의 경우, 중복된 고유치가 있더라도 항상 $n$개의 선형독립인 고유벡터를 찾을 수 있다. 즉, 모든 고유치에 대해 기하적 중복도 = 대수적 중복도가 성립한다.
->
->### 대칭행렬의 고유벡터 직교성
->**정리 3: 대칭행렬의 서로 다른 고유치에 대응하는 고유벡터들은 서로 직교한다.**
->
->(일반행렬이면 고유벡터 직교가 보장이 안됬었음!)
->
->>**증명:**  
->>$\lambda_1 \neq \lambda_2$를 $A$의 서로 다른 고유치, $\mathbf{v}_1, \mathbf{v}_2$를 각각 대응하는 고유벡터라 하자.
->>
->>$$A\mathbf{v}_1 = \lambda_1\mathbf{v}_1, \quad A\mathbf{v}_2 = \lambda_2\mathbf{v}_2$$
->>
->>첫 번째 식의 양변에 $\mathbf{v}_2^T$를 왼쪽에서 곱하면 $\mathbf{v}_2^T A\mathbf{v}_1 = \lambda_1 \mathbf{v}_2^T\mathbf{v}_1$
->>
->>두 번째 식의 양변을 전치하면 $\mathbf{v}_2^T A^T = \lambda_2 \mathbf{v}_2^T$
->>
->>$A = A^T$이므로 $\mathbf{v}_2^T A = \lambda_2 \mathbf{v}_2^T$
->>
->>양변에 $\mathbf{v}_1$을 오른쪽에서 곱하면 $\mathbf{v}_2^T A\mathbf{v}_1 = \lambda_2 \mathbf{v}_2^T\mathbf{v}_1$
->>
->>따라서 $\lambda_1 \mathbf{v}_2^T\mathbf{v}_1 = \lambda_2 \mathbf{v}_2^T\mathbf{v}_1$
->>
->>$$(\lambda_1 - \lambda_2)\mathbf{v}_2^T\mathbf{v}_1 = 0$$
->>
->>$\lambda_1 \neq \lambda_2$이므로 $\mathbf{v}_2^T\mathbf{v}_1 = 0$  
->>즉, $\mathbf{v}_1 \perp \mathbf{v}_2$. $\square$
->
->**정리 : 대칭행렬의 계수는 0이 아닌 고유치의 개수와 같다.**
->
->>**증명:**  
->>$A = P\Lambda P^T$에서 $P$는 직교행렬이므로 계수가 $n$이다.
->>따라서
->>
->>$$\text{rank}(A) = \text{rank}(\Lambda) = \text{(0이 아닌 대각원소의 개수)} = \text{(0이 아닌 고유치의 개수)}$$
->
->**추가 성질:**
->- 대칭 양정치행렬: 모든 고윳값이 양수이며 따라서 $\text{rank}(A)=n$이다. 최대계수라는 조건만으로 양정치성은 보장되지 않는다.
->- 대칭 양반정치행렬: 모든 고윳값이 0 이상이며 계수는 양의 고윳값의 개수와 같다. 양반정치성이 이미 주어진 경우 최대계수와 양정치성이 동치다.
->- 음정치 행렬: 모든 고유치 < 0
->- 부정치 행렬: 양수와 음수 고유치가 모두 존재
->
->**중복 고유치의 경우:**  
->중복된 고유치에 대응하는 고유공간 내에서도 그람-슈미트 과정(Gram-Schmidt process)을 이용하여 서로 직교하는 고유벡터들을 선택할 수 있다.
->
->**보조정리:**  
->$n \times n$ 행렬 $B$에 대하여, $B\mathbf{x} = \mathbf 0$의 해공간에서 서로 직교하는 기저를 항상 찾을 수 있다.
->
->### 닮음과 직교변환의 고유치 불변성
->
->$A$를 $n \times n$ 행렬, $C$를 $n \times n$ 가역행렬이라 하자.
->
->**(1) 닮음 변환에서의 고유치 불변성:**
->행렬 $A$와 $CAC^{-1}$은 같은 고유치를 갖는다.
->
->>**증명:**
->>$\det(\lambda I - CAC^{-1}) = \det(C(\lambda I - A)C^{-1}) = \det(C)\det(\lambda I - A)\det(C^{-1}) = \det(\lambda I - A)$
->>
->>따라서 $A$와 $CAC^{-1}$의 고유다항식이 동일하므로, 고유치도 같다. $\square$
->
->**(2) 직교변환에서의 고유치 불변성:**
->$C$가 직교행렬(orthogonal matrix)이면, 즉 $CC^T = C^TC = I$를 만족하면, 행렬 $A$와 $CAC^T$는 같은 고유치를 갖는다.
->
->>**증명:**
->>직교행렬 $C$에 대해 $C^{-1} = C^T$이므로
->>
->>$$\det(\lambda I - CAC^T) = \det(\lambda I - CAC^{-1}) = \det(\lambda I - A)$$
->>
->>따라서 $A$와 $CAC^T$의 고유다항식이 동일하고, 고유치도 같다. $\square$
->
->**참고:**
->이 성질은 대칭행렬의 직교 대각화 $A = P\Lambda P^T$에서 $P$가 직교행렬이므로, $A$와 대각행렬 $\Lambda$가 같은 고유치를 갖는다는 사실을 설명한다.
->
->### 스펙트럼 분해 정리 (Spectral Decomposition Theorem)
->**정리 4 (스펙트럼 분해):**  
->$A$를 $n \times n$ 차 **대칭행렬** 이라 하자. 그러면 다음 식을 만족하는 직교행렬 $P$가 존재한다:
->
->$$A = P\Lambda P^T$$
->
->여기서
->- $\Lambda = \begin{pmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{pmatrix}$는 $A$의 $n$개 고유치들로 이루어진 대각행렬이고,
->- $P = (\mathbf{p}_1, \mathbf{p}_2, \dots, \mathbf{p}_n)$는 고유치들에 대응하는 정규직교 고유벡터들을 열벡터로 갖는 행렬이다.
->- $P^TP = PP^T = I$ (직교행렬 조건)
->
->**스펙트럼 분해의 다른 표현:**
->
->$$A = \sum_{i=1}^n \lambda_i \mathbf{p}_i\mathbf{p}_i^T$$
->
->- 대칭행렬은 고유벡터들이 이루는 정규직교 기저로 완전히 분해된다.
->- 각 항 $\lambda_i \mathbf{p}_i\mathbf{p}_i^T$는 $i$번째 고유방향으로의 스케일된 정사영을 나타낸다.
->
->### Thm.
->
->$A\in\mathbb R^{n\times n}$가 실수 대칭행렬이라고 하자. $A$의 고윳값을 대수적 중복도를 포함하여 $\lambda_1,\ldots,\lambda_n$이라고 하고 $\Lambda=\text{diag}(\lambda_1,\ldots,\lambda_n)$ 이라고 하자.
->
->그러면 $A$의 정규직교 고유벡터 $\mathbf p_1,\ldots,\mathbf p_n$을 열벡터로 갖는 직교행렬 $P=[\mathbf p_1:\mathbf p_2:\cdots:\mathbf p_n]$ 가 존재하여 $P^TAP=\Lambda$ 를 만족한다. 이때 $A\mathbf p_i=\lambda_i\mathbf p_i, \quad i=1,\ldots,n $ 이고 $P^TP=PP^T=I$ 이다.
->
->따라서 임의의 $\mathbf x\in\mathbb R^n$에 대해 $\mathbf w=P^T\mathbf x$ 라고 놓으면 $\mathbf x=P\mathbf w$ 이고, 이차형식은
->
->$$
->\boxed{
->q(\mathbf x) = \mathbf x^TA\mathbf x
->= \mathbf w^T\Lambda\mathbf w = \sum_{i=1}^n\lambda_iw_i^2
->}
->$$
->
->로 표현된다.
->
->$$
->\boxed{
->\exists P\text{ such that }\forall\mathbf x,\;
->\mathbf w=P^T\mathbf x
->\text{에 대해 }
->\mathbf x^TA\mathbf x =
->\mathbf w^T\Lambda\mathbf w
->}
->$$
->
->즉, $P$는 $A$에 의해 결정되며 모든 $\mathbf x$에 공통으로 사용할 수 있다.
->
->---
->임의의 $\mathbf x\in\mathbb R^n$을 선택하자. $P$가 직교행렬이므로 $\mathbf w=P^T\mathbf x$ 라고 정의할 수 있다. 양변 왼쪽에 $P$를 곱하면 $P\mathbf w = PP^T\mathbf x = \mathbf x.$
->
->이것을 이차형식에 대입하면
->
->$$
->\mathbf x^TA\mathbf x =(P\mathbf w)^TA(P\mathbf w) =\mathbf w^TP^TAP\mathbf w =\mathbf w^T\Lambda\mathbf w.
->$$
->
->$\Lambda$가 대각행렬이므로
->
->$$
->\begin{aligned}
->\mathbf w^T\Lambda\mathbf w
->&=
->\begin{pmatrix}
->w_1&\cdots&w_n
->\end{pmatrix}
->\begin{pmatrix}
->\lambda_1&&0\\
->&\ddots&\\
->0&&\lambda_n
->\end{pmatrix}
->\begin{pmatrix}
->w_1\\
->\vdots\\
->w_n
->\end{pmatrix}\\
->&= \lambda_1w_1^2+\cdots+\lambda_nw_n^2.
->\end{aligned}
->$$
->
->따라서
->
->$$
->\boxed{
->\mathbf x^TA\mathbf x
->= \lambda_1w_1^2+\cdots+\lambda_nw_n^2
->}
->$$
->
->2. $\mathbf w$의 의미
->
->$\mathbf x=P\mathbf w$를 열벡터 단위로 쓰면 $\mathbf x = w_1\mathbf p_1+\cdots+w_n\mathbf p_n$ 이다.
->
->즉, $w_i$는 $\mathbf x$를 고유벡터 기저로 표현했을 때의 좌표다. 양변에 $\mathbf p_i^T$를 곱하면 정규직교성에 의해 $w_i=\mathbf p_i^T\mathbf x$ 를 얻는다.
->
->따라서
->
->$$
->\boxed{
->\mathbf w=
->\begin{pmatrix}
->\mathbf p_1^T\mathbf x\\
->\vdots\\
->\mathbf p_n^T\mathbf x
->\end{pmatrix}
->= P^T\mathbf x
->}
->$$
->
->또한 직교변환은 길이를 보존하므로
->
->$$
->\begin{aligned}
->\|\mathbf x\|^2
->&=\mathbf x^T\mathbf x\\
->&=\mathbf w^TP^TP\mathbf w\\
->&=\mathbf w^T\mathbf w\\
->&=\|\mathbf w\|^2.
->\end{aligned}
->$$
->
->즉,
->
->$$
->\boxed{\sum_{i=1}^nx_i^2 = \sum_{i=1}^nw_i^2}
->$$
->
->결론: 
->
->$$
->\boxed{
->\begin{aligned}
->A=A^T
->&\Rightarrow
->\text{정규직교 고유기저 }
->\mathbf p_1,\ldots,\mathbf p_n\text{ 존재}\\
->&\Rightarrow
->P=[\mathbf p_1:\cdots:\mathbf p_n]\text{는 직교행렬}\\
->&\Rightarrow
->P^TAP=\Lambda\\
->&\Rightarrow
->\mathbf x=P\mathbf w,\quad \mathbf w=P^T\mathbf x\\
->&\Rightarrow
->\mathbf x^TA\mathbf x
->=
->\sum_{i=1}^n\lambda_iw_i^2.
->\end{aligned}
->}
->$$
-
-## 5.6. 스펙트럼 정리 (Spectral theorem)
-
-### 특수 복소행렬의 정의와 유니터리 대각화
-
-| 종류 | 정의 | 실수 행렬에서의 대응 |
+| 원점의 성질 | 연속시간 | 이산시간 |
 |---|---|---|
-| 에르미트행렬 (Hermitian) | $A^*=A$ | 대칭행렬 |
-| 반에르미트행렬 (skew-Hermitian) | $A^*=-A$ | 반대칭행렬 |
-| 유니터리행렬 (unitary) | $U^*U=UU^*=I$ | 직교행렬 |
-| 정규행렬 (normal) | $A^*A=AA^*$ | 실수 정규행렬 |
+| 점근안정 | 모든 $\text{Re}\lambda<0$ | 모든 $|\lambda|<1$ |
+| Lyapunov 안정 | 모든 $\text{Re}\lambda\le0$, 실부가 0인 블록의 크기가 모두 1 | 모든 $|\lambda|\le1$, 절댓값이 1인 블록의 크기가 모두 1 |
 
-**정리.** 복소 정사각행렬 $U=[u_1\ \cdots\ u_n]$에 대해 다음은 동치다.
+Lyapunov 안정은 충분히 작은 초기값의 해가 모든 미래 시점에서 작게 유지된다는 뜻이다. 여기서는 전이행렬이 시간 전체에서 유계인 것과 동치다. 유계이면 $\|L_t x_0\|\le \sup_t\|L_t\|\|x_0\|$이고, 안정이면 단위 공 안에 머물게 하는 초기 반경 $\delta>0$를 단위벡터의 $\delta/2$배에 적용하여 $\|L_t\|\le 2/\delta$를 얻는다. 점근안정은 여기에 원점 수렴을 더한 것이다. 블록 공식에서 감쇠 영역에서는 지수 감쇠가 다항식 인자를 이기고, 경계의 크기 1 블록은 진폭이 일정하다. 경계에 크기 2 이상인 블록이 있으면 둘째 사슬 벡터의 상에 $t e^{t\lambda}$ 또는 $m\lambda^{m-1}$ 항이 생겨 비유계다. 경계를 벗어난 고윳값은 고유벡터에서 이미 비유계다. 실수행렬에 복소 벡터로 비유계 또는 비수렴을 보였다면, 그 벡터의 실수부와 허수부가 둘 다 유계 또는 수렴할 수 없으므로 실수 초기값에서도 해당 성질이 실패한다.
 
-1. $U^*U=I$이다.
-2. $UU^*=I$이다.
-3. $U$는 가역이고 $U^{-1}=U^*$이다.
-4. 열벡터 $u_1,\ldots,u_n$이 정규직교기저를 이룬다.
-5. 모든 $x,y\in\mathbb C^n$에 대해 $\langle Ux,Uy\rangle=\langle x,y\rangle$이다.
+**예제 5.5.** $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$이면 $e^{tA}=I+tA$이고 $x(0)=(a,b)^T$에 대해 $x(t)=(a+tb,b)^T$이다. 고윳값은 0뿐이지만 $b\ne0$인 해가 비유계라서 연속시간 원점은 불안정하다. 같은 $A$의 이산시간에서는 $A^2=0$이므로 모든 해가 두 단계 안에 0으로 간다.
 
-**증명.** $U^*U=I$이면 $Ux=0$에서 $x=U^*Ux=0$이므로 $U$는 단사이며 정사각이므로 가역이다. 따라서 $U^*=U^{-1}$이고 $UU^*=I$이다. 반대 방향도 같은 방법으로 얻는다. $(U^*U)_{ij}=u_i^*u_j$이므로 (1)과 (4)가 동치다. (1)에서 $\langle Ux,Uy\rangle=x^*U^*Uy=x^*y$를 얻으며, (5)에 $x=e_i,y=e_j$를 대입하면 (1)이 성립한다. $\square$
-
-따라서 유니터리 여부는 역행렬을 별도로 계산하지 않고 $U^*U=I$ 또는 각 열의 정규직교성을 확인하여 판정할 수 있다. 유니터리행렬은 내적과 노름을 보존하며 $|\det U|=1$이다. 에르미트 및 반에르미트행렬은 $A^*A=AA^*$를 직접 만족하며, 유니터리행렬은 양쪽 곱 모두 $I$이므로 정규행렬이다. 역으로 일반 정규행렬이 에르미트 또는 유니터리일 필요는 없다. 예를 들어 $A=\text{diag}(2,i)$는 정규이지만 어느 쪽도 아니다.
-
-**정의 (유니터리 대각화).** 정사각행렬 $A$에 대해 유니터리행렬 $U$와 대각행렬 $D$가 존재하여
-
-$$U^*AU=D\quad\Longleftrightarrow\quad A=UDU^*$$
-
-가 성립하면 $A$가 유니터리 대각화 가능 (unitarily diagonalizable)하다고 한다. 이 정의에서 정규성은 미리 가정하지 않는다. 정규성과 유니터리 대각화 가능성이 동치라는 것이 다음 정리의 내용이다. $U^*=U^{-1}$이므로 닮음변환의 특수한 경우이며, 5.2절의 닮음 불변량들이 유지된다. 일반 닮음 대각화 $P^{-1}AP=D$에서 $P$는 정규직교행렬일 필요가 없다는 점이 다르다.
-
-### 복소 스펙트럼 정리와 증명
-
-**정리.** 복소 정사각행렬 $A$가 정규행렬일 필요충분조건은 유니터리행렬 $U$와 대각행렬 $D$에 대해 $A=UDU^*$인 것이다.
-
-**증명.** 충분성은 $DD^*=D^*D$로부터 따른다. 필요성을 보인다. $A$가 정규이면 $B=A-\lambda I$도 정규이고, $\|Bx\|=\|B^*x\|$이므로 $\ker B=\ker B^*$이다. 복소수에서 단위 고유벡터 $u$를 택하면 $Au=\lambda u$, $A^*u=\bar\lambda u$이다. $x\perp u$이면 $\langle u,Ax\rangle=\langle A^*u,x\rangle=0$이고 같은 방식으로 $A^*x\perp u$이다. 따라서 $u^\perp$는 $A,A^*$ 모두에 대해 불변이고 제한 사상도 정규다. 차원에 대한 귀납으로 정규직교 고유기저를 얻는다. $\square$
-
-**따름정리.** 에르미트행렬의 고윳값은 실수다. $u^*Au=\lambda\|u\|^2$와 $u^*Au=\overline{u^*Au}$를 이용한다. 실수 대칭행렬에서는 복소 고유벡터의 실수부 또는 허수부 중 영이 아닌 것을 실수 고유벡터로 택한 뒤 같은 귀납을 적용하여 실수 직교행렬 $Q$로 $A=QDQ^T$를 얻는다.
-
-실수 정규행렬이라고 모두 실수 직교 대각화되는 것은 아니다. 90도 회전행렬은 정규이지만 실수 대각화되지 않는다. 정규행렬의 서로 다른 고유공간들은 서로 직교한다.
-
-스펙트럼 분해는 $A=\sum_i\lambda_iq_iq_i^*$로 나타낸다. 중복 고윳값을 묶으면 고유공간으로의 정사영 $P_\lambda$를 이용해 $A=\sum_\lambda\lambda P_\lambda$가 된다.
-
-**예제.** $A=\begin{pmatrix}2&i\\-i&2\end{pmatrix}$는 에르미트행렬이다. $\chi_A(t)=(t-2)^2-1$이므로 고윳값은 3, 1이다. 각각의 단위 고유벡터는 $q_1=(i,1)^T/\sqrt2$, $q_2=(-i,1)^T/\sqrt2$이며 $q_1^*q_2=0$이다. 따라서 $Q=[q_1\ q_2]$라 하면 $Q^*AQ=\text{diag}(3,1)$이다.
-
-### 대칭·에르미트·직교·정규의 관계
-
-에르미트 $A^*=A$, 반에르미트 $A^*=-A$, 유니터리 $A^*A=AA^*=I$는 모두 정규행렬이다. 실수에서는 각각 대칭, 반대칭, 직교를 포함한다. 반에르미트행렬의 고윳값은 순허수 또는 0이다. $Av=\lambda v$이면 $v^*Av=\lambda\|v\|^2$이고 그 켤레는 $-v^*Av$이므로 $\bar\lambda=-\lambda$이다. 유니터리행렬의 고윳값은 단위원에 놓인다. 실수 직교행렬의 실수 고윳값만 $\pm1$이고 복소 고윳값은 그 외에도 가능하다.
-
-정규행렬의 유니터리 대각화와 정규직교 고유기저의 존재는 같은 말이다. 실수 대칭행렬에 대해서는 서로 다른 고윳값에 대응하는 벡터의 직교성을 직접 증명할 수 있다. $Av=\lambda v,Aw=\mu w$이면 $w^TAv=\lambda w^Tv$, 또한 $w^TAv=(Aw)^Tv=\mu w^Tv$이므로 $(\lambda-\mu)w^Tv=0$이다. 서로 다른 고윳값이라면 내적은 0이다. 중복 고윳값의 고유공간 내부에서는 Gram–Schmidt를 적용해 직교기저를 선택한다. 고유공간은 부분공간이므로 정규직교화된 벡터도 같은 고윳값의 고유벡터다.
-
-**복소 정규행렬의 고유벡터 직교성에 관한 직접 증명.** $Av=\lambda v$, $Aw=\mu w$이고 $\lambda\ne\mu$라 하자. 정규성에 의해 $A^*v=\bar\lambda v$이다. 따라서
-
-$$\mu\langle v,w\rangle=\langle v,Aw\rangle=\langle A^*v,w\rangle=\lambda\langle v,w\rangle.$$
-
-그러므로 $(\mu-\lambda)\langle v,w\rangle=0$이고 $\langle v,w\rangle=0$이다. 이 증명에서 첫 인수의 켤레선형성을 적용하여 $\langle \bar\lambda v,w\rangle=\lambda\langle v,w\rangle$가 된다는 점에 주의한다. $\square$
-
-### 유니터리 대각화의 일반적인 계산 절차
-
-1. $A^*A=AA^*$인지 확인하여 정규성을 판정한다. 에르미트행렬이라면 $A=A^*$인지만 확인해도 충분하다.
-2. 특성방정식을 풀어 고윳값들의 대수적 중복도를 구한다.
-3. 각 고유공간 $\ker(A-\lambda I)$의 기저를 구한다.
-4. 중복 고윳값에 대응하는 고유공간 내부에서 Gram–Schmidt를 적용하고 각 벡터의 노름을 1로 만든다. 서로 다른 고유공간은 이미 직교하므로 별도의 직교화가 필요하지 않다.
-5. 정규직교화된 고유벡터들을 열로 배치해 $U$를 만들고 동일한 순서로 고윳값을 배치한 대각행렬 $D$를 구성한다.
-6. $U^*U=I$와 $AU=UD$를 검증하면 $U^*AU=D$가 성립한다.
-
-중복 고윳값이 있는 경우에도 정규행렬의 스펙트럼 정리가 각 고유공간의 기하적 중복도와 대수적 중복도가 같음을 보장한다. 대각화 행렬 자체는 고유벡터의 위상, 순서, 중복 고유공간에서의 기저 선택에 따라 달라질 수 있다.
-
-### 대칭행렬의 직교 대각화 계산
-
-$A=\begin{pmatrix}4&2\\2&4\end{pmatrix}$를 예로 들면 $\det(\lambda I-A)=(\lambda-4)^2-4=(\lambda-6)(\lambda-2)$이다. $\lambda=6$에서는 $-2x+2y=0$, $\lambda=2$에서는 $2x+2y=0$을 얻는다. 정규화한 고유벡터는 $q_1=(1,1)^T/\sqrt2$, $q_2=(1,-1)^T/\sqrt2$이다. $Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$는 $Q^TQ=I$이고 $Q^TAQ=\begin{pmatrix}6&0\\0&2\end{pmatrix}$이다. 스펙트럼 분해를 직접 전개하면 $A=6q_1q_1^T+2q_2q_2^T$이다.
-
-원본의 대칭행렬 $A_0=\begin{pmatrix}1&2\\2&1\end{pmatrix}$는 위 예제에서 $3I$를 뺀 행렬이다. 따라서 동일한 $Q$로 대각화되며 고윳값은 $3,-1$이다. 검증하면
-
-$$Q\text{diag}(3,-1)Q^T=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}3&0\\0&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}1&2\\2&1\end{pmatrix}.$$
-
-고윳값에 양수와 음수가 모두 있으므로 $A_0$는 부정치이고 행렬식은 $-3$이다. $A_0^k=Q\text{diag}(3^k,(-1)^k)Q^T$이다. 양정치 행렬에서는 로그나 분수 거듭제곱 등도 대각원소에 해당 스칼라 함수를 적용하여 정의할 수 있다 (6.2절).
-
-### 복소 에르미트행렬의 유니터리 대각화 예제 (06 원본)
-
-$A=\begin{pmatrix}1&1+i\\1-i&0\end{pmatrix}$는 $A^*=A$이다. 특성다항식은 $\det(tI-A)=(t-1)t-(1+i)(1-i)=t^2-t-2=(t-2)(t+1)$이다.
-
-**1단계: 고유공간의 기저 계산.** 고윳값 $2$의 경우
-
-$$A-2I=\begin{pmatrix}-1&1+i\\1-i&-2\end{pmatrix}\sim\begin{pmatrix}1&-(1+i)\\0&0\end{pmatrix}.$$
-
-$(A-2I)v=0$에서 $x=(1+i)y$를 얻으므로 $E_2=\text{span}\{(1+i,1)^T\}$이다. 고윳값 $-1$의 경우
-
-$$A+I=\begin{pmatrix}2&1+i\\1-i&1\end{pmatrix}\sim\begin{pmatrix}1&(1+i)/2\\0&0\end{pmatrix}.$$
-
-따라서 $x=-(1+i)y/2$이고 $E_{-1}=\text{span}\{(-1-i,2)^T\}$이다. 두 고유공간의 차원이 각각 1이므로 기저벡터를 $v_2=(1+i,1)^T$, $v_{-1}=(-1-i,2)^T$로 택한다.
-
-**2단계: 정규직교기저의 구성.** 두 벡터의 내적은 $(1-i)(-1-i)+2=-2+2=0$이다. 각 노름을 계산하면
-
-$$\|v_2\|^2=(1-i)(1+i)+1=3,\quad \|v_{-1}\|^2=(-1+i)(-1-i)+4=6.$$
-
-따라서 $u_2=v_2/\sqrt3$, $u_{-1}=v_{-1}/\sqrt6$은 정규직교기저다.
-
-**3단계: 유니터리행렬과 대각행렬의 구성.**
-
-$$P=\begin{pmatrix}(1+i)/\sqrt3&(-1-i)/\sqrt6\\1/\sqrt3&2/\sqrt6\end{pmatrix},\quad D=\begin{pmatrix}2&0\\0&-1\end{pmatrix}.$$
-
-$P^*P=I$와 $AP=PD$를 확인하면 $P^*AP=D$이다. 구체적으로 $P^*P$의 대각성분은 각 고유벡터의 노름 제곱인 1이고 비대각성분은 서로 다른 고유벡터의 내적인 0이다. $AP=[2u_2\ -u_{-1}]=PD$이므로 $P^*AP=P^*PD=D$이다. 허수부가 있는 행렬을 실수 대칭행렬과 동일하게 전치만 사용하면 직교조건을 정확하게 검증할 수 없으므로 켤레전치를 사용한다.
-
-### 이차형식의 좌표변환
-
-대칭행렬의 경우 모든 벡터에 공통으로 사용할 수 있는 직교행렬 $Q$가 존재하고 $A=Q\Lambda Q^T$이다. 임의의 $x$에 대해 $w=Q^Tx$로 두면 $x=Qw$이고 $x=\sum_i w_iq_i$이다. 각 $q_i$와 내적을 취하면 $w_i=q_i^Tx$이다. 따라서
-
-$$x^TAx=(Qw)^TA(Qw)=w^T\Lambda w=\sum_{i=1}^n\lambda_iw_i^2,\qquad\|x\|^2=\|w\|^2.$$
-
-이 변환에서 달라지는 것은 좌표계이고, 이차형식의 값은 보존된다. 원래 좌표에서 교차항이 존재할 수 있으나 고유벡터를 축으로 하는 좌표계에서는 교차항이 제거된다. 따라서 고윳값의 부호로 양정치성, 극값, 타원의 주축을 분석할 수 있다.
-
-## 5.7. 고윳값과 행렬 연산의 관계
-
-복소수에서 중복도를 포함한 고윳값이 $\lambda_i$이면 $\text{tr}A=\sum_i\lambda_i$, $\det A=\prod_i\lambda_i$이다. Jordan 표준형 또는 특성다항식 계수를 이용한다. 일반 행렬에서 계수가 영이 아닌 고윳값 개수와 같다는 명제는 거짓이다. 예를 들어 $\begin{pmatrix}0&1\\0&0\end{pmatrix}$는 고윳값이 모두 0이지만 계수가 1이다. 대각화 가능 행렬에서는 성립한다.
-
-멱등행렬은 최소다항식이 $t(t-1)$을 나누므로 대각화 가능하며 고윳값은 0 또는 1이다. 따라서 $\text{tr}P=r(P)$이며 어떤 가역 $S$에 대해 $S^{-1}PS=I_r\oplus0$이다. 정사영이면 $S$를 유니터리로 선택할 수 있다. 유니터리행렬의 고윳값은 $|\lambda|=1$이다. 이는 $\|Av\|=\|v\|$를 이용한다.
-
-직합의 특성다항식은 각 행렬의 특성다항식의 곱이다. Kronecker 곱의 고윳값은 중복도를 포함하여 모든 $\lambda_i\mu_j$이다. 복소수에서 두 행렬을 각각 Jordan 표준형으로 삼각화하면 그 Kronecker 곱도 삼각이고 대각원소가 해당 곱이라는 점으로 증명할 수 있다.
-
-$A\in F^{m\times n}$, $B\in F^{n\times m}$에 대해 $\det(I_m+tAB)=\det(I_n+tBA)$이다 (3.5절). 따라서 $AB,BA$는 0이 아닌 고윳값을 대수적 중복도까지 공유한다. 크기가 다르면 0의 중복도는 다를 수 있다.
-
-### 고윳값 합과 곱의 특성다항식 증명
-
-$\chi_A(t)=\prod_{i=1}^n(t-\lambda_i)$에서 $t^{n-1}$의 계수는 $-\sum_i\lambda_i$이고 상수항은 $(-1)^n\prod_i\lambda_i$이다. 반면 Leibniz 전개에서 $t^{n-1}$항을 얻으려면 대각항 중 하나를 $-a_{ii}$로 선택하고 나머지를 $t$로 선택해야 하므로 계수는 $-\sum_i a_{ii}$이다. 상수항은 $\det(-A)=(-1)^n\det A$이다. 비교하여 대각합과 행렬식 공식이 성립한다. 가역이면 $\text{tr}(A^{-1})=\sum_i\lambda_i^{-1}$이다. 대칭 실수행렬의 경우 $\text{tr}(A^TA)=\sum_i\lambda_i^2$이며, 정규 복소행렬에서는 $\sum_i|\lambda_i|^2$이다. 비정규행렬에서는 일반적으로 특잇값 제곱의 합이지 고윳값 절댓값 제곱의 합이 아니다.
-
-### 일반 멱등행렬의 표준형과 계수
-
-$P^2=P$, $r(P)=k$이면 $F^n=\text{im}P\oplus\ker P$이다. 상에서 $P$는 항등, 핵에서 영사상이다. 상의 기저 $p_1,\ldots,p_k$와 핵의 기저 $p_{k+1},\ldots,p_n$을 이어 붙인 가역행렬 $S$에 대해 $PS=SE_k$, $E_k=\text{diag}(I_k,0)$이다. 따라서 $S^{-1}PS=E_k$이다. 대각합의 닮음 불변성으로 $\text{tr}P=k=r(P)$이다. 1의 대수적 중복도는 $k$, 0의 중복도는 $n-k$이다. 이 증명은 고윳값이 0과 1이라는 사실만으로 대각화 가능성을 가정하지 않는다.
-
-$P$가 자기수반이면 상과 핵이 직교하고 그 각각의 정규직교기저를 결합해 $S$를 유니터리로 선택할 수 있다. 반대로 $P=SE_kS^*$이고 $S$가 유니터리이면 $P^*=P$, $P^2=P$이다. 따라서 이는 정사영의 표준형이다 (4장). 위의 결과는 최소다항식이 $t(t-1)$을 나눈다는 사실로도 얻는다.
-
-### Kronecker 곱과 직합의 고유벡터
-
-$Av=\lambda v,Bw=\mu w$이면 $(A\otimes B)(v\otimes w)=Av\otimes Bw=\lambda\mu(v\otimes w)$이다. $v,w\ne0$이면 적어도 하나의 성분곱이 영이 아니므로 $v\otimes w\ne0$이다. 대각화 가능한 경우에는 이 텐서 고유벡터들이 전체 기저를 이룬다.
-
-직합 $A\oplus B$의 고윳값은 두 스펙트럼의 합집합(중복도를 포함한 합)이며 $\lambda+\mu$가 아니다. $\binom v0$에는 $\lambda$, $\binom 0w$에는 $\mu$가 대응한다. $\binom vw$는 $\lambda=\mu$일 때에만 그 공통 고윳값의 고유벡터다. $A\otimes I+I\otimes B$라는 **Kronecker 합**에서야 $v\otimes w$의 고윳값이 $\lambda+\mu$가 된다.
-
-### AB와 BA의 특성다항식 및 중복도
-
-$A:m\times n,B:n\times m$, $n\ge m$라 하자. $t\ne0$에서 행렬식 보조정리를 적용하면
-
-$$\det(tI_n-BA)=t^n\det(I_n-t^{-1}BA)=t^n\det(I_m-t^{-1}AB)=t^{n-m}\det(tI_m-AB).$$
-
-양변은 다항식이므로 $t=0$에서도 성립한다. 따라서 $n-m$만큼 추가적인 영 고윳값의 대수적 중복도가 존재한다. 부호가 $(-t)^{n-m}$가 아님에 주의한다. $ABv=\lambda v,\lambda\ne0$이면 $Bv\ne0$이고 $(BA)(Bv)=\lambda(Bv)$이다. 역으로 $BAw=\lambda w$이면 $Aw\ne0$이고 $AB(Aw)=\lambda Aw$이다. 이는 대응 고유벡터를 구성하는 방법이다. 고윳값의 중복도까지 같다는 결과는 앞선 특성다항식 항등식에서 얻는다.
-
-## 5.8. 동시 대각화
-
-**정리.** 실수 대칭행렬 두 개가 동일한 직교행렬로 동시에 대각화될 필요충분조건은 $AB=BA$이다.
-
-**증명.** 동시에 대각화되면 대각행렬의 곱은 교환한다. 역으로 $Av=\lambda v$이면 $A(Bv)=B(Av)=\lambda Bv$이므로 $A$의 각 고유공간은 $B$ 아래 불변이다. 각 공간에서 제한된 $B$를 정규직교 대각화하고 기저들을 합치면 된다. $\square$
-
-이는 합동 (congruence) 대각화 $P^*AP$와 구별한다. $A\succ0$, $B=B^*$이면 $A^{-1/2}BA^{-1/2}=QDQ^*$에 대해 $P=A^{-1/2}Q$로 두어 $P^*AP=I$, $P^*BP=D$를 얻는다. $D$의 대각은 일반화 고윳값 $Bv=\lambda Av$다.
-
-두 양반정치행렬 $A,B$도 합동으로 동시에 대각화할 수 있다. $S=A+B$의 핵은 $\ker A\cap\ker B$이며, 그 직교여공간에서 $S$는 양정치다. 해당 공간에서 $S^{-1/2}AS^{-1/2}$를 대각화하면 $S^{-1/2}BS^{-1/2}=I-S^{-1/2}AS^{-1/2}$도 대각화된다. 공통 핵의 기저를 추가하면 전체 공간에서 성립한다.
-
-### 동시 대각화의 구분과 일반화 고유벡터
-
-두 대칭행렬이 반드시 같은 직교행렬로 대각화되는 것은 아니다. $A=\text{diag}(1,2)$, $B=\begin{pmatrix}2&1\\1&2\end{pmatrix}$이면 $AB\ne BA$여서 동시 직교 대각화가 불가능하다. 그러나 $A\succ0$이므로 합동으로는 가능하다. $C=A^{-1/2}BA^{-1/2}$는 대칭이고 $Cq=\lambda q$이면 $v=A^{-1/2}q$에 대해 $Bv=\lambda Av$이다. 일반화 고유벡터들을 열로 갖는 $P$는 $P^*AP=I$를 만족하므로 $A$가 정의하는 가중 내적에서는 정규직교이지만 표준 내적에서는 일반적으로 그렇지 않다.
-
-공통 핵이 존재하는 두 PSD의 합동 대각화에서는 $S=A+B$가 전체 공간에서 가역이 아닐 수 있다. $x^*Sx=0$이면 $x^*Ax=x^*Bx=0$이고 PSD의 제곱근을 이용하면 $Ax=Bx=0$이다. 따라서 $\ker S=\ker A\cap\ker B$이다. 이에 직교하는 공간에서 $S$는 PD이고, $C=S^{-1/2}AS^{-1/2}$의 고윳값은 $[0,1]$에 속한다. 고유기저에서 $C$와 $I-C$가 동시에 대각화된다. 공통 핵에는 두 행렬 모두 영으로 작용하므로 해당 기저를 추가한다. 이 방법은 공통 핵을 무시하고 특이행렬 역을 계산하는 오류를 피한다.
-
-### 정리 1 (동시 대각화의 필요충분조건)
-같은 차수의 대칭행렬 $A, B$에 대하여, 직교행렬 $P$가 존재하여 $P^TAP$와 $P^TBP$가 모두 대각행렬이 될 필요충분조건은
-
-$$AB = BA$$
-
-이다.
-
-**설명:**
-- 두 대칭행렬이 교환가능(commute)하면 공통의 고유벡터 집합을 가진다.
-- 이 공통 고유벡터들로 구성된 직교행렬 $P$가 두 행렬을 동시에 대각화한다.
-
-### 정리 2 (양정치행렬을 이용한 동시 대각화)
-같은 차수의 대칭행렬 $A, B$에서 $A$가 양정치행렬이면, 다음을 만족하는 정칙행렬 $P$가 존재한다:
-- $P^TAP = I$
-- $P^TBP = D$ (대각행렬)
-
-여기서 $D$의 대각원소들은 $|B - \lambda A| = 0$에 대한 $\lambda$의 해들이다.
-
-**설명:**
-- 이는 일반화 고유치 문제(generalized eigenvalue problem) $B\mathbf{v} = \lambda A\mathbf{v}$의 해를 구하는 것과 관련된다.
-- $A$가 양정치이므로 촐레스키 분해 등을 이용하여 $P$를 구성할 수 있다.
-
-**참고) 이차형식과 대칭행렬의 관계**  
-임의의 이차형식은 항상 대칭행렬로 나타낼 수 있다.  
-일반적인 행렬 $B$에 대해 $x^TBx$가 주어졌을 때, 이를 대칭행렬로 변환할 수 있다:
-
-$$x^TBx = x^T\left(\frac{B + B^T}{2}\right)x$$
-
-**증명**:  
-$x^TBx$는 스칼라이므로 전치해도 같다: $x^TBx = (x^TBx)^T = x^TB^Tx$  
-따라서:
-
-$$x^TBx = \frac{1}{2}(x^TBx + x^TB^Tx) = \frac{1}{2}x^T(B + B^T)x = x^T\left(\frac{B + B^T}{2}\right)x$$
-
-여기서 $A = \frac{B + B^T}{2}$는 대칭행렬이다: $A^T = \left(\frac{B + B^T}{2}\right)^T = \frac{B^T + B}{2} = A$  
-따라서 모든 이차형식은 대칭행렬을 이용해 표현할 수 있으며, 이차형식을 다룰 때는 항상 대칭행렬을 사용하는 것이 표준이다.
-
-### 정리 3 (비음정치행렬의 동시 대각화)
-같은 차수의 대칭행렬 $A, B$가 모두 실행렬인 비음정치행렬일 때, $P^TAP$와 $P^TBP$가 모두 대각행렬이 되게 하는 정칙행렬 $P$가 존재한다.
-
-**설명:**
-- 두 비음정치행렬이 동시에 대각화 가능하다.
-- 이는 주성분 분석(PCA)과 정준상관분석(CCA) 등에서 활용된다.
-
-
----
-
-## ???
-
-$A\in\mathbb R^{n\times n}$가 rank $k$인 대칭 멱등행렬이라고 하자. 그러면 어떤 직교행렬 $P$가 존재하여 $P^TAP=E_k$ 를 만족한다. 여기서
-
+스펙트럼 반지름은 $\rho(A)=\max_\lambda|\lambda|$이다. $\rho(A)<1$이면 $A^m\to0$이며
 $$
-E_k=
-\begin{pmatrix}
-I_k&0\\
-0&0
-\end{pmatrix}
-=
-\text{diag} (\underbrace{1,\ldots,1}_{k}, \underbrace{0,\ldots,0}_{n-k})
+(I-A)\sum_{j=0}^{m-1}A^j=I-A^m
+\quad\Longrightarrow\quad \sum_{j=0}^\infty A^j=(I-A)^{-1}.
+$$
+여기서 $1$이 고윳값이 아니므로 $I-A$는 가역이다. 역행렬의 고윳값과 대각합 공식은 §5.6.1을 참조한다.
+
+## 5.5. 정규행렬과 스펙트럼 정리
+
+### 5.5.1. 행렬 종류와 고윳값의 제약
+
+| 행렬 | 조건 | 고윳값의 성질 |
+|---|---|---|
+| 에르미트행렬 | $A^*=A$ | 실수다. |
+| 반에르미트행렬 | $A^*=-A$ | 실수부가 $0$이다. |
+| 유니터리행렬 | $A^*A=I$ | 절댓값이 $1$이다. |
+| 정규행렬 | $A^*A=AA^*$ | 복소수에서 정규직교 고유기저가 존재한다. |
+
+실수 에르미트행렬을 대칭행렬, 실수 유니터리행렬을 직교행렬이라 한다. 첫 세 종류는 모두 정규다. 에르미트의 경우 $v^*Av$가 자신의 켤레와 같고 $v^*Av=\lambda\|v\|^2$이므로 $\lambda$는 실수다. 반에르미트의 경우 $\overline{v^*Av}=-v^*Av$이므로 $\bar\lambda=-\lambda$이다. 유니터리의 경우 $\|v\|^2=\|Av\|^2=|\lambda|^2\|v\|^2$이다. 따라서 직교행렬의 실수 고윳값은 $\pm1$이고, 비실수 고윳값은 단위원 위의 켤레쌍이다. $\text{diag}(2,i)$는 정규이면서 에르미트 조건과 유니터리 조건을 모두 위배하는 예다.
+
+### 5.5.2. 복소 스펙트럼 정리와 실대칭 정리
+
+**보조정리.** $A$가 정규이고 $Av=\lambda v$이면 $A^*v=\bar\lambda v$이다.
+
+**증명.** $B=A-\lambda I$는 정규다. 실제로 $B^*B-BB^*=A^*A-AA^*=0$이다. 임의의 $x$에 대해 $\|Bx\|^2=x^*B^*Bx=x^*BB^*x=\|B^*x\|^2$이다. $Bv=0$에 적용하면 $B^*v=0$이다. $\square$
+
+**정리 5.10 (복소 스펙트럼 정리).** $A\in\mathbb C^{n\times n}$은 정규일 필요충분조건으로 $Q^*AQ=D$인 유니터리 $Q$와 대각행렬 $D$를 갖는다.
+
+**증명.** $A=QDQ^*$이면 $A^*A=QD^*DQ^*=QDD^*Q^*=AA^*$이다. 역으로 복소 특성다항식에 근이 있으므로 단위 고유벡터 $q$를 택한다. 보조정리에 의해 $A^*q=\bar\lambda q$이다. $x\perp q$이면
+$$q^*Ax=(A^*q)^*x=\lambda q^*x=0,\qquad
+q^*A^*x=(Aq)^*x=\bar\lambda q^*x=0.$$
+따라서 $W=q^\perp$는 두 사상 아래 모두 불변이다. $A|_W$의 수반은 $A^*|_W$이므로 두 제한사상도 교환한다. 따라서 제한사상은 정규이고, 차원에 대한 귀납법으로 $W$에 정규직교 고유기저가 존재한다. 여기에 $q$를 추가하면 전체 정규직교 고유기저를 얻는다. 첫 차원에서는 단위벡터 하나가 기저이고, $W=\{0\}$에서는 빈 기저를 사용한다. $\square$
+
+**따름정리.** 실수행렬은 대칭일 필요충분조건으로 실수 직교행렬에 의해 대각화된다. 실대칭행렬을 복소공간에 작용시키면 에르미트이므로 고윳값이 실수다. §5.1에 의해 실수 고유벡터를 택할 수 있고, 그 실수 직교여공간에 대한 제한은 다시 대칭이다. 같은 귀납법으로 실수 정규직교 고유기저를 얻는다. 역으로 $QDQ^T$에서 $D$가 실수 대각이면 전치해도 같다.
+
+서로 다른 고윳값의 고유공간이 직교함은 $Au=\lambda u$, $Av=\mu v$에서 직접 확인할 수 있다.
+$$\mu u^*v=u^*Av=(A^*u)^*v=\lambda u^*v.$$
+따라서 $\lambda\ne\mu$이면 $u^*v=0$이다. 같은 고유공간 안에서는 선형결합도 그 공간에 남으므로 04의 Gram–Schmidt를 적용할 수 있다.
+
+**예제 5.6 (실대칭).** $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$에서 $\chi_A(t)=(t-3)(t+1)$이다. $(A-3I)x=0$은 $x_1=x_2$, $(A+I)x=0$은 $x_1=-x_2$를 준다. 따라서
+$$Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad Q^TAQ=\text{diag}(3,-1).$$
+$x=Qz$로 치환하면 $x^TAx=3z_1^2-z_2^2$이다. $z=e_1$과 $e_2$에서 부호가 서로 달라 이차형식은 부정치다.
+
+**예제 5.7 (복소 에르미트).** $A=\begin{pmatrix}2&1+i\\1-i&3\end{pmatrix}$의 특성다항식은 $(t-2)(t-3)-2=(t-1)(t-4)$이다. $\lambda=1$에서는 $x_1+(1+i)x_2=0$, $\lambda=4$에서는 $-2x_1+(1+i)x_2=0$이다. 각각 $v_1=(-(1+i),1)^T$, $v_4=(1+i,2)^T$를 얻는다. $v_1^*v_4=-2+2=0$, $\|v_1\|^2=3$, $\|v_4\|^2=6$이다. 따라서
+$$
+Q=\begin{pmatrix}-(1+i)/\sqrt3&(1+i)/\sqrt6\\1/\sqrt3&2/\sqrt6\end{pmatrix},\quad
+Q^*Q=I,\quad Q^*AQ=\text{diag}(1,4).
 $$
 
-동치:
+### 5.5.3. 스펙트럼 사영과 이차형식
 
+정규행렬에서 각 고유공간으로의 정사영을 $P_\lambda$라 하면, 그 공간의 정규직교기저 $(q_j)_{\lambda_j=\lambda}$에 대해
 $$
-\boxed{A=PE_kP^T}
+P_\lambda=\sum_{\lambda_j=\lambda}q_jq_j^*,\qquad
+A=\sum_\lambda\lambda P_\lambda,\qquad
+f(A)=\sum_\lambda f(\lambda)P_\lambda.
 $$
+첫 식은 04 §4.5.2의 정사영 공식이다. 둘째 식은 분해된 각 성분에 $A$가 $\lambda$를 곱한다는 사실에서 나온다. 셋째 식은 스펙트럼에서 정의된 함수 $f$를 행렬에 적용하는 식이며, 다항식과 지수의 경우 앞 절의 정의와 일치한다. 같은 고윳값의 고유기저를 바꾸어도 그 공간에 대한 정사영 $P_\lambda$는 유일하다.
 
-**증명** 
+에르미트행렬에서 $x=Qz$, $z=Q^*x$이면 $x^*Ax=\sum_i\lambda_i|z_i|^2$이고 $\|x\|=\|z\|$이다. 양의 정부호 $A\succ0$는 모든 $\lambda_i>0$, 양의 준정부호 $A\succeq0$는 모든 $\lambda_i\ge0$와 각각 동치다. 충분성은 합에서, 필요성은 $z=e_i$에서 확인한다. 양의 준정부호행렬은 영 고윳값을 가질 수 있으며, **특이할 때에만** 영 고윳값이 있다. 따라서 이 클래스에서 가역과 양의 정부호가 동치다. 모든 고윳값이 음수면 음의 정부호이고, 양수 및 음수가 모두 있으면 부정치다.
 
-1. 상공간에서 $A$는 항등변환이다
+$A\succeq0$이면 $A^{1/2}=\sum_\lambda\sqrt\lambda P_\lambda$는 양의 준정부호이고 제곱이 $A$다. $A\succ0$이면 $\log A=\sum_\lambda\log\lambda P_\lambda$로 실수 고윳값을 갖는 로그를 정의할 수 있다. 공분산행렬 $\Sigma$에서 단위 고유벡터 $q_i$ 방향의 분산은 $q_i^*\Sigma q_i=\lambda_i$이다. 이 관계가 08의 PCA로 이어진다.
 
-$\mathbf u\in\text{Col}(A)$라고 하자. 그러면 어떤 $\mathbf x$가 존재하여 $\mathbf u=A\mathbf x$ 이고, $A\mathbf u =A(A\mathbf x) =A^2\mathbf x =A\mathbf x =\mathbf u.$
+**Gram 인수와 주행렬식.** $A=Q\Lambda Q^*\succeq0$에서 $G=\Lambda^{1/2}Q^*$로 두면 $G^*G=Q\Lambda Q^*=A$이다. $A\succ0$이면 $G$는 최대 열계수다. 반대로 $A=G^*G$이고 $G$가 최대 열계수이면 $x\ne0$일 때 $x^*Ax=\|Gx\|^2>0$이다. 주행렬식 판정의 정확한 조건은 06 §6.1에서 다룬다. 양의 정부호의 경우 선도 주행렬식이 모두 양수여야 하고, 양의 준정부호의 경우 모든 주행렬식이 음이 아니어야 한다.
 
-따라서 $\mathbf u\in\text{Col}(A) \Rightarrow A\mathbf u=\mathbf u$  
-즉, $\text{Col}(A)$의 모든 영이 아닌 벡터는 고윳값 $1$에 대응하는 고유벡터다.
+**Rayleigh 몫.** 자기수반행렬에서 $x\ne0$, $z=Q^*x$에 대해
+$$
+\frac{x^*Ax}{x^*x}=\sum_i \lambda_i\frac{|z_i|^2}{\sum_j|z_j|^2}.
+$$
+오른쪽은 고윳값의 가중평균이다. 따라서 가능한 최솟값과 최댓값은 $\lambda_{\min}$과 $\lambda_{\max}$이며 대응 고유벡터에서 달성된다. 최댓값을 달성하려면 $\lambda_i<\lambda_{\max}$인 모든 좌표의 가중치가 0이어야 하므로, 달성 벡터는 최대 고윳값의 고유공간에 속한다.
 
-2. 영공간에서 $A$는 영변환이다
+정규행렬에서 $A^*A=Q\text{diag}(|\lambda_i|^2)Q^*$이므로 $\|A\|_{\mathrm F}^2=\text{tr}(A^*A)=\sum_i|\lambda_i|^2$이다. 임의의 직사각행렬에서 이 대각합은 특잇값 제곱의 합이다. 이는 특잇값을 $A^*A$ 고윳값의 음이 아닌 제곱근으로 정의하기 때문이다. 일반 정사각행렬에서 고윳값 절댓값 제곱의 합은 다른 값일 수 있다. 예를 들어 $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$은 고윳값이 모두 0이고 $\text{tr}(N^*N)=1$이다. 또한 $r(N)=1$이므로 계수가 비영 고윳값의 수와 같다는 결론은 일반적으로 성립하지 않는다. 대각화 가능한 행렬에서는 대각행렬의 비영 대각원소 수와 계수가 같아 그 결론이 성립한다.
 
-$\mathbf v\in\text{Null}(A)$이면 영공간의 정의에 의해 $A\mathbf v=0.$.  
-따라서 $\text{Null}(A)$의 모든 영이 아닌 벡터는 고윳값 $0$에 대응하는 고유벡터다.
+## 5.6. 행렬 연산과 고윳값 계산
 
-3. 상공간과 영공간은 서로 직교한다
+### 5.6.1. 이동, 거듭제곱, 역행렬과 대각합
 
-$\mathbf u\in\text{Col}(A)$이고 $\mathbf v\in\text{Null}(A)$라고 하자. $\mathbf u\in\text{Col}(A)$이므로 어떤 $\mathbf x$가 존재하여 $\mathbf u=A\mathbf x$ 이다. 그러면
+$\lambda_1,\ldots,\lambda_n$을 복소수에서 대수적 중복도까지 포함한 $A$의 고윳값 목록으로 둔다. 실수행렬에서는 §5.0과 같이 복소수체로 확장한다.
 
+| 행렬 | 고윳값 목록 | 조건 |
+|---|---|---|
+| $aA+bI$ | $a\lambda_i+b$ | $a,b$는 스칼라다. |
+| $A^k$ | $\lambda_i^k$ | $k\ge1$인 정수다. |
+| $A^{-1}$ | $\lambda_i^{-1}$ | $A$가 가역이다. |
+| $p(A)$ | $p(\lambda_i)$ | $p$는 다항식이다. |
+| $e^{tA}$ | $e^{t\lambda_i}$ | $t$는 스칼라다. |
+| $A^T$ | $\lambda_i$ | 실수·복소수 행렬 모두 성립한다. |
+| $A^*$ | $\bar\lambda_i$ | 실수·복소수 행렬 모두 성립한다. |
+
+**증명.** $A$를 복소수에서 위삼각행렬 $U$와 닮게 놓으면 대각이 $\lambda_i$다. 다항식과 지수는 닮음변환과 교환한다. 삼각행렬들의 곱의 대각은 대응하는 대각원소의 곱이므로 $p(U)$와 $e^{tU}$의 대각은 각각 $p(\lambda_i)$와 $e^{t\lambda_i}$이다. $U$가 가역이면 역행렬도 위삼각이고 $UU^{-1}=I$의 대각을 읽으면 역수가 나온다. 전치는 $\chi_{A^T}=\chi_A$에 의해 고윳값 목록을 보존하며, 켤레는 $\chi_{\bar A}(t)=\overline{\chi_A(\bar t)}$에 의해 근을 각각 켤레로 보낸다. 따라서 켤레전치의 목록도 얻는다. $\square$
+
+이때 서로 다른 두 고윳값이 같은 값으로 사상되면 그 대수적 중복도는 더해진다. 예를 들어 $A=\text{diag}(1,-1)$이면 $A^2=I$이고 고윳값 $1$의 대수적 중복도는 $2$다. §5.1.1과 결합하면
+$$
+\text{tr}(p(A))=\sum_i p(\lambda_i),\qquad
+\det(p(A))=\prod_i p(\lambda_i),\qquad
+\text{tr}(A^{-1})=\sum_i\frac1{\lambda_i}\quad(A\text{ 가역})
+$$
+을 얻는다. 예를 들어 §5.1.1의 행렬에서 $\text{tr}(A^2)=4+4+1=9$, $\text{tr}(A^{-1})=1/2+1/2-1=0$, $\det(A+I)=3\cdot3\cdot0=0$이다.
+
+자주 쓰는 계산식은 다음과 같다. 첫째 식은 제곱의 대각합과 Frobenius 노름 제곱이 어떤 조건에서 일치하는지 보여 준다.
 $$
 \begin{aligned}
-\mathbf u^T\mathbf v
-&=(A\mathbf x)^T\mathbf v\\
-&=\mathbf x^TA^T\mathbf v\\
-&=\mathbf x^TA\mathbf v\\
-&=\mathbf x^T0\\
-&=0.
+\text{tr}(A^TA)&=\text{tr}(A^2)=\sum_i\lambda_i^2 &&(A\text{ 실대칭}),\\
+\text{tr}(A^*A)&=\sum_i|\lambda_i|^2 &&(A\text{ 정규}),\\
+r(A)&=\#\{i:\lambda_i\ne0\} &&(A\text{ 대각화 가능}).
 \end{aligned}
 $$
+여기서 $\#S$는 유한집합 $S$의 원소 개수다. 일반 행렬에서 $0$의 대수적 중복도를 $a_0$라 하면 $n-r(A)=\dim\ker A\le a_0$이므로 $r(A)\ge n-a_0$이다. $0$이 고윳값이 아니면 $a_0=0$으로 둔다. 등호는 영 고윳값에 해당하는 Jordan 블록들이 모두 크기 $1$일 때 성립한다. 비영 고윳값에 해당하는 블록의 크기는 이 등호에 영향을 주지 않는다.
 
-따라서 $\text{Col}(A)\perp \text{Null}(A)$ 이다. 또한 rank-nullity 정리에 의해 $\dim\text{Col}(A)=r(A)=k$ 이고 $\dim\text{Null}(A)=n-k$ 이다. 따라서
+### 5.6.2. 두 행렬의 합과 곱
 
+같은 비영벡터 $v$에 대해 $Av=\lambda v$, $Bv=\mu v$이면
 $$
-\boxed{
-\mathbb R^n
-=\text{Col}(A) 
-\mathbin{\overset{\perp}{\oplus}}
-\text{Null}(A)
-}
+(A+B)v=(\lambda+\mu)v,\qquad ABv=\lambda\mu v.
 $$
+항등식은 각각 덧셈을 전개하고 $A(Bv)=A(\mu v)$를 계산하여 얻는다. 공통 고유기저가 있으면 각 기저벡터에서 이 식이 성립하므로 합과 곱의 전체 고윳값 목록을 구할 수 있다. 예를 들어 두 실대칭행렬이 교환하면 §5.7.1에 따라 공통 고유기저가 존재한다.
 
-4. 정규직교기저를 선택한다
+**반례.** $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$은 각각 고윳값이 $(0,0)$이다. 그러나
+$$
+A+B=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad AB=\begin{pmatrix}1&0\\0&0\end{pmatrix}
+$$
+의 고윳값은 각각 $(1,-1)$과 $(1,0)$이다. 따라서 각 행렬의 고윳값 목록만으로는 일반적으로 합과 곱의 고윳값 목록을 결정할 수 없다. 한편 대각합과 행렬식에는 각각 $\text{tr}(A+B)=\text{tr}A+\text{tr}B$, $\det(AB)=\det A\det B$가 항상 성립한다.
 
-$\text{Col}(A)$에서 정규직교기저 $\mathbf p_1,\ldots,\mathbf p_k$ 를 선택하고, $\text{Null}(A)$에서 정규직교기저 $\mathbf p_{k+1},\ldots,\mathbf p_n$ 을 선택한다.
+### 5.6.3. 직합, Kronecker 연산과 두 행렬곱의 고윳값
 
-두 공간이 서로 직교하므로 전체 벡터들 $\mathbf p_1,\ldots,\mathbf p_n$ 은 $\mathbb R^n$의 정규직교기저를 이룬다. 이들을 열벡터로 갖는 행렬을 $P= [\mathbf p_1:\cdots:\mathbf p_k: \mathbf p_{k+1}:\cdots:\mathbf p_n]$ 이라고 하자.
+$A\in F^{m\times m}$, $B\in F^{n\times n}$이라 하자. 직합 $A\oplus B=\text{diag}(A,B)$에서는
+$$\chi_{A\oplus B}(t)=\chi_A(t)\chi_B(t).$$
+따라서 두 스펙트럼의 목록을 중복도까지 이어 붙인다. $Av=\lambda v$, $Bw=\mu w$이면 $(v,0)^T$에는 $\lambda$, $(0,w)^T$에는 $\mu$가 대응한다. $\lambda=\mu$인 경우에는 $(v,w)^T$에도 그 공통 고윳값이 대응한다.
 
-열벡터들이 정규직교하므로 $P^TP=PP^T=I.$ 따라서 $P$는 직교행렬이다.
+Kronecker 곱 $A\otimes B=(a_{ij}B)_{ij}$에서는 블록별로 곱하면
+$$
+(A\otimes B)(v\otimes w)=Av\otimes Bw
+=\lambda\mu(v\otimes w).
+$$
+$v,w$가 비영이면 어떤 성분의 곱이 비영이므로 $v\otimes w\ne0$이다. 대각화가 가능한 경우 두 고유기저의 Kronecker 곱으로 얻은 벡터들이 전체 기저다. 실제로 기저행렬 $P,Q$에 대해 $(P\otimes Q)^{-1}=P^{-1}\otimes Q^{-1}$이다.
 
-5. $AP=PE_k$임을 보인다
+일반 행렬의 대수적 중복도까지 확인하려면 복소수에서 각각 위삼각행렬 $U,V$와 닮음임을 5.9로부터 이용한다. $(P\otimes Q)^{-1}(A\otimes B)(P\otimes Q)=U\otimes V$이다. 블록 아래 삼각부는 0이고 대각 블록은 $u_{ii}V$이므로 전체가 위삼각이다. 따라서 대각을 읽으면 모든 $\lambda_i\mu_j$를 중복도까지 얻는다. 같은 기저변환을 Kronecker 합 $A\otimes I_n+I_m\otimes B$에 적용하면 $U\otimes I_n+I_m\otimes V$의 대각이 $\lambda_i+\mu_j$이다.
 
-$i=1,\ldots,k$에 대해 $\mathbf p_i\in\text{Col}(A)$이므로 $A\mathbf p_i=\mathbf p_i.$  
-$i=k+1,\ldots,n$에 대해서는 $\mathbf p_i\in\text{Null}(A)$이므로 $A\mathbf p_i=0.$
+**예제 5.8.** $A=\text{diag}(1,2)$, $B=\text{diag}(3,4)$이다. 직합, Kronecker 곱, Kronecker 합의 대각은 각각 $(1,2,3,4)$, $(3,4,6,8)$, $(4,5,5,6)$이다. Kronecker 합에서 $5$가 두 번 나타나는 것은 $1+4=2+3$이기 때문이다.
 
-따라서
+**정리 5.11 ($AB$와 $BA$).** 이제 $A\in F^{m\times n}$, $B\in F^{n\times m}$으로 크기를 바꾸고 $n\ge m$이라 하자. 이때
+$$\chi_{BA}(t)=t^{n-m}\chi_{AB}(t).$$
 
+**증명.** 03 §10.2의 Sylvester 행렬식 항등식 $\det(I_n+UV)=\det(I_m+VU)$ ($U:n\times m$, $V:m\times n$)을 사용한다. $t\ne0$에서 $U=-t^{-1}B$, $V=A$를 대입하면
+$$
+\det(tI_n-BA)
+=t^n\det(I_n-t^{-1}BA)
+=t^n\det(I_m-t^{-1}AB)
+=t^{n-m}\det(tI_m-AB).
+$$
+두 다항식은 무한히 많은 $t$에서 같으므로 동일하다. $\square$
+
+따라서 비영 고윳값의 대수적 중복도가 같다. 또한 $\lambda\ne0$에서 $v\in E_\lambda(AB)$를 $Bv\in E_\lambda(BA)$로 보내는 사상의 역은 $w\mapsto\lambda^{-1}Aw$이다. 실제로 $\lambda^{-1}ABv=v$, $\lambda^{-1}BAw=w$이다. 따라서 기하적 중복도도 같다. 이 결론은 영 고윳값에는 적용할 수 없다. 예를 들어 $A=(1,0)$, $B=(2,1)^T$이면 $AB=(2)$, $BA=\begin{pmatrix}2&0\\1&0\end{pmatrix}$이다. 특성다항식은 각각 $t-2$와 $t(t-2)$이다. 크기가 같은 경우에도 $AB$와 $BA$는 닮음일 필요가 없다. $A=\text{diag}(1,0)$, $B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$이면 $AB=B$이고 $BA=0$이라 두 계수가 다르다.
+
+## 5.7. 동시 대각화와 일반화 고윳값 문제
+
+### 5.7.1. 동일한 정규직교기저에 의한 동시 대각화
+
+**정리 5.12.** 두 에르미트행렬 $A,B$를 하나의 유니터리 $Q$로 동시에 대각화할 필요충분조건은 $AB=BA$이다. 두 실대칭행렬에서는 $Q$를 실수 직교행렬로 택할 수 있다.
+
+**증명.** 동시에 대각화되면 $Q^*AQ$와 $Q^*BQ$가 교환하므로 양쪽을 원래 기저로 되돌려 $AB=BA$를 얻는다. 역으로 $Ax=\lambda x$이면 $A(Bx)=B(Ax)=\lambda Bx$이므로 $E_\lambda(A)$가 $B$ 아래 불변이다. 그 공간에서 $B$의 제한은 $\langle u,Bv\rangle=\langle Bu,v\rangle$에 의해 자기수반이므로 스펙트럼 정리를 적용할 수 있다. 각 $E_\lambda(A)$에서 $B$의 정규직교 고유기저를 택해 합치면 $A,B$에 공통인 정규직교 고유기저가 된다. $\square$
+
+### 5.7.2. 합동과 양의 정부호 가중치
+
+실수 이차형식에서는 $x^TBx=x^TB^Tx$이므로 $x^TBx=x^T(B+B^T)x/2$이다. $x=Py$를 대입하면 이차형식이 $y^*(P^*BP)y$로 바뀌는 것이 합동변환이다.
+
+**정리 5.13.** $A\succ0$, $B=B^*$이면 가역행렬 $P$와 실수 대각행렬 $D$가 존재하여 $P^*AP=I$, $P^*BP=D$이다.
+
+**증명.** $C=A^{-1/2}BA^{-1/2}$는 자기수반이다. $Q^*CQ=D$가 되도록 유니터리 $Q$를 택하고 $P=A^{-1/2}Q$로 둔다. 그러면
+$$
+P^*AP=Q^*A^{-1/2}AA^{-1/2}Q=I,\qquad P^*BP=Q^*CQ=D.
+$$
+$Cq=\lambda q$와 $v=A^{-1/2}q$를 이용하면 $Bv=\lambda Av$이다. 역으로 $Bv=\lambda Av$, $v\ne0$에 $A^{-1/2}$를 곱하면 $C(A^{1/2}v)=\lambda(A^{1/2}v)$이다. 따라서 이 대각원소는 $\det(\lambda A-B)=0$의 근이다. 실제로 $\lambda A-B=A^{1/2}(\lambda I-C)A^{1/2}$이다. $\square$
+
+$Bv=\lambda Av$의 $v$를 이 문제의 일반화 고유벡터라 부른다. §5.4의 $(B-\lambda I)^k v=0$은 한 사상의 Jordan 사슬에 관한 조건이다. 이 절의 벡터들은 $P^*AP=I$에 따라 $A$가 정하는 가중 내적에서 정규직교한다. 06에서 다루는 Cholesky 분해 $A=LL^*$를 쓰면 $L^{-1}B(L^*)^{-1}$을 대각화하고 $P=(L^*)^{-1}Q$로 두어도 같은 두 등식을 얻는다.
+
+**예제 5.9.** $A=\text{diag}(1,2)$, $B=\begin{pmatrix}2&1\\1&2\end{pmatrix}$이다. $(AB)_{12}=1$, $(BA)_{12}=2$여서 5.12의 조건을 만족하지 않는다. 한편
+$$
+C=\begin{pmatrix}2&1/\sqrt2\\1/\sqrt2&1\end{pmatrix},\qquad
+\chi_C(t)=t^2-3t+\tfrac32,\qquad \lambda_\pm=(3\pm\sqrt3)/2.
+$$
+$w_\pm=(1/\sqrt2,\lambda_\pm-2)^T$는 첫 행 방정식을 만족하며, 둘째 행은 $\chi_C(\lambda_\pm)=0$에 의해 성립한다. $w_+^Tw_-=1/2+(\lambda_+-2)(\lambda_--2)=0$이다. 따라서 $q_\pm=w_\pm/\|w_\pm\|$를 열로 갖는 $Q$와 $P=\text{diag}(1,1/\sqrt2)Q$에 대해 $P^TAP=I$, $P^TBP=\text{diag}(\lambda_+,\lambda_-)$이다.
+
+### 5.7.3. 두 양의 준정부호행렬과 공통 핵
+
+**정리 5.14.** $A,B\succeq0$이면 가역행렬 $P$가 존재하여 $P^*AP$와 $P^*BP$가 모두 대각행렬이다.
+
+**증명.** $S=A+B$, $K=\ker S$라 하자. $Sx=0$이면 $x^*Ax+x^*Bx=0$이며 두 항이 모두 음이 아니므로 각각 0이다. $x^*Ax=\|A^{1/2}x\|^2$이므로 $A^{1/2}x=0$이고 $Ax=0$이다. $Bx=0$도 마찬가지이므로 $K=\ker A\cap\ker B$이다. $y\in K^\perp$, $x\in K$에 대해 $x^*Ay=(Ax)^*y=0$이고 $x^*By=0$이므로 $K^\perp$도 두 행렬 아래 불변이다.
+
+$K^\perp$에 제한하면 $S$는 양의 정부호다. 이 공간에서 $C=S^{-1/2}AS^{-1/2}$는 양의 준정부호이고 $S^{-1/2}BS^{-1/2}=I-C\succeq0$이다. $C$의 정규직교 고유기저에서는 $I-C$도 대각화되며 대각값은 각각 $c_i,1-c_i$ ($0\le c_i\le1$)이다. 이 기저에 $S^{-1/2}$를 적용한 벡터들을 $K$의 기저와 합치면 전체 가역 기저행렬 $P$가 된다. $K$에 대응하는 대각값은 양쪽 모두 0이다. $K^\perp=\{0\}$이면 두 행렬이 모두 0이므로 임의의 가역 $P$를 쓸 수 있다. $\square$
+
+**예제 5.10.** $A=\text{diag}(2,0,0)$, $B=\text{diag}(1,4,0)$이면 $K=\text{span}(e_3)$이다. $S|_{K^\perp}=\text{diag}(3,4)$이므로 $P=\text{diag}(1/\sqrt3,1/2,1)$를 택하면
+$$P^TAP=\text{diag}(2/3,0,0),\qquad P^TBP=\text{diag}(1/3,1,0).$$
+첫 두 좌표에서만 두 대각값의 합이 1이다. 세 번째 좌표는 공통 핵에 해당한다.
+
+## 연습문제와 풀이
+
+### 문제 1. 전치와 고유공간
+
+$A$와 $A^T$의 특성다항식은 같지만 고유공간이 다른 예를 구하라.
+
+**풀이.** $tI-A^T=(tI-A)^T$이어서 행렬식이 같다. $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$에 대해 $E_2(A)=\text{span}(e_1)$이다. $A^T-2I=\begin{pmatrix}0&0\\1&1\end{pmatrix}$이므로 $E_2(A^T)=\text{span}((1,-1)^T)$이다.
+
+### 문제 2. Lagrange 다항식의 사영
+
+$m_A(t)=\prod_{i=1}^s(t-\lambda_i)$이고 근이 서로 다르다고 하자. §5.3의 $P_i=\ell_i(A)$에 대해 $P_iP_j=\delta_{ij}P_i$임을 다항식 나눗셈으로 보이고 대각화 가능성을 설명하라.
+
+**풀이.** $\ell_i\ell_j-\delta_{ij}\ell_i$는 모든 $\lambda_k$에서 0이므로 서로 다른 일차인수들의 곱 $m_A$로 나누어떨어진다. $A$를 대입하면 결론이 나온다. $\sum_i\ell_i=1$, $(A-\lambda_iI)P_i=0$이므로 $x=\sum_iP_ix$의 각 항은 고유공간에 있다. 5.2에 의해 이 합이 직합이고, 공간별 기저를 이어 붙이면 고유기저가 된다.
+
+### 문제 3. 교환성과 합동
+
+교환하지 않는 두 실대칭행렬을 골라 하나의 가역행렬로 합동 대각화하라.
+
+**풀이.** $A=\text{diag}(1,4)$, $B=\begin{pmatrix}1&2\\2&4\end{pmatrix}$라 하자. $(AB)_{12}=2$, $(BA)_{12}=8$이다. $A^{-1/2}BA^{-1/2}=\begin{pmatrix}1&1\\1&1\end{pmatrix}$의 정규직교 고유벡터는 $(1,1)^T/\sqrt2$, $(1,-1)^T/\sqrt2$이고 고윳값은 $2,0$이다. 따라서
+$$P=\frac1{\sqrt2}\begin{pmatrix}1&1\\1/2&-1/2\end{pmatrix},\qquad
+P^TAP=I,\qquad P^TBP=\text{diag}(2,0).$$
+
+### 문제 4. 중복 고윳값을 갖는 행렬
+
+$A=\begin{pmatrix}0&-3&-3\\1&4&1\\-1&-1&2\end{pmatrix}$를 대각화하고 §5.2의 닮음 불변량을 확인하라.
+
+**풀이.** 첫 행으로 행렬식을 전개하면
+$$\chi_A(t)=t[(t-4)(t-2)+1]+3(t-3)-3(t-3)=t(t-3)^2.$$
+$Ax=0$의 첫 식은 $x_2=-x_3$이고 둘째 식은 $x_1=3x_3$이다. 셋째 식도 만족하므로 $E_0=\text{span}((3,-1,1)^T)$이다. $(A-3I)x=0$의 세 식은 모두 $x_1+x_2+x_3=0$과 동치다. 따라서
+$$
+P=\begin{pmatrix}3&-1&-1\\-1&1&0\\1&0&1\end{pmatrix},\qquad
+D=\text{diag}(0,3,3).
+$$
+$\det P=3$이며 각 열에 $A$를 적용하면 $AP=PD$이다. 두 행렬의 크기는 $3$, 계수는 $2$, 핵 차원은 $1$, 특성다항식은 $t(t-3)^2$, 대각합은 $6$, 행렬식은 $0$이다. $a_0=g_0=1$이고 $a_3=g_3=2$이며, 최소다항식은 $t(t-3)$이다. $k\ge1$에서 $A^k$와 $D^k$의 계수는 모두 $2$이다.
+
+### 문제 5. Cayley–Hamilton에 의한 고차식 계산
+
+예제 5.3의 $M$에 대해 $3M^5-5M^4$를 다항식 나눗셈으로 구하라.
+
+**풀이.** $s=t-1$로 두면 $\chi_M(t)=s^3$이다. $(1+s)^5$와 $(1+s)^4$의 $s^2$ 이하 항을 모으면
+$$3(1+5s+10s^2)-5(1+4s+6s^2)=-2-5s=3-5t.$$
+따라서 차이는 $(t-1)^3$의 배수이고, Cayley–Hamilton 정리로 $3M^5-5M^4=3I-5M$이다.
+
+### 문제 6. 복소 내적
+
+$u=(1-i,4+2i,3)^T$, $v=(2,3i,4-i)^T$, $w=(2+i,-2i,4-5i)^T$에 대해 $\overline{\langle u,w\rangle+\langle\|u\|v,u\rangle}$를 구하라.
+
+**풀이.**
 $$
 \begin{aligned}
-AP
-&=
-[A\mathbf p_1:\cdots:A\mathbf p_k:
-A\mathbf p_{k+1}:\cdots:A\mathbf p_n]\\
-&=
-[\mathbf p_1:\cdots:\mathbf p_k:
-0:\cdots:0].
+\|u\|^2&=2+20+9=31,\\
+u^*w&=(1+i)(2+i)+(4-2i)(-2i)+3(4-5i)=9-20i,\\
+v^*u&=2(1-i)-3i(4+2i)+3(4+i)=20-11i.
 \end{aligned}
 $$
+$\|u\|$는 실수이므로 답은 $(9+20\sqrt{31})+i(20+11\sqrt{31})$이다.
 
-한편 $PE_k = [\mathbf p_1:\cdots:\mathbf p_k: 0:\cdots:0]$ 이므로 $AP=PE_k.$
+### 문제 7. 실수행렬의 켤레 고윳값
 
-양변 왼쪽에 $P^T$를 곱하면 $P^TAP=P^TPE_k=E_k.$
+실수 $2\times2$ 행렬 $A$에 대해 $\text{tr}(A)^2-4\det A<0$이면 복소 고윳값이 켤레쌍임을 보이라.
 
-따라서 $P^TAP=E_k$ 가 증명된다.
+**풀이.** $\chi_A(t)=t^2-\text{tr}(A)t+\det A$의 판별식이 음수다. 근의 공식에서 두 근은 공통 실수부 $\text{tr}(A)/2$와 서로 반대인 비영 허수부 $\pm\sqrt{4\det A-\text{tr}(A)^2}/2$를 가지므로 켤레다.
 
----
+### 문제 8. 에르미트행렬의 스펙트럼 사영
 
-**스펙트럴 정리를 이용한 짧은 증명**
+예제 5.7의 행렬 $A$를 유니터리 대각화하고, 그 결과로 $A^{1/2}$을 구하라.
 
-$A$가 실수 대칭행렬이므로 스펙트럴 정리에 의해 어떤 직교행렬 $P$가 존재하여 $P^TAP = \text{diag}(\lambda_1,\ldots,\lambda_n)$ 이다.
-
-$\lambda$가 $A$의 고윳값이고 $\mathbf v\neq0$가 대응하는 고유벡터라면 $A\mathbf v=\lambda\mathbf v.$
-
-따라서
-
+**풀이.** 예제 5.7에서 구한 $Q$로 $Q^*AQ=\text{diag}(1,4)$이다. 각 고윳값에 대한 정사영은 $P_1=(4I-A)/3$, $P_4=(A-I)/3$이다. 따라서
 $$
-A^2\mathbf v
-= A(\lambda\mathbf v)
-= \lambda A\mathbf v
-= \lambda^2\mathbf v.
+A^{1/2}=P_1+2P_4=\frac{A+2I}{3}
+=\frac13\begin{pmatrix}4&1+i\\1-i&5\end{pmatrix}.
 $$
+실제로 $A^2-5A+4I=0$이므로 $(A+2I)^2=9A$이고, 이 제곱근의 고윳값은 $1,2$다.
 
-그런데 $A^2=A$이므로 $A^2\mathbf v=A\mathbf v=\lambda\mathbf v.$ 따라서 $\lambda^2\mathbf v=\lambda\mathbf v.$
+### 추가 증명 문제
 
-$\mathbf v\neq0$이므로 $\lambda^2=\lambda$ 이고, $\lambda(\lambda-1)=0.$ 따라서 모든 고윳값은 $\lambda\in\{0,1\}$ 이다.
+1. 켤레사상이 실수선형이고 복소선형성을 만족하지 않음을 보이라.
+2. 켤레전치에서 행렬곱의 순서가 뒤집힘을 성분별로 보이라.
+3. 정규행렬 $A$의 고유벡터 $v$가 $A^*$의 고유벡터임을 보이고 고윳값을 구하라.
+4. 에르미트행렬과 유니터리행렬이 정규임을 보이고, 두 조건을 모두 만족하지 않는 정규행렬의 예를 구하라.
+5. $r(A)$와 비영 고윳값의 개수가 같은 행렬이 대각화될 수 없는 예를 구하라.
 
-$A$는 대칭행렬이므로 0이 아닌 고윳값의 개수는 중복도를 포함하여 $r(A)$와 같다. $r(A)=k$이므로 고윳값 1이 정확히 $k$개이고, 고윳값 0이 $n-k$개다.
+**풀이.**
 
-고유벡터의 순서를 적절히 배열하면
-
-$$
-P^TAP
-=
-\text{diag}
-(\underbrace{1,\ldots,1}_{k},
-\underbrace{0,\ldots,0}_{n-k})
-=
-E_k.
-$$
-
-따라서 명제가 증명된다.
-
-### 일반 멱등행렬에 대해 성립하는 올바른 결과
-위 정리와 유사하지만, 조건이 다르다.
-
-$A$가 대칭이 아닐 수 있는 일반적인 멱등행렬이라면 직교행렬은 보장되지 않지만, 가역행렬을 이용한 대각화는 항상 가능하다.
-
-즉,
-
-$$
-A^2=A,\qquad r(A)=k
-\Rightarrow
-\exists P\text{ 가역}:
-P^{-1}AP=E_k
-$$
-
-**증명**
-
-멱등행렬에서는 $\mathbb R^n  = \text{Col}(A)\oplus\text{Null}(A)$ 가 성립한다.
-
-실제로 두 공간의 교집합에 속하는 벡터 $\mathbf z$를 생각하자. $\mathbf z\in\text{Col}(A) \cap \text{Null}(A).$  
-$\mathbf z\in\text{Col}(A)$이므로 $A\mathbf z=\mathbf z$ 이고, 동시에 $\mathbf z\in\text{Null}(A)$이므로 $A\mathbf z=0.$  
-따라서 $\mathbf z=0.$ 즉, $\text{Col}(A)\cap\text{Null}(A)=\{0\}.$
-
-또한 $\dim\text{Col}(A)+\dim\text{Null}(A)=k+(n-k)=n$ 이므로
-
-$$
-\mathbb R^n = \text{Col}(A)\oplus\text{Null}(A)
-$$
-
-$\text{Col}(A)$의 기저를 $\mathbf p_1,\ldots,\mathbf p_k$ 로 선택하고, $\text{Null}(A)$의 기저를 $\mathbf p_{k+1},\ldots,\mathbf p_n$ 으로 선택한다.  
-이들을 열벡터로 갖는 행렬 $P=[\mathbf p_1:\cdots:\mathbf p_n]$ 는 가역이다. 이전과 마찬가지로 $AP=PE_k$ 이므로
-
-$$
-\boxed{P^{-1}AP=E_k}
-$$
-
-다만 두 부분공간이 반드시 직교하지는 않으므로 $P$가 직교행렬이라고 보장할 수 없다.
-
-### 다른 정리와의 관계
-
-이 명제는 완전히 새로운 독립적인 정리라기보다 기존 정리들의 따름정리로 볼 수 있다.
-
-**스펙트럴 정리와의 관계**
-
-대칭 멱등행렬에 관한 명제는 다음 두 사실을 결합한 것이다.
-
-$$
-\begin{aligned}
-A^T=A
-&\Rightarrow
-A\text{는 직교대각화 가능},\\
-A^2=A
-&\Rightarrow
-A\text{의 고윳값은 }0\text{ 또는 }1.
-\end{aligned}
-$$
-
-여기에 $r(A)=k$ 를 적용하면 고윳값 1이 정확히 $k$개라는 결론이 나온다.
-
-따라서 대칭 멱등행렬 명제는 스펙트럴 정리의 특별한 경우다.
-
-**일반 대각화 정리와의 관계**
-
-멱등행렬의 최소다항식은 $m_A(t)\mid t(t-1)$ 을 만족한다.
-
-다항식 $t(t-1)$은 서로 다른 일차인수만 가지므로 멱등행렬은 항상 대각화 가능하다. 따라서 일반 멱등행렬에 대해 $P^{-1}AP=E_k$ 가 성립한다.
-
-즉, 일반 멱등행렬의 대각화 = 최소다항식에 의한 대각화 정리의 특별한 경우다.
-
-**직교사영행렬의 정의와 관계**
-
-실수행렬 $A$에 대해 다음 조건들은 서로 동치다.
-
-$$
-\boxed{
-\begin{aligned}
-&A\text{는 어떤 부분공간 위의 직교사영행렬}\\
-\iff\;&A^2=A\text{이고 }A^T=A\\
-\iff\;&\exists P\text{ 직교}:
-P^TAP=E_k.
-\end{aligned}
-}
-$$
-
-따라서 수정된 명제는 직교사영행렬의 표준형을 나타내는 정리이기도 하다.
-
-최종적으로 구분하면 다음과 같다.
-
-| 조건                      | 결론                             |
-| ----------------------- | ------------------------------ |
-| $A^2=A$                 | 어떤 가역행렬 $P$에 대해 $P^{-1}AP=E_k$ |
-| $A^2=A$, $A^T=A$        | 어떤 직교행렬 $P$에 대해 $P^TAP=E_k$    |
-| $A^2=A$, $A^T\neq A$ 가능 | 직교대각화는 일반적으로 불가능               |
-| $A^2=A$, $A^T=A$        | $A$는 직교사영행렬                    |
-
----
-
-## 연습문제
-
-1. $A$와 $A^T$의 고윳값이 같지만 고유공간이 다른 예를 찾아라.
-2. $m_A(t)$가 일차인수 중복 없이 분해되면 대각화 가능함을 Lagrange 다항식을 이용해 증명하라.
-3. 서로 교환하지 않는 대칭행렬 두 개가 합동으로는 동시에 대각화될 수 있는 예를 구성하라.
-
-4. 다음 행렬 $A = \begin{pmatrix} 0 & -3 & -3 \\ 1 & 4 & 1 \\ -1 & -1 & 2 \end{pmatrix}$ 에 대해
-
-(1) $A$를 대각화하는 행렬 $P$를 구하고, 대각행렬
-
-$$B = P^{-1} A P$$
-
-를 구하라.
-
-(2) 두 행렬 $A, B$에 대하여 5.2절에 제시된 닮음 불변량을 확인하라.
-
-5. 행렬
-   $$
-   M = \begin{pmatrix}
-   0 & 1 & 0 \\
-   0 & 0 & 1 \\
-   1 & -3 & 3
-   \end{pmatrix}
-   $$
-   에 대하여 행렬 $3M^5 - 5M^4$ 를 C-H 정리를 이용하여 구하라.
-
-6. 세 복소벡터
-
-   $$u=(1-i,4+2i,3)^T,\quad v=(2,3i,4-i)^T,\quad w=(2+i,-2i,4-5i)^T$$
-
-   에 대해 $\overline{\langle u,w\rangle+\langle\|u\|v,u\rangle}$를 계산하라. 내적은 5.0.3절의 두 번째 인수 선형 규약을 사용한다.
-
-7. 모든 $2 \times 2$ 실행렬 $A$의 대각성분의 총합을 $\text{tr}(A)$라 할 때,
-   $\text{tr}(A)^2 -4\det(A) \lt 0$이면 A는 두개의 복소켤레 고윳값을 가짐을 증명하라.
-
-8. 에르미트행렬
-   $$
-   A = \begin{pmatrix}
-   2 & 1+i \\
-   1-i & 3
-   \end{pmatrix}  
-   $$
-
-   을 유니터리 대각화하라.
-
-### 추가 증명 문제 (복소벡터공간)
-
-1. 복소켤레사상이 실수선형이지만 복소선형은 아님을 증명하라.
-2. 켤레전치의 곱셈 순서가 반전되는 이유를 성분별로 증명하라.
-3. 정규행렬 $A$의 고유벡터 $v$가 $A^*$의 고유벡터이기도 함을 보이고, 대응 고윳값을 구하라.
-4. 모든 에르미트행렬과 유니터리행렬은 정규행렬이나 정규행렬은 반드시 에르미트 또는 유니터리일 필요가 없음을 증명하라.
-
-## 원본 내용 대응
-
-- 본 장의 통합 범위: 기존 노트 01의 대칭행렬 대각화 및 행렬함수, 05의 고윳값·중복도·닮음·최소다항식·Jordan·동시 대각화·멱등행렬, 06의 복소 고윳값·유니터리 대각화. 반복된 정의는 하나로 정리하고 가정·계산·증명·반례·기존 연습문제는 주제에 맞게 재배치하였다.
-
-| 06 원본의 주제 | 통합 위치 |
-|---|---|
-| 복소벡터공간의 정의, 실수부·허수부와 켤레 | 5.0.1–5.0.2절 |
-| 복소내적의 정의, 공리 및 연산법칙 | 5.0.3절 |
-| 켤레전치행렬의 정의와 성질 | 5.0.4절 |
-| 복소 고윳값, 고유공간, 실수행렬의 켤레쌍 정리 | 5.1절 |
-| 에르미트·유니터리·정규행렬, 유니터리 대각화 | 5.6절 |
-| 에르미트행렬의 대각화 단계별 계산 예제 | 5.6절 |
-| 복소내적 계산, 켤레 고윳값, 대각화 문제 | 기존 연습문제 2 |
+1. $a,b\in\mathbb R$이면 $\overline{au+bv}=a\bar u+b\bar v$이다. $v\ne0$이고 $a=i$이면 $\overline{iv}=-i\bar v\ne i\bar v$이다.
+2. $((AB)^*)_{ij}=\overline{(AB)_{ji}}=\sum_k\bar b_{ki}\bar a_{jk}=(B^*A^*)_{ij}$이다.
+3. $B=A-\lambda I$가 정규이므로 $\|B^*v\|^2=\|Bv\|^2=0$이다. 따라서 $A^*v=\bar\lambda v$이다.
+4. 에르미트에서는 $A^*A=AA^*=A^2$이다. 유니터리에서는 $A^*A=I$이고 정사각이므로 $A^*=A^{-1}$, 따라서 $AA^*=I$이다. $\text{diag}(2,i)$는 정규이고, 대각의 $i$ 때문에 에르미트가 아니며, $|2|\ne1$이라 유니터리가 아니다.
+5. $A=J_2(1)$이면 $r(A)=2$이고 중복도를 포함한 비영 고윳값은 두 개다. 그러나 $E_1=\text{span}(e_1)$이므로 대각화되지 않는다.
 
 ## 참고문헌
 
-- Axler, *Linear Algebra Done Right*, 4판, 5, 7–8장. [공개 교재](https://linear.axler.net/), [8장 Jordan form 및 generalized eigenvectors 강의](https://linear.axler.net/LADRvideos4e.html).
+- Sheldon Axler, *Linear Algebra Done Right*, 4판, 5장 (불변부분공간, 최소다항식 및 대각화), 7장 (수반과 스펙트럼 정리), 8장 (일반화 고유공간과 Jordan 표준형). [저자 공개본](https://linear.axler.net/LADR4e.pdf)
+- Gilbert Strang, MIT 18.065, 강의 4 (고윳값, 닮음, 대칭행렬과 양의 정부호). [MIT OpenCourseWare](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/)

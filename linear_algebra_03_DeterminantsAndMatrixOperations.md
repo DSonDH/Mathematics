@@ -2,6 +2,11 @@
 
 01장에서 벡터공간과 행렬의 기본 연산을 정의하고, 02장에서 선형사상과 행렬표현, 계수, 가역성 및 소거법의 관계를 확립하였다. 이 장에서는 정사각행렬에 스칼라 하나를 대응시키는 행렬식을 엄밀하게 정의하고, 그 성질을 이용하여 가역성·소행렬식·블록 소거·저계수 갱신을 연구한다. 또한 대각합, 직합, Hadamard 곱과 Kronecker 곱의 구조를 다룬다.
 
+* 참고: https://namu.wiki/w/%ED%96%89%EB%A0%AC%EC%8B%9D#s-8.3
+  - 행렬식 관련 역사(?)
+  - 실베스터와 케일리는 연립방정식의 식과 미지수의 수에 따라 고유한 식에 따라 연립방정식의 해가 다르게 나오는 것을 발견하면서, 이 값이 해의 존재 여부(궁극적으로는 행렬의 가역 여부)를 '판별'한다는 뜻에서 "determinant"라는 용어가 영어에서도 사용되었다. 
+  - 여기서 해밀턴이 연립방정식의 미지수와 그 계수를 서로 분리하여 나타낼 수 있음을 생각해냈고, 그 계수만을 모아 괄호로 묶어서 나타낸 직사각형 형태의 '현대적인 모습의 행렬' 사이에서 따로 덧셈과 곱셈이 가능함을 선보였다.
+
 ## 공통 표기와 범위
 
 - $F$는 기본적으로 $\mathbb R$ 또는 $\mathbb C$이다. 내적에 의존하지 않는 행렬식과 행렬곱 정리는 임의의 체에서도 성립한다. 행렬의 성분은 가환성을 갖는다고 가정한다.
@@ -22,8 +27,9 @@ $$A=[u\ v]=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad\det A=ad-bc.$$
 
 일반 복소수 행렬의 행렬식은 복소수일 수 있다. 따라서 실수의 부호와 방향이라는 설명은 실수 선형공간에 적용하는 기하학적 해석이며, 복소수에서는 동일한 대수적 정의를 사용한다.
 
+현대 행렬식의 엄밀한 정의는 Leibniz 공식으로, 행렬에서 각 행과 각 열마다 정확히 하나의 원소를 선택하는 모든 경우를 고려하고, 선택된 원소들의 곱에 순열의 부호를 부여하여 합산한 것이다. 이에 순열 개념을 먼저 살펴보자. 
+
 ### 1.2. 순열 (permutation)과 부호
-Leibniz 공식으로 행렬식을 정의하기 위해 순열을 먼저 소개한다.
 
 **정의 1.1.** 순열은 $[n]\to[n]$인 전단사 $\sigma$다. 이를 $(\sigma(1),\ldots,\sigma(n))$으로 표기한다. 가능한 순열의 개수는 $n!$이다. 순열에서 위치 $i<j$임에도 $\sigma(i)>\sigma(j)$인 쌍을 역전(inversion)이라 한다. $\#$은 원소갯수를 의미한다.
 
@@ -44,7 +50,7 @@ $$\text{sgn}(\sigma\circ\tau)=\text{sgn}\sigma\text{sgn}\tau,\qquad\text{sgn}(\s
 **증명.** 
 **합성의 부호**. 합성은 $(\rho\circ t)(i)=\rho(t(i))$로 쓴다. 따라서 순열 $\rho$의 목록에서 두 위치를 바꾸는 것은 그 위치를 교환하는 전치 $t$를 오른쪽에 합성하는 것이다.
 
-이제 $k=\operatorname{inv}(\tau)$라 하자. 순열에 인접한 역전쌍이 없으면 목록 전체가 증가하므로 항등순열 ($\mathrm{id}=(1,2,\ldots,n)$) 이다. 따라서 현재 순열이 항등순열이 아닌 동안 인접한 역전쌍을 하나씩 교환할 수 있다. 각 교환에서 역전 수가 정확히 $1$씩 줄어드므로, 적용한 전치를 순서대로 $t_1,\ldots,t_k$라 하면
+이제 $k=\text{inv}(\tau)$라 하자. 순열에 인접한 역전쌍이 없으면 목록 전체가 증가하므로 항등순열 ($\mathrm{id}=(1,2,\ldots,n)$) 이다. 따라서 현재 순열이 항등순열이 아닌 동안 인접한 역전쌍을 하나씩 교환할 수 있다. 각 교환에서 역전 수가 정확히 $1$씩 줄어드므로, 적용한 전치를 순서대로 $t_1,\ldots,t_k$라 하면
 
 $$\tau\circ t_1\circ\cdots\circ t_k=\mathrm{id}.$$
 
@@ -62,22 +68,22 @@ $$\sigma\circ\tau=\sigma\circ t_k\circ\cdots\circ t_1.$$
 오른쪽 식은 $\sigma$에서 시작하여 $t_k,t_{k-1},\ldots,t_1$을 차례로 오른쪽에 합성한 결과다. 매번 부호가 뒤집히므로
 
 $$
-\operatorname{sgn}(\sigma\circ\tau)
-=(-1)^k\operatorname{sgn}(\sigma)
-=\operatorname{sgn}(\tau)\operatorname{sgn}(\sigma).
+\text{sgn}(\sigma\circ\tau)
+=(-1)^k\text{sgn}(\sigma)
+=\text{sgn}(\tau)\text{sgn}(\sigma).
 $$
 
-마지막 등식은 $k=\operatorname{inv}(\tau)$라는 정의에서 따른다.
+마지막 등식은 $k=\text{inv}(\tau)$라는 정의에서 따른다.
 
 **역순열의 부호**. 방금 증명한 합성 공식을 적용하면
 
 $$
-1=\operatorname{sgn}(\mathrm{id})
-=\operatorname{sgn}(\sigma\circ\sigma^{-1})
-=\operatorname{sgn}(\sigma)\operatorname{sgn}(\sigma^{-1}).
+1=\text{sgn}(\mathrm{id})
+=\text{sgn}(\sigma\circ\sigma^{-1})
+=\text{sgn}(\sigma)\text{sgn}(\sigma^{-1}).
 $$
 
-$\operatorname{sgn}(\sigma)\in\{-1,1\}$이므로 $\operatorname{sgn}(\sigma^{-1})=\operatorname{sgn}(\sigma)$이다. $\square$
+$\text{sgn}(\sigma)\in\{-1,1\}$이므로 $\text{sgn}(\sigma^{-1})=\text{sgn}(\sigma)$이다. $\square$
 
 ### 1.3. Leibniz 공식 (라이프니츠 공식)
 

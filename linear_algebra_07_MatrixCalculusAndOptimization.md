@@ -1,652 +1,532 @@
-# 7. 행렬미적분과 최적화
+# 07. 행렬미적분과 최적화
 
-> **공통 표기.** 유한차원 벡터공간, 체 $F=\mathbb R$ 또는 $\mathbb C$를 기본으로 한다. 벡터는 열벡터이며 $A^*=\overline A^T$이다. 실수에서는 $A^*=A^T$이다. 내적은 두 번째 인수에 선형인 $\langle u,v\rangle=u^*v$를 사용한다. $r(A)=\text{rank}A$, $\text{Col}(A)=\text{im}A$로 쓴다.
+이 장에서는 행렬의 작은 변화가 함수값에 미치는 1차 효과를 선형사상으로 구한다. 그 사상을 좌표로 적으면 야코비안이 되고, 출력이 스칼라이면 내적을 이용해 그래디언트로 나타낼 수 있다. 이 표기를 이용해 역행렬·행렬식의 미분을 구하고, 최소제곱과 제약 이차최적화를 다룬다.
 
-TODO: 개념 추가: 볼록함수와 제약 이차최적화
+이 장의 변수와 행렬은 실수이고 벡터는 열벡터다. 벡터에는 유클리드 내적을, 행렬에는 $\langle A,B\rangle_{\mathrm F}=\operatorname{tr}(A^TB)$를 사용한다. $I_n$은 $n$차 항등행렬이다. 복소수 행렬도 실수부와 허수부를 독립적인 실수 좌표로 펼쳐 미분할 수 있으나, 아래 그래디언트 공식을 적용할 때에는 그 좌표 규약을 별도로 정해야 한다.
 
-## 7.1. 벡터화와 Kronecker 곱
+## 7.1. 열 우선 벡터화와 Kronecker 곱
 
-$\text{vec}X$는 $X$의 열을 순서대로 쌓는 열벡터다. 모든 미분은 이 열 우선 규약과 일관되도록 정의한다.
+### 7.1.1. 벡터화 항등식
 
-$$\text{vec}(AXB)=(B^T\otimes A)\text{vec}X.$$
+$X\in\mathbb R^{m\times n}$의 열을 순서대로 쌓은 벡터가 $\operatorname{vec}X$다. $x_{ij}$의 위치는 $i+(j-1)m$이다. 예를 들어
 
-**증명.** $X$의 $j$열을 $x_j$라 하면 $AXB$의 $k$열은 $\sum_j b_{jk}Ax_j$다. 오른쪽 Kronecker 곱의 $k$번째 블록도 같다. $\square$
+$$
+X=\begin{pmatrix}a&b&c\\d&e&f\end{pmatrix},\quad
+\operatorname{vec}X=(a,d,b,e,c,f)^T,\quad
+\operatorname{vec}(X^T)=(a,b,c,d,e,f)^T.
+$$
 
-따라서 $\text{vec}(AX)=(I\otimes A)\text{vec}X$, $\text{vec}(XB)=(B^T\otimes I)\text{vec}X$이며 $\text{tr}(A^TB)=\text{vec}(A)^T\text{vec}(B)$이다. 예컨대 실수에서 $\text{tr}(AZ^TBZC)=\text{vec}(Z)^T((CA)^T\otimes B)\text{vec}(Z)$이다. 전치하여 $CA\otimes B^T$로 써도 같은 스칼라다.
+**정리 7.1.** $A\in\mathbb R^{m\times p}$, $X\in\mathbb R^{p\times q}$, $B\in\mathbb R^{q\times n}$이면
 
-대칭행렬에 대해 $\text{vech}X$는 하삼각 부분을 열 우선으로 쌓는다. $D_n$을 복제행렬이라 하면 $\text{vec}X=D_n\text{vech}X$이다. $K_{m,n}$은 $\text{vec}(X^T)=K_{m,n}\text{vec}X$ ($X\in\mathbb R^{m\times n}$)로 정의하는 교환행렬이다. $K_{m,n}^{-1}=K_{n,m}=K_{m,n}^T$이며 $m\ne n$일 때 일반적으로 대칭이 아니다. $A\in\mathbb R^{m\times p}$, $B\in\mathbb R^{n\times q}$이면 $K_{n,m}(A\otimes B)=(B\otimes A)K_{q,p}$이다. 이는 표준기저 텐서의 순서를 교환하는 작용을 비교하여 확인한다.
+$$\operatorname{vec}(AXB)=(B^T\otimes A)\operatorname{vec}X.$$
 
-### Vec, vech 및 교환행렬의 상세한 성분별 정의
+**증명.** $X=[x_1\ \cdots\ x_q]$라 하자. $AXB$의 $k$번째 열은 $\sum_{j=1}^q b_{jk}Ax_j$이다. 오른쪽에서 $B^T\otimes A$의 $(k,j)$ 블록이 $b_{jk}A$이므로 $k$번째 출력 블록도 이 열과 같다. 양쪽은 모두 $mn$차원이며 각 블록이 일치한다. $\square$
 
-$X=(x_{ij})\in\mathbb R^{m\times n}$의 원소 $x_{ij}$는 $\text{vec}X$의 $i+(j-1)m$번째 성분에 위치한다. 예를 들어
+$B=I_q$ 또는 $A=I_p$를 대입하면 각각 왼쪽 곱과 오른쪽 곱의 벡터화 공식을 얻는다. 또한 같은 크기의 $A,B$에 대해 $\operatorname{tr}(A^TB)=\sum_{ij}a_{ij}b_{ij}=(\operatorname{vec}A)^T\operatorname{vec}B$이다. 예를 들어 $Z$가 $m\times n$, $B$가 $m\times m$, $A,C$가 $n\times n$이면
 
-$$X=\begin{pmatrix}a&b&c\\d&e&f\end{pmatrix},\quad\text{vec}X=(a,d,b,e,c,f)^T,\quad\text{vec}X^T=(a,b,c,d,e,f)^T.$$
+$$
+\operatorname{tr}(AZ^TBZC)
+=\operatorname{tr}(Z^TBZCA)
+=(\operatorname{vec}Z)^T((CA)^T\otimes B)\operatorname{vec}Z.
+$$
 
-따라서 교환행렬 $K_{m,n}$은 표준기저의 $i+(j-1)m$번째 원소를 $j+(i-1)n$번째 위치로 보낸다. 순열행렬이므로 역은 전치이고, 두 번 전치하면 $K_{n,m}K_{m,n}=I$이다. $m=n$이면 $K_{n,n}$이 대칭이고 제곱이 항등이지만, 직사각에서는 일반적으로 $K_{m,n}\ne K_{n,m}$이다. 예를 들어 $K_{2,3}$은 위 벡터의 성분 순서를 $(1,3,5,2,4,6)$으로 바꾸며 이를 동일하게 두 번 수행하면 원래 순서가 되지 않는다.
+첫 등식은 대각합의 순환성, 두 번째는 Frobenius 내적과 정리 7.1에서 따른다. 스칼라 전체를 전치하면 가운데 행렬을 $CA\otimes B^T$로 써도 값이 같다.
 
-**교환항등식 증명.** $x\in F^p,y\in F^q$에 대해 $K_{q,p}(x\otimes y)=y\otimes x$이다. 따라서
+### 7.1.2. 교환·복제·제거행렬
 
-$$K_{n,m}(A\otimes B)(x\otimes y)=K_{n,m}(Ax\otimes By)=By\otimes Ax=(B\otimes A)K_{q,p}(x\otimes y).$$
+교환행렬 $K_{m,n}$은 $\operatorname{vec}(X^T)=K_{m,n}\operatorname{vec}X$를 만족하는 순열행렬이다. $i+(j-1)m$번째 표준기저벡터를 $j+(i-1)n$번째 표준기저벡터로 보낸다. 전치를 두 번 하면 원래 행렬이 되므로 $K_{m,n}^{-1}=K_{n,m}$이고, 순열행렬이므로 $K_{m,n}^{-1}=K_{m,n}^T$이다. $m=n$에서는 대칭이며 제곱이 항등이다. 위의 $2\times3$ 예에서 $K_{2,3}$은 성분을 $(1,3,5,2,4,6)$의 순서로 읽으며, 되돌리는 연산은 $K_{3,2}$이다.
 
-각 $x,y$를 표준기저에서 고르면 텐서곱의 표준기저를 이루므로 두 행렬의 작용이 같고 $K_{n,m}(A\otimes B)=(B\otimes A)K_{q,p}$이다. 오른쪽에 $K_{p,q}$를 곱하면 $B\otimes A=K_{n,m}(A\otimes B)K_{p,q}$이다.
+$A:m\times p$, $B:n\times q$에 대해
 
-대칭행렬 $S=\begin{pmatrix}a&b&c\\b&d&e\\c&e&f\end{pmatrix}$의 열 우선 $\text{vech}S=(a,b,c,d,e,f)^T$이다. $\text{vec}S=(a,b,c,b,d,e,c,e,f)^T$이므로 $D_3$는 두 번 등장하는 비대각원소에 해당하는 위치를 복제한다. 일반 $D_n$의 크기는 $n^2\times n(n+1)/2$이며 열들이 독립이다. 예컨대 $D_2=\begin{pmatrix}1&0&0\\0&1&0\\0&1&0\\0&0&1\end{pmatrix}$이다. 반대로 제거행렬 $L_n$은 $\text{vec}S$에서 하삼각 원소만 취하여 $\text{vech}S$로 보내며 $L_nD_n=I$이다. 대칭 제약이 있는 행렬의 미분과 공분산행렬의 매개변수화에서 사용된다.
+$$K_{n,m}(A\otimes B)=(B\otimes A)K_{q,p},\qquad B\otimes A=K_{n,m}(A\otimes B)K_{p,q}.$$
 
-## 7.2. 미분의 정의와 표기
+실제로 $x\in\mathbb R^p,y\in\mathbb R^q$에 대해 $x\otimes y=\operatorname{vec}(yx^T)$이므로 $K_{q,p}(x\otimes y)=y\otimes x$이다. 첫 등식의 두 행렬을 $x\otimes y$에 적용하면 모두 $By\otimes Ax$이다. $x,y$를 각각 표준기저에서 고르면 이러한 벡터들이 전체 기저를 이루므로 두 행렬은 같다. 두 번째 등식은 오른쪽에서 역순열을 곱해 얻는다.
 
-이 장은 실수 공간을 가정한다. $f:\mathbb R^n\to\mathbb R$의 그래디언트는 열벡터 $\nabla f$이며 $df=(\nabla f)^Tdx$이다. $g:\mathbb R^n\to\mathbb R^m$의 Jacobian은 $J_g=(\partial g_i/\partial x_j)_{ij}$이며 $dg=J_gdx$이다. 연쇄법칙은 $J_{g\circ h}=J_g(h(x))J_h(x)$이다.
+대칭행렬 $S$의 하삼각 원소를 열 우선으로 쌓은 벡터가 $\operatorname{vech}S$다. 예를 들어
 
-스칼라 함수 $f(X)$의 행렬 그래디언트 $G$는 $df=\text{tr}(G^TdX)$를 만족하는 같은 크기의 행렬이다. 행렬 함수 $Y(X)$의 Jacobian은 $d\text{vec}Y=J\,d\text{vec}X$로 정의한다. $Y$가 $m\times n$, $X$가 $p\times q$이면 $J$는 $mn\times pq$이다.
+$$
+S=\begin{pmatrix}a&b&c\\b&d&e\\c&e&f\end{pmatrix},
+\quad \operatorname{vech}S=(a,b,c,d,e,f)^T,\quad
+\operatorname{vec}S=(a,b,c,b,d,e,c,e,f)^T.
+$$
 
-### 선형 근사로서의 미분
+$d=n(n+1)/2$라 하면 복제행렬 $D_n\in\mathbb R^{n^2\times d}$는 $\operatorname{vec}S=D_n\operatorname{vech}S$로 정의된다. 비대각 원소의 좌표 하나를 대칭 위치 두 곳에 넣고 대각 원소는 한 곳에 넣는다. 제거행렬 $L_n$은 하삼각 위치만 읽으므로 $L_nD_n=I_d$이다. 따라서 $D_n$의 열은 독립이다. 예를 들어
 
-미분 가능하다는 것은 작은 변화 $h$에 대해 $g(x+h)=g(x)+J_g(x)h+o(\|h\|)$인 선형사상이 존재한다는 뜻이다. $J_g(x)$는 이 사상의 표준기저 표현이다. 입력과 출력이 각각 $n,m$차원일 때 Jacobian의 행은 출력 성분, 열은 입력 성분에 대응한다. 벡터 미적분에서 분자 배열과 분모 배열 규약을 혼용하면 전치가 발생하므로 이 노트는 이 정의를 기준으로 한다.
+$$D_2=\begin{pmatrix}1&0&0\\0&1&0\\0&1&0\\0&0&1\end{pmatrix}.$$
 
-**예제 (극좌표).** $g(r,\theta)=(r\cos\theta,r\sin\theta)^T$이면
+## 7.2. 미분, 야코비안과 그래디언트
 
-$$J_g=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix},\quad\det J_g=r(\cos^2\theta+\sin^2\theta)=r.$$
+**정의 7.1 (미분).** 열린 정의역에서 함수 $f$가 $x$에서 미분 가능하다는 것은 선형사상 $Df(x)$가 존재하여
 
-좌표변환이 적절한 영역에서 일대일이고 $r>0$이면 면적요소는 $dx\,dy=|\det J_g|dr\,d\theta=r\,dr\,d\theta$이다. Jacobian 행렬 자체와 그 행렬식인 Jacobian determinant를 구별한다.
+$$f(x+h)=f(x)+Df(x)[h]+r(h),\qquad \frac{\|r(h)\|}{\|h\|}\longrightarrow0$$
 
-**행렬함수의 성분별 미분.** 스칼라 $t$에 의존하는 $A(t)=(a_{ij}(t))$의 미분은 $A'(t)=(a_{ij}'(t))$이다. 예를 들어 $A(t)=\begin{pmatrix}t^2&2t\\3t&t^3\end{pmatrix}$이면 $A'(t)=\begin{pmatrix}2t&2\\3&3t^2\end{pmatrix}$이다. 곱 $(AB)_{ij}=\sum_k a_{ik}b_{kj}$의 미분으로 $(AB)'=A'B+AB'$이다. 행렬 곱에서는 순서를 유지해야 한다. $A^2$의 미분은 $A'A+AA'$이며 일반적으로 $2AA'$가 아니다.
+을 만족한다는 뜻이다. $h$는 입력의 변화량이고 $Df(x)[h]$는 그 변화에 대한 1차 출력이다. 미분이 존재하면 좌표방향 $h=te_j$에서 위 식을 $t$로 나누어 극한을 취할 수 있으므로 $Df(x)[e_j]$는 $j$번째 편미분 열이다. 따라서 $g:\mathbb R^n\to\mathbb R^m$의 미분을 표준기저로 표현한 행렬은
 
-## 7.3. 기본 행렬미분 공식
+$$J_g(x)=(\partial g_i/\partial x_j)_{i,j}\in\mathbb R^{m\times n},\qquad dg=J_g(x)\,dx$$
 
-> FIXME:
->**행렬 미분의 정의**  
->행렬 $A(x) = (a_{ij}(x))_{m \times n}$에 대해, $x$에 대한 미분은 각 성분을 미분한 행렬로 정의된다:
->
->$$\frac{dA}{dx} = \left(\frac{da_{ij}}{dx}\right)_{m 
->\times n}$$
->
->**예**:
->
->$$A(x) = \begin{pmatrix} x^2 & 2x \\ 3x & x^3 \end{pmatrix} \Rightarrow \frac{dA}{dx} = \begin{pmatrix} 2x & 
->2 \\ 3 & 3x^2 \end{pmatrix}$$
->
->* $\frac{d(A + B)}{dx} = \frac{dA}{dx} + \frac{dB}{dx}$
->* $\frac{d(cA)}{dx} = c\frac{dA}{dx}$ (상수 $c$)
->* $\frac{d(AB)}{dx} = \frac{dA}{dx}B + A\frac{dB}{dx}$ (곱의 미분법칙)
->
->**스칼라를 행렬로 미분**  
->스칼라 함수 $f(X)$를 $m \times n$ 행렬 $X = (x_{ij})$로 미분하면, 각 성분에 대한 편미분을 모은 $m \times n$ 행렬이 된다:
->
->$$\frac{\partial f}{\partial X} = \begin{pmatrix}
->\frac{\partial f}{\partial x_{11}} & \frac{\partial f}{\partial x_{12}} & \cdots & \frac{\partial f}{\partial x_{1n}} \\
->\frac{\partial f}{\partial x_{21}} & \frac{\partial f}{\partial x_{22}} & \cdots & \frac{\partial f}{\partial x_{2n}} \\
->\vdots & \vdots & \ddots & \vdots \\
->\frac{\partial f}{\partial x_{m1}} & \frac{\partial f}{\partial x_{m2}} & \cdots & \frac{\partial f}{\partial x_{mn}}
->\end{pmatrix}$$
->
->**예제**: $f(X) = \text{tr}(X)$일 때
->
->$$\frac{\partial \text{tr}(X)}{\partial X} = I$$
->
->**예제**: $f(X) = \text{tr}(AX)$일 때 ($A$는 상수 행렬)
->
->$$\frac{\partial \text{tr}(AX)}{\partial X} = A^T$$
->
->**예제**: $f(X) = \text{tr}(X^TAX)$일 때 ($A$는 대칭행렬)
->
->$$\frac{\partial \text{tr}(X^TAX)}{\partial X} = 2AX$$
->
->#### 12.6.1. 역행렬의 미분
->
->정칙행렬 $A(t)$에 대해:
->
->$$\frac{d A^{-1}}{dt} = -A^{-1}\frac{dA}{dt}A^{-1}$$
->
->**증명**: $AA^{-1} = I$를 $t$로 미분하면:
->
->$$\frac{dA}{dt}A^{-1} + A\frac{dA^{-1}}{dt} = 0$$
->
->따라서:
->
->$$\frac{dA^{-1}}{dt} = -A^{-1}\frac{dA}{dt}A^{-1}$$
->
->#### 12.6.2. 대각합의 미분
->
->* $\frac{\partial}{\partial A}\text{tr}(A) = I$
->* $\frac{\partial}{\partial A}\text{tr}(AB) = B^T$
->  - $X=X^T$로 제한하면 Frobenius 내적에 대한 대칭공간의 그래디언트는 $(B+B^T)/2$이다. 독립적인 $\text{vech}X$ 좌표의 미분에서는 비대각성분이 두 번 기여한다.
->* $\frac{\partial}{\partial A}\text{tr}(ABA^T) = A(B + B^T)$
->* $\frac{\partial}{\partial A}\text{tr}(A^2) = 2A^T$
->
->#### 12.6.3. 행렬에 대한 행렬의 미분
->
->실수 행렬 $X\in\mathbb R^{p\times q}$와 $Y\in\mathbb R^{m\times n}$에 대해 열 우선 벡터화 규약을 고정한다.
->
->$$J=\frac{\partial\text{vec}Y}{\partial(\text{vec}X)^T}\in\mathbb R^{mn\times pq},\quad d\text{vec}Y=J\,d\text{vec}X.$$
->
->행렬의 미분은 본래 선형사상 $H\mapsto DY[X](H)$이며 $J$는 그 좌표 표현이다. $d(AXB)=A(dX)B$와 벡터화 항등식으로 다음을 얻는다.
->
->| 함수 $Y$ | 미분 $dY$ | 열 우선 야코비 행렬 |
->|---|---|---|
->| $AX$, $A:m\times p$ | $A\,dX$ | $I_q\otimes A$ |
->| $XB$, $B:q\times n$ | $(dX)B$ | $B^T\otimes I_p$ |
->| $X^2$, $X:n\times n$ | $(dX)X+X\,dX$ | $X^T\otimes I_n+I_n\otimes X$ |
->| $X^TX$, $X:p\times q$ | $(dX)^TX+X^T dX$ | $(X^T\otimes I_q)K_{p,q}+I_q\otimes X^T$ |
->
->**증명 예시.**
->
->$$\text{vec}(d(X^2))=\text{vec}((dX)X)+\text{vec}(X\,dX)=(X^T\otimes I+I\otimes X)\text{vec}(dX).$$
->
->스칼라 함수의 그래디언트는 $df=\text{tr}((\nabla_X f)^T dX)$로 정의한다. 예를 들어
->
->$$d\text{tr}(X^TX)=\text{tr}((dX)^TX+X^TdX)=2\text{tr}(X^TdX)\implies \nabla_X f=2X.$$
->
->#### 12.6.4. 행렬식의 미분
->
->정칙행렬 $A(t)$에 대해:
->
->$$\frac{d}{dt}\det(A) = \det(A) \cdot \text{tr}\left(A^{-1}
->\frac{dA}{dt}\right)$$
->
->행렬 $X$에 대한 행렬식의 미분:
->
->$$\frac{\partial \det(X)}{\partial X} = \det(X)(X^{-1})^T 
->= \det(X)X^{-T}$$
->
->#### 12.6.5. 야코비안 관련 공식
->
->행렬함수의 야코비안과 관련된 유용한 공식들:
->* $\frac{\partial (Ax)}{\partial x^T} = A$
->* $\frac{\partial (x^TAx)}{\partial x} = (A + A^T)x$
->* $\frac{\partial (b^TX^{-1}a)}{\partial X} = -X^{-T}ba^TX^{-T}$
->
->#### 12.6.7. 헤시안과 최적화
->
->$f$가 열린 정의역에서 두 번 연속 미분 가능하다고 하자. 내부 극값점의 조건은 다음과 같다.
->* **1차 필요조건**: $\nabla f(x^*) = 0$ (그래디언트가 0)
->* **정지점에서의 2차 충분조건**:
->   - 극소: 헤시안 $H_f(x^*)$가 양정치
->   - 극대: 헤시안 $H_f(x^*)$가 음정치
->   - 안장점: 헤시안이 부정치
->
+이다. 행은 출력 성분, 열은 입력 성분이다. 행렬함수 $Y(X)$의 경우 $Y:m\times n$, $X:p\times q$이면
 
+$$d\operatorname{vec}Y=J_Y(X)d\operatorname{vec}X,\qquad J_Y(X)\in\mathbb R^{mn\times pq}.$$
 
-| 함수 | 그래디언트 또는 미분 |
+**연쇄법칙.** $h$가 $x$에서, $g$가 $h(x)$에서 미분 가능하면
+
+$$J_{g\circ h}(x)=J_g(h(x))J_h(x).$$
+
+실제로 입력 변화 $u$에 대해 $\Delta h=J_hu+o(\|u\|)$이므로 $\|\Delta h\|=O(\|u\|)$이다. 이를 $g$의 전개에 대입하면 $J_g\Delta h=J_gJ_hu+o(\|u\|)$이고 $g$의 나머지도 $o(\|u\|)$이다. 따라서 두 선형사상을 그 순서대로 합성한다.
+
+**정의 7.2 (그래디언트).** 스칼라 함수의 미분은 $Df(x)[h]=(\nabla f(x))^Th$로 쓴다. $\nabla f$는 열벡터이고 스칼라 출력의 야코비안은 $(\nabla f)^T$이다. 행렬 입력에 대해서는
+
+$$Df(X)[H]=\operatorname{tr}(G^TH),\qquad G=\nabla_X f$$
+
+로 정의한다. $H=E_{ij}$를 대입하면 $G_{ij}=\partial f/\partial x_{ij}$이므로 $G$의 크기는 $X$와 같다. 미분식 $df=\operatorname{tr}(G^TdX)$는 이 관계에서 변화량을 $dX$로 표기한 것이다.
+
+**예제 7.1 (극좌표).** $g(r,\theta)=(r\cos\theta,r\sin\theta)^T$에서
+
+$$J_g=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix},\qquad \det J_g=r.$$
+
+$r>0$이고 좌표변환이 일대일인 각도 범위에서 면적요소는 $dx\,dy=|\det J_g|\,dr\,d\theta=r\,dr\,d\theta$이다. $J_g$는 변화량을 보내는 행렬이고 $\det J_g$는 그 행렬에서 계산하는 스칼라다.
+
+스칼라 $t$에 의존하는 행렬은 성분별로 미분한다. 예를 들어
+
+$$A(t)=\begin{pmatrix}t^2&2t\\3t&t^3\end{pmatrix}
+\quad\Longrightarrow\quad A'(t)=\begin{pmatrix}2t&2\\3&3t^2\end{pmatrix}.$$
+
+합과 상수배는 성분별로 미분하고, $(AB)_{ij}=\sum_k a_{ik}b_{kj}$에 곱의 법칙을 적용하면 $(AB)'=A'B+AB'$이다. 같은 원리로 $d(AB)=(dA)B+A(dB)$이다. 두 변수의 변화량을 동시에 전개할 때 생기는 $(\Delta A)(\Delta B)$는 2차항이므로 미분에 남지 않는다. 특히 $(A^2)'=A'A+AA'$이고 $AA'=A'A$일 때 $2AA'$로 쓸 수 있다.
+
+## 7.3. 스칼라 함수의 행렬·벡터 미분
+
+### 7.3.1. 기본 공식
+
+아래에서 $A,B,a,b$는 상수이고 곱의 크기는 호환된다고 가정한다.
+
+| 함수 | 그래디언트 |
 |---|---|
-| $a^Tx$ | $\nabla_x=a$ |
-| $x^TAx$ | $\nabla_x=(A+A^T)x$ |
-| $\|Ax-b\|^2$ | $\nabla_x=2A^T(Ax-b)$ |
-| $\text{tr}(AX)$ | $\nabla_X=A^T$ |
-| $\text{tr}(X^TAX)$ | $\nabla_X=(A+A^T)X$ |
-| $\text{tr}(XBX^T)$ | $\nabla_X=X(B+B^T)$ |
-| $\text{tr}(X^2)$ | $\nabla_X=2X^T$ |
-| $\|X\|_F^2$ | $\nabla_X=2X$ |
+| $a^Tx$ | $a$ |
+| $x^Tx$ | $2x$ |
+| $b^TAx$ | $A^Tb$ |
+| $x^TAx$ | $(A+A^T)x$ |
+| $\|Ax-b\|^2$ | $2A^T(Ax-b)$ |
+| $\operatorname{tr}(X)$ | $I$ |
+| $\operatorname{tr}(AX)$ | $A^T$ |
+| $\operatorname{tr}(X^TAX)$ | $(A+A^T)X$ |
+| $\operatorname{tr}(XBX^T)$ | $X(B+B^T)$ |
+| $\operatorname{tr}(X^2)$ | $2X^T$ |
+| $\|X\|_{\mathrm F}^2$ | $2X$ |
 
-**유도.** $d(x^TAx)=(dx)^TAx+x^TAdx=((A+A^T)x)^Tdx$이다. 대각합 함수도 곱의 미분과 순환 성질을 이용해 $dX$를 마지막으로 옮긴 후 그래디언트를 읽으면 된다. 예컨대 $d\text{tr}(X^TAX)=\text{tr}((dX)^TAX+X^TAdX)=\text{tr}(([A+A^T]X)^TdX)$이다.
+$a^Tx$와 $b^TAx$는 선형이므로 변화량에 $dx$를 대입하면 미분이 된다. 벡터함수 $u,v:\mathbb R^n\to\mathbb R^m$에 대해서는
 
-대칭 $X$로 제한할 때는 독립 원소 좌표와 Frobenius 그래디언트를 구분한다. 대칭공간의 그래디언트는 비제약 그래디언트 $G$의 대칭부분 $(G+G^T)/2$이다. $\text{vech}X$에 대한 그래디언트는 $D_n^T\text{vec}G$이다. 비대각 원소가 두 번 기여하는 이유도 이 식에서 확인된다.
+$$
+d(u^Tv)=(du)^Tv+u^Tdv =(J_u^Tv+J_v^Tu)^Tdx.
+$$
 
-### 스칼라·벡터 미분과 곱의 미분법
+$u=x,v=Ax$를 대입하면 이차형식 공식이 나오며, $u=v=x$를 대입하면 $\nabla(x^Tx)=2x$이다. $u=v=Ax-b$를 대입하면 잔차제곱의 그래디언트를 얻는다. 벡터함수 $Ax$와 $A^Tx$의 야코비안은 각각 $A,A^T$이다. 행벡터 $x^TA$의 출력 좌표를 열로 쌓으면 $A^Tx$에 해당한다.
 
-열 그래디언트 규약에서 $\nabla_x(a^Tx)=a$, $\nabla_x(x^Tx)=2x$, $\nabla_x(b^TAx)=A^Tb$이다. 행 형태를 원한다면 각 그래디언트를 전치한 것이 스칼라 함수의 Jacobian이다. 벡터함수 $g(x)=Ax$는 $J_g=A$이고, $h(x)=A^Tx$의 Jacobian은 $A^T$이다. $x^TA$를 행벡터로 표현하더라도 그 전치가 $h(x)$라는 점을 명시해야 한다.
+대각합에서는 $\operatorname{tr}(dX)=\operatorname{tr}(I^TdX)$와 $\operatorname{tr}(A\,dX)=\operatorname{tr}((A^T)^TdX)$를 읽는다. 곱을 포함하면
 
-벡터함수 $u,v:\mathbb R^n\to\mathbb R^m$에 대해 $f(x)=u(x)^Tv(x)$이면 $df=(du)^Tv+u^Tdv=dx^TJ_u^Tv+u^TJ_vdx$이다. 따라서 $\nabla_x f=J_u^Tv+J_v^Tu$이다. 이 공식에 $u=x,v=Ax$를 대입하면 $Ax+A^Tx$를 얻는다.
+$$
+\begin{aligned}
+d\operatorname{tr}(X^TAX)
+&=\operatorname{tr}((dX)^TAX)+\operatorname{tr}(X^T A\,dX)\\
+&=\operatorname{tr}((AX)^T dX)+\operatorname{tr}((A^TX)^T dX),\\
+d\operatorname{tr}(XBX^T)
+&=\operatorname{tr}((dX)BX^T)+\operatorname{tr}(XB(dX)^T)\\
+&=\operatorname{tr}((XB^T)^T dX)+\operatorname{tr}((XB)^T dX).
+\end{aligned}
+$$
 
-### 최소제곱 목적함수의 상세한 전개와 Hessian
+여기서는 대각합의 전치 불변성과 순환성을 사용했다. $\operatorname{tr}(X^2)$의 미분은 $\operatorname{tr}((dX)X+X dX)=2\operatorname{tr}(X dX)$이므로 $2X^T$가 나온다. $\|X\|_{\mathrm F}^2=\operatorname{tr}(X^TX)$는 $A=I$인 경우다.
 
-$y\in\mathbb R^n$, $A\in\mathbb R^{n\times p}$, $\beta\in\mathbb R^p$에 대해
+### 7.3.2. 대칭 제약과 독립 좌표
 
-$$L(\beta)=(y-A\beta)^T(y-A\beta)=y^Ty-y^TA\beta-\beta^TA^Ty+\beta^TA^TA\beta.$$
+$X=X^T$로 제한하면 허용되는 변화량 $H$도 대칭이다. 비제약 그래디언트가 $G$일 때
 
-$y^TA\beta$는 스칼라이므로 전치하면 $\beta^TA^Ty$와 같다. 따라서 $L=y^Ty-2\beta^TA^Ty+\beta^TA^TA\beta$이다. 첫 항의 미분은 0, 두 번째는 $-2A^Ty$, 마지막은 $A^TA$가 대칭이므로 $2A^TA\beta$이다. 따라서
+$$\operatorname{tr}(G^TH)=\left\langle\frac{G+G^T}{2},H\right\rangle_{\mathrm F}$$
 
-$$\nabla_\beta L=-2A^T(y-A\beta),\qquad H_L=2A^TA.$$
+이다. 실제로 반대칭부분은 대칭 $H$와 Frobenius 내적이 $0$이다. 따라서 대칭행렬 공간의 그래디언트는 $(G+G^T)/2$이다. 한편 $s=\operatorname{vech}X$를 유클리드 좌표로 사용하면
 
-$H_L\succeq0$이므로 목적함수는 볼록하다. 정지조건은 정규방정식이며 4장에서 증명했듯이 해가 항상 존재한다. 최대 열계수이면 Hessian이 PD라서 최소점이 유일하다. 그렇지 않으면 Hessian의 핵 방향으로 목적함수가 일정하여 계수는 여러 개일 수 있다. 이 계산법과 정사영을 통한 기하학적 증명은 동일한 결과를 서로 다른 관점에서 유도한다.
+$$df=(\operatorname{vec}G)^TD_n\,ds,\qquad \nabla_s f=D_n^T\operatorname{vec}G.$$
 
-## 7.4. 행렬함수의 Jacobian과 역행렬·행렬식 미분
+이는 $D_n$이 비대각 변화량을 두 위치에 복제하기 때문이다.
 
-| 함수 | 열 우선 Jacobian |
-|---|---|
-| $Y=AX$, $X:p\times q$ | $I_q\otimes A$ |
-| $Y=XB$, $X:m\times p$ | $B^T\otimes I_m$ |
-| $Y=X^2$, $X:n\times n$ | $I_n\otimes X+X^T\otimes I_n$ |
-| $Y=X^TX$, $X:m\times n$ | $(I_n\otimes X^T)+(X^T\otimes I_n)K_{m,n}$ |
+**예제 7.2.** $X=\begin{pmatrix}x&z\\z&y\end{pmatrix}$, $f(X)=\operatorname{tr}(XB)$라 하면
 
-**유도.** $dY=A\,dX$ 또는 $dY=(dX)B$에 vec 공식 적용한다. $d(X^2)=(dX)X+X(dX)$이며 $d(X^TX)=(dX)^TX+X^T(dX)$이므로 같은 공식을 적용한다.
+$$f=xb_{11}+z(b_{12}+b_{21})+yb_{22},\qquad
+\nabla_{(x,z,y)}f=(b_{11},b_{12}+b_{21},b_{22})^T.$$
+대칭공간에서 Frobenius 그래디언트의 비대각 원소는 $(b_{12}+b_{21})/2$다. Frobenius 내적을 취할 때 이 원소가 두 위치에서 각각 $dz$와 곱해져, 독립 좌표에서의 계수 $b_{12}+b_{21}$과 일치한다.
 
-역행렬의 미분은 $d(XX^{-1})=0$에서
+## 7.4. 행렬 출력의 야코비안, 역행렬과 행렬식
 
-$$dX^{-1}=-X^{-1}(dX)X^{-1}.$$
+### 7.4.1. 행렬함수의 야코비안
 
-따라서 $d(b^TX^{-1}a)=-b^TX^{-1}(dX)X^{-1}a$이고 $\nabla_X(b^TX^{-1}a)=-X^{-T}ba^TX^{-T}$이다.
+$f(X+H)$를 전개하여 $H$에 선형인 항을 뽑고, 그 항에 정리 7.1을 적용한다.
 
-**Jacobi 공식.** 모든 정사각행렬에서 $d\det X=\text{tr}(\text{adj}(X)dX)$이다. 각 행렬원소의 편미분이 해당 여인수라는 라플라스 전개에서 나온다. 가역이면
+| $Y$와 입력 크기 | $DY(X)[H]$ | 열 우선 야코비안과 크기 |
+|---|---|---|
+| $AX$, $A:m\times p$, $X:p\times q$ | $AH$ | $I_q\otimes A$, $mq\times pq$ |
+| $XB$, $X:p\times q$, $B:q\times n$ | $HB$ | $B^T\otimes I_p$, $pn\times pq$ |
+| $X^2$, $X:n\times n$ | $HX+XH$ | $X^T\otimes I_n+I_n\otimes X$, $n^2\times n^2$ |
+| $X^TX$, $X:m\times n$ | $H^TX+X^TH$ | $(X^T\otimes I_n)K_{m,n}+I_n\otimes X^T$, $n^2\times mn$ |
 
-$$d\det X=\det X\text{tr}(X^{-1}dX),\qquad \nabla_X\det X=\det X\,X^{-T}.$$
+예를 들어 $(X+H)^T(X+H)=X^TX+H^TX+X^TH+H^TH$이다. $\|H^TH\|_{\mathrm F}\le\|H\|_{\mathrm F}^2$이므로 마지막 항은 미분의 나머지다. 첫 번째 선형항을 벡터화하면 $(X^T\otimes I_n)\operatorname{vec}(H^T)=(X^T\otimes I_n)K_{m,n}\operatorname{vec}H$이고, 둘째 항을 벡터화하면 $(I_n\otimes X^T)\operatorname{vec}H$이다. 두 Kronecker 인수는 $n^2\times mn$, 교환행렬은 $mn\times mn$이다. $X^2$의 경우에도 $(X+H)^2=X^2+HX+XH+H^2$에서 같은 절차를 적용한다.
 
-PD 행렬에서는 $d\log\det X=\text{tr}(X^{-1}dX)$이다. 이를 다시 미분하면 방향 $H$에 대한 이계 미분은 $-\text{tr}(X^{-1}HX^{-1}H)$이며 대칭 $H$에서는 0 이하이다. 따라서 log-det 함수는 PD 원뿔에서 오목하다.
+### 7.4.2. 역행렬의 미분
 
-### Jacobian의 실제 차원 검증 및 전치 규약
+**정리 7.2.** 가역 $X\in\mathbb R^{n\times n}$에서
 
-$Y=AX$ ($A:m\times p,X:p\times q$)이면 $dY=A\,dX$이다. 각 열마다 같은 $A$가 작용하므로 $J=I_q\otimes A$의 크기는 $mq\times pq$이다. $Y=XB$ ($X:m\times p,B:p\times n$)이면 $J=B^T\otimes I_m$의 크기는 $mn\times mp$이다. $Y=X^2$ ($X:n\times n$)에서는 $dY=X\,dX+(dX)X$이므로 첫 항은 $I_n\otimes X$, 둘째 항은 $X^T\otimes I_n$이다. 따라서 $J$는 $n^2\times n^2$이다. 이 공식은 원소별 편미분을 $\text{vec}$의 순서에 맞게 배열한 것이며 단순한 $\partial Y/\partial X$라는 기호만으로는 배치 규약이 충분히 명시되지 않는다.
+$$D(X^{-1})[H]=-X^{-1}HX^{-1},\qquad J_{X^{-1}}=-(X^{-T}\otimes X^{-1}).$$
 
-직사각 $X:m\times n$에서 $d(X^TX)=X^TdX+dX^TX$이다. 첫 번째 vec 항은 $(I_n\otimes X^T)\text{vec}(dX)$, 두 번째는 $(X^T\otimes I_n)K_{m,n}\text{vec}(dX)$이다. 두 Kronecker 행렬은 모두 $n^2\times mn$이고 $K$는 $mn\times mn$이다. 이처럼 각 행렬의 크기를 확인하면 잘못된 전치 및 Kronecker 인수 순서를 방지할 수 있다.
+**증명.** 행렬식이 연속이므로 충분히 작은 $H$에 대해 $X+H$는 가역이다. 여인수 공식으로 역행렬 함수는 이 열린 집합에서 미분 가능하다. $XX^{-1}=I$를 미분하면
 
-**역행렬 함수 자체의 Jacobian.** $Y=X^{-1}$이므로 $dY=-X^{-1}dX\,X^{-1}$이다. vec 공식에 의해 $J_Y=-(X^{-T}\otimes X^{-1})$이다. $f(X)=b^TX^{-1}a$의 경우 $df=-b^TX^{-1}dX\,X^{-1}a=\text{tr}[-X^{-1}ab^TX^{-1}dX]$이므로 이를 $\text{tr}(G^TdX)$와 비교해 $G=-X^{-T}ba^TX^{-T}$를 얻는다.
+$$HX^{-1}+X D(X^{-1})[H]=0.$$
 
-실수 행렬에서 $\log\det X$는 행렬식이 양수인 가역행렬 전부에서 정의된다. PD는 이를 보장하는 충분조건이다. 일반 가역행렬에서는 $\log|\det X|$가 정의되며, 행렬식의 부호가 가역행렬의 각 연결성분에서 일정하여 미분은 동일하게 $\text{tr}(X^{-1}dX)$이다. 특이행렬에서는 이 로그함수를 정의할 수 없지만 행렬식 자체는 다항식이므로 $\nabla_X\det X=\text{adj}(X)^T$가 여전히 성립한다. 하나의 스칼라 $t$에 의존하는 $A(t)$에서는 $dA=A'(t)dt$를 미분식에 대입하여 $d\det A/dt=\det A\text{tr}(A^{-1}A')$를 얻는다. 이 식의 가역 조건은 원래 행렬식 미분의 존재조건이 아니라 역행렬을 이용한 표현에 필요한 조건이다.
+왼쪽에서 $X^{-1}$을 곱해 미분을 얻고, 벡터화하여 야코비안을 얻는다. $\square$
 
-**대칭행렬의 독립 원소 미분 예제.** $X=\begin{pmatrix}x&z\\z&y\end{pmatrix}$, 상수행렬 $B=(b_{ij})$일 때 $f=\text{tr}(XB)=xb_{11}+yb_{22}+z(b_{12}+b_{21})$이다. 따라서 $\nabla_{\text{vech}X}f=(b_{11},b_{12}+b_{21},b_{22})^T$이다. 행렬 자체에 대한 대칭공간 Frobenius 그래디언트는 $(B+B^T)/2$이다. 비대각 원소를 독립 스칼라로 미분한 값과 행렬 내적의 그래디언트가 2배 차이를 갖는 이유는 대칭행렬의 두 위치가 같은 변수를 나타내기 때문이다.
+$t$에 의존하는 $A(t)$에 대해서는 $H=A'(t)$를 대입하면 $(A^{-1})'=-A^{-1}A'A^{-1}$이다. 상수벡터 $a,b$에 대해
 
-## 7.5. Hessian과 뉴턴 방법
+$$
+d(b^TX^{-1}a)=-b^TX^{-1}(dX)X^{-1}a =\operatorname{tr}(-X^{-1}ab^TX^{-1}dX).
+$$
 
-두 번 연속미분 가능한 실수 함수의 Hessian은 $H_f=(\partial^2f/\partial x_i\partial x_j)$이다. Taylor 전개로 $f(x+h)=f(x)+\nabla f(x)^Th+\frac12h^TH_f(x)h+o(\|h\|^2)$이다.
+따라서 $\nabla_X(b^TX^{-1}a)=-X^{-T}ba^TX^{-T}$이다.
 
-내부 국소극값에서는 $\nabla f=0$이 필요하다. 정지점에서 Hessian이 PD이면 엄격한 국소극소, ND이면 엄격한 국소극대다. 부정치이면 안장점이다. PSD이나 특이하면 충분하지 않다. $x^4$와 $-x^4$는 원점에서 같은 Hessian 0이나 서로 다른 극값을 가진다.
+**응용 7.1 (선형계의 민감도).** $A(t)x(t)=b(t)$이고 $A(t)$가 가역이면 $A'x+Ax'=b'$이다. 따라서 $Ax'=b'-A'x$를 풀어 도함수를 구한다. 예를 들어 $b$가 고정되어 있고 $A(t)=A_0+tH$이면 $x'(0)=-A_0^{-1}Hx(0)$이다. 06의 선형계 분해를 이용하면 역행렬을 따로 구성할 필요 없이 같은 분해로 이 식을 계산할 수 있다.
 
-벡터방정식 $g(x)=0$의 뉴턴 방법은 $g(x+h)\approx g(x)+J_g(x)h$를 0으로 놓고 $J_g(x_k)h_k=-g(x_k)$를 풀어 $x_{k+1}=x_k+h_k$를 얻는다. Jacobian이 가역일 때 성립한다. 최적화에서는 $g=\nabla f$로 두면 Hessian을 사용하는 Newton 단계가 된다. 전역 수렴을 보장하지 않으므로 초기값, 감쇠, 곡률 조건 등이 필요하다.
+### 7.4.3. Jacobi 공식과 log-det
 
-### Hessian, 곡률과 내부 극값의 논리
+**정리 7.3.** 모든 정사각행렬 $X$에서
 
-$H_f=(\partial^2f/\partial x_i\partial x_j)$는 그래디언트의 Jacobian이며 $f\in C^2$이면 혼합편미분 교환으로 대칭이다. 정지점에서 $g(t)=f(x+tv)$라 하면 $g'(0)=\nabla f(x)^Tv=0$, $g''(0)=v^TH_f(x)v$이다. 국소극소이면 모든 방향에 대해 $g''(0)\ge0$이 필요하고 극대이면 $\le0$이 필요하다. 정지점에서 PD이면 최소 고윳값이 $c>0$이므로 $\tfrac12h^THh\ge c\|h\|^2/2$이며 나머지항 $o(\|h\|^2)$보다 지배적이다. 따라서 충분히 작은 영이 아닌 $h$에서 $f(x+h)>f(x)$이다. 반대로 엄격한 극소라고 Hessian이 반드시 PD인 것은 아니다. $f(x)=x^4$가 반례다.
+$$D(\det)(X)[H]=\operatorname{tr}(\operatorname{adj}(X)H),\qquad
+\nabla_X\det(X)=\operatorname{adj}(X)^T.$$
 
-대칭 Hessian의 행렬식이 양수라고 양정치성을 판정할 수 없다. 2차원에서도 $-I_2$는 행렬식 1이지만 음정치다. 3차원에서 $\text{diag}(1,-1,-1)$은 행렬식 1인 부정치다. Sylvester 판정법은 모든 선도 주행렬식이 양수인지 확인하는 것이다 (6.1절). $H=\begin{pmatrix}2&1\\1&3\end{pmatrix}$에서 첫 주행렬식 2, 전체 행렬식 5이므로 PD이다.
+**증명.** 행렬식은 모든 원소에 대한 다항식이므로 특이행렬에서도 미분 가능하다. $i$번째 행으로 라플라스 전개하면 $x_{ij}$의 편미분은 여인수 $C_{ij}$다. 따라서 $D(\det)(X)[H]=\sum_{ij}C_{ij}h_{ij}$이다. $\operatorname{adj}(X)_{ji}=C_{ij}$이므로 이 합은 $\operatorname{tr}(\operatorname{adj}(X)H)$와 같다. $\square$
 
-### Newton–Raphson 방법의 스칼라·벡터 예제
+가역이면 $\operatorname{adj}(X)=\det(X)X^{-1}$이므로
 
-스칼라 $f(x)=0$에서 접선식을 0으로 놓으면 $x_{k+1}=x_k-f(x_k)/f'(x_k)$이다. $f(x)=x^2-2$, $x_0=1$이면 $x_1=1.5$, $x_2=17/12$이며 $\sqrt2$에 접근한다. 벡터방정식에서는 $g(x+h)\approx g(x)+J_g h$를 이용한다. $g(x,y)=(x^2+y-2,x+y^2-2)^T$라 하면 $J_g=\begin{pmatrix}2x&1\\1&2y\end{pmatrix}$이다. $(1,1)$에서 $g=0$이므로 고정점이다. 다른 초기값에서 $2x\cdot2y-1=0$이면 역이 존재하지 않아 Newton 단계를 그대로 계산할 수 없다. 실제 구현에서는 명시적 역행렬 대신 선형방정식 $J_gh=-g$를 푼다.
+$$d\det X=\det X\,\operatorname{tr}(X^{-1}dX),\quad
+\nabla_X\det X=\det X\,X^{-T},\quad
+\frac{d}{dt}\det A(t)=\det A(t)\operatorname{tr}(A(t)^{-1}A'(t)).$$
 
-최적화에서 $f$가 $C^2$이고 Hessian이 PD이면 Newton 방향 $h=-H^{-1}\nabla f$는 $\nabla f^Th=-\nabla f^TH^{-1}\nabla f<0$ ($\nabla f\ne0$)인 하강 방향이다. Hessian이 부정치라면 하강이 보장되지 않고, 멀리 있는 초기점에서는 PD라도 전역 수렴을 보장하지 않는다. 감쇠 Newton 및 선형 탐색은 이러한 문제를 다룬다.
+마지막 식은 $A(t)$가 해당 시점에 가역인 경우다. 예를 들어 $A(t)=\operatorname{diag}(1,t)$에서 $t=0$의 역행렬은 존재하지 않지만 $\det A(t)=t$이므로 도함수는 $1$이다. 여인수 공식으로도 같은 값을 얻는다.
 
+$\log\det X$의 실수 정의역은 $\det X>0$인 실수 행렬이다. $\log|\det X|$는 모든 가역 실수 행렬에서 정의된다. 가역행렬 근방에서는 행렬식의 부호가 일정하므로 두 함수가 각각 정의된 곳에서 미분은 $\operatorname{tr}(X^{-1}dX)$이다. 대칭 양의 정부호 원뿔에서는 대칭 방향 $H$에 대해 역행렬 미분으로
 
-># 1. 곡선 적합 (Curve Fitting)
->## (1) 보간법 (Interpolation)
->### 1) 개념
->주어진 특정 점들을 포함하는 함수를 구하는 방법이다.
->
->정리) 좌표평면에 있는 임의의 서로 다른 $n$개의 점을 지나는 $k$차 다항함수는 유일하게 존재한다.
->FIXME: 서로 다른 \(n\)개 점을 지나는 임의의 \(k<n\)차 다항식의 존재 주장
->
->(단, $k$는 $k < n$인 자연수)
->
->### 2) 사례
->네 점 $(1,3), (2,-2), (3,-5), (4,0)$을 모두 지나는 3차 함수
->$f(x)=a_0 + a_1 x + a_2 x^2 + a_3 x^3$
->를 구한다.
->
->#### Step 1
->다음의 방정식을 세운다.
->
->$$
->\begin{pmatrix}
->1 & x_1 & x_1^2 & x_1^3 \\
->1 & x_2 & x_2^2 & x_2^3 \\
->1 & x_3 & x_3^2 & x_3^3 \\
->1 & x_4 & x_4^2 & x_4^3
->\end{pmatrix}
->\begin{pmatrix}
->a_0\\ a_1\\ a_2\\ a_3
->\end{pmatrix}
->= \begin{pmatrix}
->y_1\\ y_2\\ y_3\\ y_4
->\end{pmatrix}
->$$
->
->#### Step 2
->네 점을 대입하고 첨가행렬을 만든다.
->
->$$
->\begin{pmatrix}
->1 & 1 & 1 & 1 & 3 \\
->1 & 2 & 4 & 8 & -2 \\
->1 & 3 & 9 & 27 & -5 \\
->1 & 4 & 16 & 64 & 0
->\end{pmatrix}
->$$
->
->#### Step 3
->가우스-조단 소거법으로 푼다.
->
->$$
->\begin{pmatrix}
->1 & 1 & 1 & 1 & 3 \\
->1 & 2 & 4 & 8 & -2 \\
->1 & 3 & 9 & 27 & -5 \\
->1 & 4 & 16 & 64 & 0
->\end{pmatrix}
->\sim
->\begin{pmatrix}
->1 & 0 & 0 & 0 & 4\\
->0 & 1 & 0 & 0 & 3\\
->0 & 0 & 1 & 0 & -5\\
->0 & 0 & 0 & 1 & 1
->\end{pmatrix}
->$$
->
->#### Step 4
->$a_0=4, a_1=3, a_2=-5, a_3=1$
->따라서
->$
->f(x)=4 + 3x - 5x^2 + x^3.
->$
->
->## (2) 최소제곱법 (Least Squares)
->### 1) 개념
->특정 점들을 **정확히** 포함하는 함수가 존재하지 않을 때, 오차 제곱합이 최소가 되는 근사함수를 구하는 방법이다.
->
->정리) 방정식 $AX=B$은 일반적으로 해가 없을 수 있으나, $A^TAX = A^TB$ 방정식 (이 식을 정규방정식이라 함)을 만족하는 $X$는 항상 존재하며 이를 $AX=B$의 최소제곱해라 한다.
->
->### 2) 사례
->
->네 점 $(0,1),(1,3),(2,4),(3,4)$에 근사하는 일차함수
->$
->f(x)=a_0+a_1 x
->$
->를 구한다.
->
->#### Step 1
->
->$$
->
->AX=B
->\quad\text{with}\quad
->A=
->\begin{pmatrix}
->1 & x_1\\
->1 & x_2\\
->1 & x_3\\
->1 & x_4
->\end{pmatrix},
->\quad
->B=
->\begin{pmatrix}
->y_1\\ y_2\\ y_3\\ y_4
->\end{pmatrix}
->$$
->
->#### Step 2
->정규방정식 $A^TAX=A^TB$를 구성한다.
->
->$$
->
->A^TA=
->\begin{pmatrix}
->4 & 6\\
->6 & 14
->\end{pmatrix},
->\quad
->A^TB=
->\begin{pmatrix}
->12\\
->23
->\end{pmatrix}
->$$
->
->$$
->(A^TA)^{-1}
->= \frac1{10}
->\begin{pmatrix}
->7 & -3\\
->-3 & 2
->\end{pmatrix}
->$$
->
->#### Step 3
->$$
->X=
->\begin{pmatrix}
->a_0 \\ a_1
->\end{pmatrix} = 
->\begin{pmatrix}
->\frac{3}{2}\\
->1
->\end{pmatrix}
->$$
->
->따라서
->$f(x)=\frac{3}{2} + x$  
->완벽히 맞지 않아도 최대한 근접한 식이 완성되더라.  
->
->### 3) $n$차 일반화
->$m$개의 데이터 $(x_1,y_1), \ldots, (x_m,y_m)$에 대해  
->$n$차 다항식
->$y = a_0 + a_1x + \cdots + a_n x^n$
->을 최소제곱법으로 구하기 위해서는
->
->$AX=B$
->
->$$
->
->A=
->\begin{pmatrix}
->1 & x_1 & x_1^2 & \cdots & x_1^n\\
->1 & x_2 & x_2^2 & \cdots & x_2^n\\
->\vdots & \vdots & \vdots & & \vdots \\
->1 & x_m & x_m^2 & \cdots & x_m^n
->\end{pmatrix},
->\quad
->x=
->\begin{pmatrix}
->a_0\\ a_1\\ \vdots\\ a_n
->\end{pmatrix}
->\quad
->B=
->\begin{pmatrix}
->y_1\\ y_2\\ \vdots\\ y_m
->\end{pmatrix}
->$$
->
->으로 설정하면 된다.
->
->## (3) 두 방법의 비교
->| 구분 | 보간법 | 최소제곱법 |
->| - | - | - |
->| 목표 | 데이터를 모두 포함 | 데이터 경향을 가장 잘 설명 |
->| 데이터 수 | 적을수록 좋음 | 많아도 가능       |
->| 정밀도   | 매우 높음      | 상대적으로 낮음     |
->| 신축성   | 조절이 어려움     | 조절이 자유로움     |
->
-># 2. 이차형식의 최적화 (Optimization of Quadratic Forms)
-> FIXME: 	일반 행렬의 고윳값으로 이차형식의 극값을 판정
->## (1) 이차형식 (Quadratic Form)
->가환환 $K$위의 가군 $V$에 대해 다음을 만족하는 함수
->$Q:V\to K$ 을 이차형식이라 한다.
->
->1. $Q(kv)=k^2 Q(v)$
->2. $Q(u+v+w)=Q(u+v)+Q(v+w)+Q(u,w)-Q(u)-Q(v)-Q(w)$
->3. $Q(ku+lv) = k^2Q(u)+l^2Q(v)+klQ(u+v)-klQ(u)-klQ(v)$
->
->ex 1) $ \mathbb{R}^2 $ 상의 일반적인 이차형식:  
->$
->a_1 x_1^2 + a_2 x_2^2 + 2 a_3 x_1 x_2
->\Longleftrightarrow\
->(x_1\ \ x_2)
->\begin{pmatrix}
->a_1 & a_3 \\
->a_3 & a_2
->\end{pmatrix}
->\begin{pmatrix}
->x_1 \\
->x_2
->\end{pmatrix}
->$
->
->ex 2) $ \mathbb{R}^3 $ 상의 일반적인 이차형식  
->$
->a_1 x_1^2 + a_2 x_2^2 + a_3 x_3^2 + 2 a_4 x_1 x_2 + 2 a_5 x_1 x_3 + 2 a_6 x_2 x_3  \\
->\Longleftrightarrow\
->(x_1\ \ x_2\ \ x_3)
->\begin{pmatrix}
->a_1 & a_4 & a_5 \\
->a_4 & a_2 & a_6 \\
->a_5 & a_6 & a_3
->\end{pmatrix}
->\begin{pmatrix}
->x_1 \\
->x_2 \\
->x_3
->\end{pmatrix}
->$
->
->## (2) 제약된 극값 (Constrained Extremum)
->
->### 1) 개념
->
->특정 제약 조건 아래에서 함수가 갖는 최댓값 또는 최솟값을 구하는 문제이다.
->
->정리) $n\times n$ 행렬 $A$의 고윳값을 내림차순으로  
->$\lambda_1,\dots,\lambda_n,\quad |v|=1$ 라 하면  
->$v^TAv$의 최댓값과 최솟값은  
->$\lambda_1, \lambda_n$에 대응하는 단위고유벡터에서 존재한다.
->
->### 2) 사례
->제약$x^2+y^2=1$에서  
->$z=5x^2+4xy+5y^2$의 최댓값과 최솟값을 찾는다.
->
->#### Step 1
->2차형식 식에 의해,  
->$
->z = (x\ y)
->\begin{pmatrix}
->5 & 2\\
->2 & 5
->\end{pmatrix}
->\begin{pmatrix}
->x\\ y
->\end{pmatrix}
->$
->
->#### Step 2
->행렬
->
->$$
->
->A=\begin{pmatrix}
->5 & 2\\
->2 & 5
->\end{pmatrix}
->$$
->
->의 고윳값과 고유벡터를 구한다.  
->$\lambda_1=7,\quad v_1 = (1,1)$  
->$\lambda_2=3,\quad v_2 = (-1,1)$
->
->#### Step 3
->고유벡터 정규화  
->$
->\lambda_1=\frac{1}{\sqrt2}(1,1),
->\quad
->\lambda_2=\frac{1}{\sqrt2}(-1,1)
->$  
->
->#### Step 4
->$z_{\max}=7, \quad (x,y)=\frac{1}{\sqrt2}(1,1)$
->
->$z_{\min}=3,\quad (x,y)=\frac{1}{\sqrt2}(-1,1)$
->
->이는, 타원 반경이 길어짐에 따라 원과 곂치는 영역의 최대 최소 지점을 나타낸다.  
->
-># 연습 문제
->1. 다음 물음에 답하시오.  
->   (1) 세 점 $(0,-1),(1,2),(-1,0)$을 지나는 이차함수를 구하시오.  
->   (2) 네 점 $(-1,-2),(0,-4),(1,0),(2,16)$을 지나는 삼차함수를 구하시오.  
->
->2. 최소제곱법을 이용하여 답하시오.  
->   (1) 네 점 $(0,0),(2,-1),(3,4)$에 근사한 일차함수를 구하시오.  
->   (2) 네 점 $(1,6),(2,1),(-1,5),(-2,2)$에 근사한 이차함수를 구하시오.
->
->3. 제약조건 $x^2+y^2=1$ 하에서 $4x^2+2y^2$의 최댓값과 최솟값을 구하고, 그 때의 $(x,y)$ 값을 각각 구하시오.
->
->4. 제약조건 $x^2+y^2+z^2=1$ 하에서 $x^2-3y^2+8z^2$의 최댓값과 최솟값을 구하고, 그 때의 $(x,y)$ 값을 각각 구하시오.
->
+$$
+D^2(\log\det)(X)[H,H]
+=-\operatorname{tr}(X^{-1}HX^{-1}H)
+=-\|X^{-1/2}HX^{-1/2}\|_{\mathrm F}^2
+$$
 
-## 7.6. 다항식 보간과 곡선 적합
+이다. 마지막 등식은 대각합의 순환성과 $X^{-1/2}HX^{-1/2}$의 대칭성에서 따른다. $H\ne0$이면 가운데 행렬도 비영이다. 두 양의 정부호행렬을 잇는 선분의 이차형식은 각각의 양의 이차형식의 가중합이므로 선분 전체가 양의 정부호다. 따라서 위 이계 도함수는 서로 다른 두 행렬을 잇는 선분 내부에서 음수이고, $\log\det$는 이 원뿔에서 엄격히 오목하다.
 
-서로 다른 $t_1,\ldots,t_n$에서 $p(t_i)=y_i$인 차수 $n-1$ 이하 다항식의 계수는 Vandermonde 방정식 $Vc=y$로 구한다. $\det V\ne0$이므로 유일하다. Lagrange 표현은
+## 7.5. Hessian, 볼록성 및 Newton 방법
 
-$$p(t)=\sum_i y_i\prod_{j\ne i}\frac{t-t_j}{t_i-t_j}.$$
+### 7.5.1. 국소 극값과 이계 미분
 
-보간은 모든 자료점을 정확히 통과하는 문제이며, 최소제곱 적합은 $\sum_i(y_i-p(t_i))^2$을 최소화하는 문제다. 차수 $d$의 다항식이라면 설계행렬 $X_{ij}=t_i^{j-1}$ ($j=1,\ldots,d+1$)을 구성한다. $n>d+1$이면 보통 과잉결정 문제다. 최소제곱해는 4.6절 정규방정식 또는 6.5절 일반화역행렬을 이용한다.
+$f$가 열린 집합에서 $C^2$이면 Hessian $H_f(x)$는 $\nabla f$의 야코비안이다. 혼합편미분이 교환되므로 대칭이고 Taylor 전개는
 
-**예제.** 자료 $(0,1),(1,2),(2,2)$에 직선 $a+bt$를 적합한다. $X^TX=\begin{pmatrix}3&3\\3&5\end{pmatrix}$, $X^Ty=(5,6)^T$이므로 $a=7/6$, $b=1/2$이다. 잔차는 $(-1/6,1/3,-1/6)^T$이며 $X^Tr=0$이다.
+$$f(x+h)=f(x)+\nabla f(x)^Th+\tfrac12h^TH_f(x)h+o(\|h\|^2)$$
 
-### 다항식 보간의 유일성에 대한 또 다른 증명
+이다. 이 전개는 $\phi(t)=f(x+th)$에 대한 이계 Taylor 공식에서 얻는다. 나머지항은 적분형으로 $\int_0^1(1-t)h^T[H_f(x+th)-H_f(x)]h\,dt$이며, Hessian의 연속성에 의해 $\|h\|^2$로 나눈 값이 $0$으로 간다.
 
-서로 다른 $t_1,\ldots,t_n$과 임의의 $y_1,\ldots,y_n$에 대해 차수가 **$n-1$ 이하**인 보간 다항식이 유일하다. 단순히 서로 다른 평면상의 점이라고 충분하지 않다. 동일한 $t$에서 서로 다른 $y$를 갖는 두 점은 함수로 동시에 보간할 수 없다. 더 낮은 차수 $d<n-1$의 다항식이 존재한다는 보장도 없다. 두 보간 다항식 $p,q$가 존재한다면 $p-q$의 차수는 $n-1$ 이하인데 $n$개의 서로 다른 근을 가져야 하므로 영다항식이다. Lagrange 식으로 존재성을 구성할 수 있다.
+**정리 7.4.** 내부 국소극소점 $x_*$에서는 $\nabla f(x_*)=0$ 및 $H_f(x_*)\succeq0$이 필요하다. 국소극대점에서는 $\nabla f(x_*)=0$ 및 $H_f(x_*)\preceq0$이 필요하다. 정지점에서 Hessian이 양의 정부호이면 엄격한 국소극소, 음의 정부호이면 엄격한 국소극대다. 부정치이면 임의로 가까운 곳에 더 큰 값과 더 작은 값이 모두 존재한다.
 
-**원본 사례 (3차 보간).** 네 점 $(1,3),(2,-2),(3,-5),(4,0)$에 대해 $p(t)=a_0+a_1t+a_2t^2+a_3t^3$이라 한다. 첨가행렬은
+**증명.** 국소극소점에서 모든 방향 $v$에 대해 $t\mapsto f(x_*+tv)$는 $0$에서 국소극소이므로 $\nabla f(x_*)^Tv=0$이고 $v^TH_f(x_*)v\ge0$이다. 첫 등식이 모든 $v$에 대해 성립하므로 그래디언트가 $0$이고, 둘째 부등식은 준정부호의 정의다. 극대에는 $-f$를 적용한다.
 
-$$\left[\begin{array}{rrrr|r}1&1&1&1&3\\1&2&4&8&-2\\1&3&9&27&-5\\1&4&16&64&0\end{array}\right].$$
+정지점에서 $H_f(x_*)\succ0$이면 $c=\lambda_{\min}(H_f(x_*))>0$에 대해 이차항은 $c\|h\|^2/2$ 이상이다. 충분히 작은 $h$에서 나머지항의 절댓값은 $c\|h\|^2/4$ 이하이므로 $h\ne0$에서 $f(x_*+h)>f(x_*)$이다. 음의 정부호는 $-f$로 얻는다. 부정치이면 $v_+^TH_fv_+>0$, $v_-^TH_fv_-<0$인 방향을 택한다. $h=tv_+$와 $h=tv_-$를 각각 대입하면 충분히 작은 $t\ne0$에서 함수값의 차이가 서로 반대 부호다. $\square$
 
-첫 행을 이후 세 행에서 빼면 첫 열이 소거된다. 남은 행은 $(0,1,3,7,-5)$, $(0,2,8,26,-8)$, $(0,3,15,63,-3)$이다. 두 번째 행의 2배와 3배를 각각 세 번째와 네 번째에서 빼면 $(0,0,2,12,2)$, $(0,0,6,42,12)$이다. 네 번째에서 세 번째의 3배를 빼면 $(0,0,0,6,6)$이다. 후진대입으로 $a_3=1$, $a_2=-5$, $a_1=3$, $a_0=4$이다. 따라서
+특이한 Hessian만으로는 결과를 결정하기 어렵다. $x^4,-x^4,x^3$은 원점에서 도함수와 이계 도함수가 모두 $0$이며 각각 엄격한 극소, 엄격한 극대, 극값이 없는 정지점을 준다. 또한 $\det H>0$만으로는 양의 정부호를 판단할 수 없다. $-I_2$와 $\operatorname{diag}(1,-1,-1)$의 행렬식은 둘 다 $1$이다. 반면 $H=\begin{pmatrix}2&1\\1&3\end{pmatrix}$는 선도 주행렬식 $2,5$가 양수여서 06의 Sylvester 판정에 의해 양의 정부호다.
 
-$$p(t)=4+3t-5t^2+t^3.$$
+### 7.5.2. 볼록성과 전역 최적성
 
-네 점에 직접 대입하여 각각 3, -2, -5, 0임을 확인할 수 있다.
+**정의 7.3.** 볼록집합 $D$의 임의의 $x,y$와 $0\le t\le1$에 대해
 
-**원본 사례 (직선의 최소제곱).** 네 점 $(0,1),(1,3),(2,4),(3,4)$에 대한 $a_0+a_1t$의 설계행렬은 $X=\begin{pmatrix}1&0\\1&1\\1&2\\1&3\end{pmatrix}$, $y=(1,3,4,4)^T$이다. $X^TX=\begin{pmatrix}4&6\\6&14\end{pmatrix}$, $X^Ty=(12,23)^T$이고 $(X^TX)^{-1}=\frac1{10}\begin{pmatrix}7&-3\\-3&2\end{pmatrix}$이다. 곱하면 $\hat a=(3/2,1)^T$이므로 $\hat p(t)=3/2+t$이다. 잔차는 $(-1/2,1/2,1/2,-1/2)^T$이고 합이 0이며 설명변수와의 내적 역시 $0+1/2+1-3/2=0$이다. RSS는 1이다.
+$$f((1-t)x+ty)\le(1-t)f(x)+tf(y)$$
 
-일반 차수 $d$에 대해 설계행렬은
+이면 $f$를 볼록함수라 한다. $x\ne y$, $0<t<1$에서 항상 엄격하면 엄격볼록이다.
 
-$$X=\begin{pmatrix}1&t_1&\cdots&t_1^d\\1&t_2&\cdots&t_2^d\\\vdots&\vdots&&\vdots\\1&t_n&\cdots&t_n^d\end{pmatrix},\quad a=(a_0,\ldots,a_d)^T.$$
+**정리 7.5.** 열린 볼록집합 $D$에서 미분 가능한 함수가 볼록일 필요충분조건은 모든 $x,y\in D$에 대해
 
-서로 다른 $t_i$가 $d+1$개 이상이면 열이 독립이다. $Xa=0$이면 차수 $d$ 이하 다항식이 $d+1$개 이상의 근을 가지므로 영이고 $a=0$이기 때문이다. 따라서 이 조건에서는 최소제곱 계수가 유일하다.
+$$f(y)\ge f(x)+\nabla f(x)^T(y-x)$$
+
+인 것이다. $f\in C^2$이면 이는 $D$ 전체에서 $H_f(x)\succeq0$인 것과 동치다.
+
+**증명.** 볼록성에서 $[f(x+t(y-x))-f(x)]/t\le f(y)-f(x)$이고 $t\downarrow0$을 취하면 접평면 부등식을 얻는다. 역으로 $z=(1-t)x+ty$에서 접평면 부등식을 $x$와 $y$에 적용해 각각 $1-t,t$를 곱한 뒤 합한다. $(1-t)(x-z)+t(y-z)=0$이므로 그래디언트 항이 소거되어 볼록성이 나온다.
+
+이제 $H_f\succeq0$이면 $\phi(t)=f(x+t(y-x))$의 이계 도함수가 음이 아니므로 $\phi'(t)\ge\phi'(0)$이다. 적분하면 $\phi(1)-\phi(0)\ge\phi'(0)$이므로 접평면 부등식이 성립한다. 역으로 볼록이면 $x\pm tv$가 정의역에 들어가는 작은 $t$에 대해 $f(x+tv)+f(x-tv)-2f(x)\ge0$이다. $t^2$로 나누고 Taylor 전개의 극한을 취하면 $v^TH_f(x)v\ge0$이다. $\square$
+
+볼록함수에서 정지점은 접평면 부등식에 의해 전역 최소점이다. 엄격볼록이면 서로 다른 두 최소점의 중점에서 더 작은 값이 생기므로 최소점은 최대 하나다. $D$ 전체에서 Hessian이 양의 정부호이면 모든 비상수 선분 방향에서 이계 도함수가 양수이므로 엄격볼록이다. 예를 들어 $x^4$는 원점의 Hessian이 $0$이어도 도함수 $4x^3$가 엄격히 증가하므로 엄격볼록이다.
+
+**최소제곱에 적용.** $A\in\mathbb R^{n\times p}$, $y\in\mathbb R^n$에 대해
+
+$$
+L(\beta)=\|y-A\beta\|^2
+=y^Ty-2\beta^TA^Ty+\beta^TA^TA\beta.
+$$
+
+교차항 두 개는 서로 전치인 스칼라이므로 같다. $A^TA$가 대칭이어서
+
+$$\nabla L(\beta)=2A^T(A\beta-y),\qquad H_L=2A^TA\succeq0.$$
+
+따라서 정규방정식의 해가 전역 최소점이다. 해의 존재와 적합값의 유일성은 04 정리 4.11을 참조한다. 최대 열계수이면 Hessian이 양의 정부호여서 계수도 유일하다. $h\in\ker A$이면 $A(\beta+h)=A\beta$이므로 목적함수는 그 방향에서 일정하다.
+
+출력이 여러 열일 때도 $A\in\mathbb R^{n\times p}$, $Y\in\mathbb R^{n\times k}$, $B\in\mathbb R^{p\times k}$이면
+
+$$\|AB-Y\|_{\mathrm F}^2=\sum_{j=1}^k\|Ab_j-y_j\|^2,\qquad
+\nabla_B\|AB-Y\|_{\mathrm F}^2=2A^T(AB-Y).$$
+
+각 열의 최소제곱문제를 따로 풀 수 있으므로 $A^TAB=A^TY$는 항상 가해다. 06 §6.5에 의해 $A^+Y$는 각 열의 최소노름해를 모은 행렬이고, 따라서 Frobenius 노름이 가장 작은 유일한 해다.
+
+### 7.5.3. 방정식과 최적화의 Newton 단계
+
+$g:\mathbb R^n\to\mathbb R^n$에서 방정식 $g(x)=0$을 푼다고 하자. $x_k$에서 현재의 $g(x_k)$를 없애기 위해 선형 근사 $g(x_k)+J_g(x_k)h_k=0$을 사용한다. 따라서
+
+$$J_g(x_k)h_k=-g(x_k),\qquad x_{k+1}=x_k+h_k.$$
+
+야코비안이 가역이면 이 선형계의 해가 유일하다. 구현에서는 이 선형계를 직접 푼다.
+
+- **스칼라 예제.** $g(x)=x^2-2$, $x_0=1$이면 $x_{k+1}=(x_k+2/x_k)/2$이다. $x_1=3/2$, $x_2=17/12$이고, 이후 수렴은 06 §6.2.1의 양수 제곱근 반복에서 보였다.
+- **벡터 예제.** $g(x,y)=(x^2+y-2,x+y^2-2)^T$이면 $J_g=\begin{pmatrix}2x&1\\1&2y\end{pmatrix}$이다. $(1,1)$은 해다. $(2,2)$에서는 $g=(4,4)^T$이고 두 행의 합이 각각 $5$이므로 $h=(-4/5,-4/5)^T$가 선형계의 해다. 다음 점은 $(6/5,6/5)$이다. $4xy-1=0$인 점에서는 이 야코비안이 특이하다.
+
+최적화에서는 $g=\nabla f$로 두므로 $H_f(x_k)h_k=-\nabla f(x_k)$이다. $H_f\succ0$이고 $\nabla f\ne0$이면
+
+$$\nabla f^Th_k=-\nabla f^T H_f^{-1}\nabla f<0.$$
+
+따라서 $t\downarrow0$에서 $f(x_k+th_k)=f(x_k)+t\nabla f^Th_k+o(t)$이므로 충분히 작은 양의 보폭은 함수값을 줄인다. $t=1$에서 감소하거나 임의의 초기점에서 수렴한다는 결론은 여기서 나오지 않는다. 감쇠 Newton에서는 $x_{k+1}=x_k+t_kh_k$로 쓰고, 예를 들어 $t=1,1/2,1/4,\ldots$ 중 $f(x_k+th_k)\le f(x_k)+ct\nabla f^Th_k$ ($0<c<1$)를 만족하는 첫 값을 택할 수 있다. 하강 방향에서는 위 1차 전개로 충분히 작은 $t$에서 이 검사가 통과한다.
+
+**심화 (국소 이차수렴).** $g(x_*)=0$이고 $J_g(x_*)$가 가역이며, 그 근방에서 $J_g$가 Lipschitz 연속이라고 하자. $e_k=x_k-x_*$로 두면 선분 적분과 Newton 식에서
+
+$$
+e_{k+1}
+=J_g(x_k)^{-1}\int_0^1\big[J_g(x_k)-J_g(x_*+te_k)\big]e_k\,dt.
+$$
+
+가역성과 연속성에 의해 작은 닫힌 공에서 역의 노름을 $M$으로 제한할 수 있다. Lipschitz 상수를 $L$로 두면 대괄호의 노름은 $L(1-t)\|e_k\|$ 이하이므로 $\|e_{k+1}\|\le (ML/2)\|e_k\|^2$이다. 초기 오차를 공의 반경보다 작게 하고 $(ML/2)\|e_0\|\le1/2$로 잡으면 모든 반복이 공 안에 남으며 이차수렴 상계가 유지된다.
+
+## 7.6. 다항식 보간과 최소제곱 적합
+
+### 7.6.1. 보간의 존재와 유일성
+
+**정리 7.6.** 서로 다른 실수 $t_1,\ldots,t_n$과 임의의 $y_1,\ldots,y_n$에 대해 $p(t_i)=y_i$를 만족하는 차수 $n-1$ 이하의 다항식은 유일하다.
+
+**증명.** 각 $i$에 대해
+
+$$\ell_i(t)=\prod_{j\ne i}\frac{t-t_j}{t_i-t_j}$$
+
+로 두면 $t_i$에서 모든 인수가 $1$이고 $t_j$ ($j\ne i$)에서는 분자의 한 인수가 $0$이다. 따라서 $p(t)=\sum_i y_i\ell_i(t)$는 조건을 만족한다. 두 해의 차는 차수 $n-1$ 이하에 서로 다른 근이 $n$개이므로 영다항식이다. 대안으로 $V_{ij}=t_i^{j-1}$의 Vandermonde 행렬을 구성하면 $Vc=y$이며, 03의 공식 $\det V=\prod_{i<j}(t_j-t_i)\ne0$으로 존재와 유일성을 얻는다. $\square$
+
+차수 상한이 $n-1$이라는 조건이다. 예를 들어 $(0,0),(1,1),(2,4)$에서 차수 $1$ 이하의 해는 없고, 차수 $2$인 해는 $t^2$이다. 같은 입력값에 서로 다른 출력값이 주어지면 함수로 동시에 보간할 수 없다. 같은 점의 반복은 동일한 방정식을 다시 부과하므로 독립 조건을 늘리지 않는다.
+
+**예제 7.3 (원문의 네 점 보간).** $(1,3),(2,-2),(3,-5),(4,0)$에서 $p(t)=a_0+a_1t+a_2t^2+a_3t^3$라 하자. 첨가행렬을 행 소거하면
+
+$$
+\left[\begin{array}{rrrr|r}1&1&1&1&3\\1&2&4&8&-2\\1&3&9&27&-5\\1&4&16&64&0\end{array}\right]
+\longrightarrow
+\left[\begin{array}{rrrr|r}1&1&1&1&3\\0&1&3&7&-5\\0&2&8&26&-8\\0&3&15&63&-3\end{array}\right]
+\longrightarrow
+\left[\begin{array}{rrrr|r}1&1&1&1&3\\0&1&3&7&-5\\0&0&2&12&2\\0&0&0&6&6\end{array}\right].
+$$
+
+첫 화살표에서는 첫 행을 아래 세 행에서 뺐다. 둘째 화살표에서는 둘째 행의 $2,3$배를 각각 셋째·넷째 행에서 빼고, 갱신한 셋째 행의 $3$배를 넷째 행에서 뺐다. 아래에서부터 풀면 $a_3=1$, $2a_2+12=2$에서 $a_2=-5$, $a_1-15+7=-5$에서 $a_1=3$, 마지막으로 $a_0=4$다. 따라서 $p(t)=4+3t-5t^2+t^3$이고, 대입하면 $(p(1),p(2),p(3),p(4))=(3,-2,-5,0)$이다.
+
+### 7.6.2. 과잉결정 다항식 적합
+
+$m$개 자료에 차수 $d$ 이하의 다항식을 적합할 때
+
+$$
+X_{ij}=t_i^{j-1}\ (1\le i\le m,\ 1\le j\le d+1),\qquad
+a=(a_0,\ldots,a_d)^T,\qquad (Xa)_i=p(t_i)
+$$
+
+이다. 구할 값은 $\min_a\|Xa-y\|^2$이다. 서로 다른 입력값이 $d+1$개 이상이면 $Xa=0$인 다항식은 차수보다 많은 근을 갖는다. 따라서 $a=0$이고 열은 독립이다. 역으로 서로 다른 입력값의 수가 $s\le d$이면 그 입력값들을 근으로 하는 $s$차의 비영 다항식이 있으므로 $X$의 핵이 비자명하다. 따라서 독립 열의 조건은 **서로 다른 입력값이 적어도 $d+1$개**라는 것이다. 04의 정규방정식과 06의 QR·SVD를 이용해 계수를 계산한다.
+
+**예제 7.4 (원문의 네 점 직선 적합).** $(0,1),(1,3),(2,4),(3,4)$에서
+
+$$
+X=\begin{pmatrix}1&0\\1&1\\1&2\\1&3\end{pmatrix},\quad
+y=(1,3,4,4)^T,\quad
+X^TX=\begin{pmatrix}4&6\\6&14\end{pmatrix},\quad X^Ty=(12,23)^T.
+$$
+
+정규방정식의 계수행렬식은 $56-36=20$이므로
+
+$$(X^TX)^{-1}=\tfrac1{10}\begin{pmatrix}7&-3\\-3&2\end{pmatrix},\qquad
+\hat a=\tfrac1{10}(84-69,-36+46)^T=(3/2,1)^T.$$
+
+따라서 $\hat p(t)=3/2+t$이다. 잔차는 $(-1/2,1/2,1/2,-1/2)^T$이고 그 합과 $t_i$로 가중한 합이 각각 $0$이므로 $X^Tr=0$이다. 잔차제곱합은 $1$이다.
+
+**예제 7.5 (세 점 직선 적합).** $(0,1),(1,2),(2,2)$에서 $X^TX=\begin{pmatrix}3&3\\3&5\end{pmatrix}$, $X^Ty=(5,6)^T$이다. 둘째 식에서 첫째 식을 빼면 $2a_1=1$이고 첫째 식에 대입하면 $a_0=7/6$이다. 잔차는 $(-1/6,1/3,-1/6)^T$이고 $X^Tr=0$, 잔차제곱합은 $1/6$이다.
 
 | 항목 | 보간 | 최소제곱 적합 |
 |---|---|---|
-| 목적 | 모든 데이터점을 정확히 통과 | 제곱오차를 최소화 |
-| 해의 조건 | 서로 다른 입력에서 차수 $n-1$ 이하이면 유일 | 최소제곱해가 항상 존재하며 최대계수에서 유일 |
-| 오차 | 학습 자료에서 0 | 자료에 따라 양수일 수 있음 |
-| 일반화 | 과도한 차수에서는 진동 및 과적합 가능 | 차수와 정규화 선택으로 편향-분산을 조절 |
+| 요구 조건 | 각 자료점에서 $p(t_i)=y_i$ | 자료점에서의 잔차제곱합 최소화 |
+| 해 | 서로 다른 $n$개 입력에서 차수 $n-1$ 이하이면 유일 | 항상 존재하며 설계행렬의 열이 독립이면 계수가 유일 |
+| 자료점 오차 | $0$ | 보간 가능한 경우 $0$, 그 밖에는 양수 |
 
-보간의 학습오차가 0이라고 예측 정밀도가 항상 높다는 뜻은 아니다. Vandermonde 행렬은 차수가 커지거나 입력 간격이 좁으면 수치적으로 불안정할 수 있어 입력 스케일 조절, 직교다항식, QR·SVD를 사용하는 이유가 있다.
+입력값이 서로 가까우면 Vandermonde 행렬의 행들이 거의 같아질 수 있다. 가까운 두 행의 차가 작은 것은 $e_i-e_j$를 왼쪽에 곱해 확인할 수 있고, 이는 작은 특잇값이 생기는 한 원인이다. 입력을 중심화·스케일링하거나 다항식 기저를 바꾸면 같은 차수의 다항식 공간을 다른 좌표로 표현한다. 수치계산에서는 06의 QR·SVD를 사용할 수 있다. 자료점에서의 작은 오차와 새 입력에서의 예측오차는 각각 따로 평가한다.
 
-## 7.7. 제약된 이차형식과 이차최적화
+## 7.7. 이차형식과 제약 이차최적화
 
-$x^TAx=x^T(A+A^T)x/2$이므로 실수 이차형식에서는 대칭부분만 작용한다. $A=A^T$일 때 단위구 제약 $x^Tx=1$ 아래 $x^TAx$의 최대와 최소는 각각 최대·최소 고윳값이다 (Rayleigh 몫). Lagrange 함수 $L=x^TAx-\lambda(x^Tx-1)$의 정지 조건은 $Ax=\lambda x$이며, 고유벡터에서 목적함수값은 $\lambda$이다.
+### 7.7.1. 이차형식의 표현과 편극
 
-$f(x)=\frac12x^TAx-b^Tx+c$에서 $A\succ0$이면 유일한 최소점은 $A^{-1}b$이다. 완전제곱으로 $f(x)=f(A^{-1}b)+\frac12(x-A^{-1}b)^TA(x-A^{-1}b)$임을 확인한다. $A\succeq0$이고 $b\in\text{im}A$이면 모든 $Ax=b$가 최소점이다. $b\notin\text{im}A$이면 $\ker A$ 방향 중 $b$와 내적이 영이 아닌 방향이 존재하여 아래로 유계가 아니다. 부정치이면 음의 이차형식 방향으로 역시 아래로 유계가 아니다.
+실수 벡터공간의 이차형식은 대칭 쌍선형형식 $B$에 대해 $q(x)=B(x,x)$로 표현되는 함수다. 쌍선형성을 적용하면
 
-### 이차형식의 정의와 표현
+$$
+\begin{aligned}
+q(ax)&=a^2q(x),\\
+q(au+bv)&=a^2q(u)+b^2q(v)+2ab B(u,v),\\
+B(u,v)&=\tfrac12[q(u+v)-q(u)-q(v)].
+\end{aligned}
+$$
 
-실수 벡터공간의 이차형식 (quadratic form)은 어떤 대칭 쌍선형형식 $B$에 대해 $Q(x)=B(x,x)$로 표현되는 함수다. $Q(ax)=a^2Q(x)$이며 편극 항등식 $B(u,v)=\tfrac12[Q(u+v)-Q(u)-Q(v)]$으로 $B$를 복원한다. 이로부터
+마지막 식은 $q(u+v)$에서 두 교차항이 대칭성으로 같은 값이라는 데서 나온다. 세 벡터에도 같은 전개를 적용하면
 
-$$Q(au+bv)=a^2Q(u)+b^2Q(v)+ab[Q(u+v)-Q(u)-Q(v)]$$
+$$
+q(u+v+w)=q(u+v)+q(v+w)+q(u+w)-q(u)-q(v)-q(w).
+$$
 
-및 $Q(u+v+w)=Q(u+v)+Q(v+w)+Q(u+w)-Q(u)-Q(v)-Q(w)$를 얻는다. 일반 환에서는 2로 나눌 수 있는지 등 가정에 따라 이차형식의 정의와 편극을 구별해야 하므로 여기서는 실수에 집중한다.
+실제로 오른쪽을 전개하면 $q(u),q(v),q(w)$가 각각 한 번씩 남고, 교차항 $2B(u,v),2B(v,w),2B(u,w)$도 한 번씩 남는다.
 
-$\mathbb R^2$에서는 $Q(x)=a_1x_1^2+a_2x_2^2+2a_3x_1x_2$를 $A=\begin{pmatrix}a_1&a_3\\a_3&a_2\end{pmatrix}$로 표현한다. $\mathbb R^3$에서는
+$\mathbb R^n$에서 $S_{ij}=B(e_i,e_j)$로 정의하면 $S=S^T$이고 $q(x)=x^TSx$이다. 편극으로 $q$에서 $B$를 복원할 수 있으므로 이 대칭행렬은 유일하다. 예를 들어
 
-$$Q(x)=a_1x_1^2+a_2x_2^2+a_3x_3^2+2a_4x_1x_2+2a_5x_1x_3+2a_6x_2x_3=x^T\begin{pmatrix}a_1&a_4&a_5\\a_4&a_2&a_6\\a_5&a_6&a_3\end{pmatrix}x.$$
+$$
+a_1x_1^2+a_2x_2^2+2a_3x_1x_2
+=x^T\begin{pmatrix}a_1&a_3\\a_3&a_2\end{pmatrix}x
+$$
 
-교차항의 계수를 두 위치에 반씩 분배하므로 행렬이 유일하게 대칭형으로 정해진다. 일반 행렬에서는 반대칭부분이 이차형식에 기여하지 않으므로 대칭부분만으로 충분하다.
+이고, 3변수에서는
 
-### 제약된 극값의 실제 계산과 기하학
+$$
+a_1x_1^2+a_2x_2^2+a_3x_3^2+2a_4x_1x_2+2a_5x_1x_3+2a_6x_2x_3
+=x^T\begin{pmatrix}a_1&a_4&a_5\\a_4&a_2&a_6\\a_5&a_6&a_3\end{pmatrix}x.
+$$
 
-원본 사례 $x^2+y^2=1$에서 $z=5x^2+4xy+5y^2$를 최대화 및 최소화하자. $A=\begin{pmatrix}5&2\\2&5\end{pmatrix}$이고 특성방정식은 $(5-\lambda)^2-4=0$이다. 고윳값은 7, 3이다. 단위 고유벡터 $q_1=(1,1)^T/\sqrt2$, $q_2=(-1,1)^T/\sqrt2$를 선택한다. $w=Q^T(x,y)^T$로 좌표를 바꾸면 $w_1^2+w_2^2=1$이고 $z=7w_1^2+3w_2^2$이다. 이는 7과 3의 가중평균이므로 최대값은 7, 최소값은 3이다. 최대점은 $\pm q_1$, 최소점은 $\pm q_2$이다. 원본과 달리 부호가 반대인 두 점도 포함해야 한다.
+임의의 실수 정사각행렬 $A$에서는 스칼라 $x^TAx$를 전치해 $x^TA^Tx$와 같음을 얻으므로 $S=(A+A^T)/2$만이 이차형식에 기여한다. 예를 들어 $A=\begin{pmatrix}0&2\\0&0\end{pmatrix}$의 고윳값은 모두 $0$이지만 $q(x)=2x_1x_2$의 단위원 위 극값은 $1,-1$이다. 그 값들은 대칭부분 $S=\begin{pmatrix}0&1\\1&0\end{pmatrix}$의 고윳값이다.
 
-일반적으로 최대 고윳값이 중복되면 최대점은 최대 고유공간의 모든 단위벡터이고, 최소값도 동일한 논리다. 등위곡선 $x^TAx=c$에서 $A\succ0$, $c>0$이면 고유벡터가 타원의 주축 방향이며 반축 길이는 $\sqrt{c/\lambda_i}$이다. 단위구 제약 아래 목적함수의 최대 고윳값 방향이 고정된 등위곡선에서 가장 짧은 반축과 대응한다는 점을 구별한다.
+### 7.7.2. 단위구 제약과 일반화 고윳값
 
----
+$S=S^T$에서 $x^Tx=1$이라 하자. 05의 스펙트럼 정리에 의해 $S=Q\Lambda Q^T$이고 $w=Q^Tx$도 단위벡터다. 따라서
 
-## 연습문제
+$$x^TSx=\sum_i\lambda_i w_i^2,\qquad \sum_i w_i^2=1.$$
 
-1. 일반 행렬 $X$에 대해 $d(X^{-1})$와 $d\log\det X$의 정의역 및 유도 과정을 설명하라.
-2. $d\text{vec}(X^TX)$의 Jacobian을 구하고 각 행렬의 크기를 검증하라.
+이 가중평균의 최대와 최소는 최대·최소 고윳값이다. 최대를 달성하려면 최대 고윳값보다 작은 고윳값에 해당하는 좌표가 모두 $0$이어야 한다. 따라서 최대점은 최대 고유공간의 모든 단위벡터다. 최소점도 같은 방식으로 판정한다.
 
-### 기존 연습문제 1
+라그랑주 조건도 같은 고유방정식을 준다. 단위구 위에서 가능한 접선 방향은 $v$ 중 $x^Tv=0$인 방향들이다. 실제로 $\gamma(t)=(x+tv)/\|x+tv\|$는 구 위에 있고 $\gamma'(0)=v$이다. 제약 극값에서는 $2v^TSx=0$이 모든 접선 방향에서 성립하므로 $Sx\in\operatorname{span}(x)$이다. 즉, 어떤 $\lambda$에 대해 $Sx=\lambda x$이고 이 식에 $x^T$를 곱하면 목적함수값이 $\lambda$이다. 이는 $\mathcal L=x^TSx-\lambda(x^Tx-1)$의 정지조건과 일치한다. 후보 중 전역 최댓값·최솟값의 판정은 위 가중평균으로 얻는다.
 
-1. 다음 물음에 답하라.  
-   (1) 세 점 $(0,-1),(1,2),(-1,0)$을 지나는 이차함수를 구하라.  
-   (2) 네 점 $(-1,-2),(0,-4),(1,0),(2,16)$을 지나는 삼차함수를 구하라.  
+**예제 7.6 (원문의 제약 극값).** $x^2+y^2=1$에서 $5x^2+4xy+5y^2$를 최적화한다. $S=\begin{pmatrix}5&2\\2&5\end{pmatrix}$의 고유방정식은 $(5-\lambda)^2-4=0$이므로 고윳값은 $7,3$이다. 각각 $(1,1)^T/\sqrt2$, $(-1,1)^T/\sqrt2$가 단위 고유벡터다. 따라서 최대값은 $7$, 최대점은 $\pm(1,1)^T/\sqrt2$이고, 최소값은 $3$, 최소점은 $\pm(-1,1)^T/\sqrt2$이다. 예를 들어 최대점에서는 $xy=1/2$이므로 $5+4(1/2)=7$이다.
 
-2. 최소제곱법을 이용하여 답하라.  
-   (1) 세 점 $(0,0),(2,-1),(3,4)$에 근사한 일차함수를 구하라.  
-   (2) 네 점 $(1,6),(2,1),(-1,5),(-2,2)$에 근사한 이차함수를 구하라.
+양의 정부호 $S$의 등위면 $x^TSx=c>0$은 $Q$ 좌표에서 $\sum_i w_i^2/(c/\lambda_i)=1$이다. 따라서 $i$번째 반축 길이는 $\sqrt{c/\lambda_i}$이고, 큰 고윳값 방향은 더 짧은 반축에 대응한다. 제약이 $x^TBx=1$, $B\succ0$이면 $z=B^{1/2}x$로 바꾸어 $\|z\|=1$에서 $z^TB^{-1/2}SB^{-1/2}z$를 최적화한다. 이 행렬의 극단 고윳값과 고유공간이 극값과 극값점을 주며, 원래 좌표에서는 $Sx=\lambda Bx$이다. 05 §5.7의 동시 합동대각화와 06 §6.6의 일반화 Rayleigh 몫이 이 치환의 근거다.
 
-3. 제약조건 $x^2+y^2=1$ 하에서 $4x^2+2y^2$의 최댓값과 최솟값을 구하고, 그 때의 $(x,y)$ 값을 각각 구하라.
+### 7.7.3. 무제약 이차함수의 최소점
 
-4. 제약조건 $x^2+y^2+z^2=1$ 하에서 $x^2-3y^2+8z^2$의 최댓값과 최솟값을 구하고, 그 때의 $(x,y,z)$ 값을 각각 구하라.
+**정리 7.7.** $S=S^T$에 대해 $f(x)=\tfrac12x^TSx-b^Tx+c$라 하자.
 
-## 원본 내용 대응
+- $S\succeq0$이고 $b\in\operatorname{im}S$이면 최소점의 집합은 $\{x:Sx=b\}$이다. 특히 $S\succ0$이면 유일한 최소점은 $S^{-1}b$이다.
+- $S\succeq0$이고 $b\notin\operatorname{im}S$이거나, $S$가 음의 고윳값을 가지면 $f$는 아래로 유계가 아니다.
 
-- 본 장의 통합 범위: 기존 노트 01의 행렬함수 미분·Jacobian·Hessian·Newton·vec/vech·역행렬/행렬식 미분, 07의 보간·최소제곱·이차형식 및 최적화. 반복된 정의는 하나로 정리하고 가정·계산·증명·반례·기존 연습문제는 주제에 맞게 재배치하였다.
+**증명.** $Sx_0=b$이면 $x=x_0+h$를 대입해 교차항 $h^TSx_0-b^Th$를 소거할 수 있다. 따라서
+
+$$f(x_0+h)=f(x_0)+\tfrac12h^TSh.$$
+
+$S\succeq0$이면 이 값이 최소가 될 조건은 $S^{1/2}h=0$, 즉 $Sh=0$이다. 따라서 모든 최소점은 $Sx=b$를 만족한다. $b\notin\operatorname{im}S=(\ker S)^\perp$이면 $b^Tv>0$인 $v\in\ker S$를 택할 수 있고, $f(tv)=c-tb^Tv\to-\infty$이다. 음의 고윳값의 고유벡터 $v$가 있으면 $f(tv)=\tfrac12t^2v^TSv-tb^Tv+c$에서 음의 이차항이 지배하므로 역시 $-\infty$로 간다. $\square$
+
+### 7.7.4. 선형 등식제약과 KKT 선형계
+
+**정리 7.8.** $S=S^T$, $C\in\mathbb R^{m\times n}$가 최대 행계수이고 $Cx=d$라 하자. $f(x)=\tfrac12x^TSx-b^Tx+c$를 최소화할 때, 모든 $h\in\ker C$에서 $h^TSh\ge0$이면 최소점의 필요충분조건은 어떤 $\lambda\in\mathbb R^m$에 대해
+
+$$
+\begin{pmatrix}S&C^T\\C&0\end{pmatrix}
+\begin{pmatrix}x\\\lambda\end{pmatrix}
+=\begin{pmatrix}b\\d\end{pmatrix}
+$$
+
+가 성립하는 것이다. $h\in\ker C\setminus\{0\}$에서 $h^TSh>0$이면 위 계수행렬이 가역이므로 해가 존재하고 최소점이 유일하다.
+
+**증명.** 가능점 $x$에서 모든 $h\in\ker C$에 대해 직선 $x+th$ 전체가 제약을 만족한다. 최소점이라면 이 직선에서 $t=0$의 도함수가 $0$이므로 $(Sx-b)^Th=0$이다. 따라서 $Sx-b\in(\ker C)^\perp=\operatorname{im}C^T$이고, $Sx-b=-C^T\lambda$로 쓸 수 있다. 이 식과 $Cx=d$를 합치면 위 선형계다.
+
+역으로 그 선형계의 해 $x$에 대해 다른 가능점은 $x+h$, $h\in\ker C$로 표현된다. 정확한 이차 전개를 사용하면
+
+$$f(x+h)-f(x)=(Sx-b)^Th+\tfrac12h^TSh
+=-\lambda^TCh+\tfrac12h^TSh=\tfrac12h^TSh\ge0.$$
+
+따라서 $x$가 최소점이다. 마지막으로 계수행렬의 핵에 $(u,v)$가 있으면 $Cu=0$이고 $Su+C^Tv=0$이다. 두 번째 식의 왼쪽에서 $u^T$를 곱하면 $u^TSu=0$이다. $\ker C$에서의 양의 정부호성으로 $u=0$이고, $C^T$가 단사이므로 $C^Tv=0$에서 $v=0$이다. 계수행렬은 정사각이므로 가역이다. $\square$
+
+가능점 $x_0$와 $\ker C$의 정규직교기저를 열로 갖는 $Z$를 택하면, 모든 가능점은 $x=x_0+Zz$다. $f(x_0+Zz)$의 Hessian은 $Z^TSZ$이고 정지조건은
+
+$$Z^TSZz=Z^T(b-Sx_0).$$
+
+이는 제약을 만족하는 방향의 곡률을 직접 검사하는 식이다. $Z$가 빈 행렬이면 가능점은 $x_0$ 하나다. $Z^TSZ$가 특이하거나 부정치일 때의 존재 여부는 이 축소 이차함수에 정리 7.7을 적용해 결정할 수 있다.
+
+**예제 7.7.** $x_1+x_2=1$에서 $f(x)=\tfrac12(x_1^2+4x_2^2)$를 최소화한다. KKT 식은 $x_1+\lambda=0$, $4x_2+\lambda=0$, $x_1+x_2=1$이다. 처음 두 식에서 $x_1=4x_2$이므로 $x=(4/5,1/5)^T$, $\lambda=-4/5$다. $\ker C$의 벡터는 $(s,-s)^T$이고 목적함수의 증가는 $5s^2/2$이므로 유일한 최소점이다. 원래 값을 대입하면 최소값은 $2/5$이다.
+
+## 연습문제와 풀이
+
+### 문제 1. 역행렬과 로그행렬식
+
+$d(X^{-1})$와 $d\log\det X$의 정의역과 공식을 구하고 $X(t)=\operatorname{diag}(2+t,3)$에서 $t=0$일 때 검산하라.
+
+**풀이.** 역행렬의 미분은 가역행렬에서 $d(X^{-1})=-X^{-1}(dX)X^{-1}$이다. 실수 로그행렬식은 $\det X>0$인 곳에서 $d\log\det X=\operatorname{tr}(X^{-1}dX)$이다. $X'(0)=\operatorname{diag}(1,0)$이므로 첫 공식은 $\operatorname{diag}(-1/4,0)$을, 둘째 공식은 $1/2$를 준다. 각각 $\operatorname{diag}((2+t)^{-1},1/3)$과 $\log(3(2+t))$를 직접 미분해도 같다.
+
+### 문제 2. Gram 함수의 야코비안
+
+$Y=X^TX$에서 열 우선 야코비안을 구하고 각 인수의 크기를 확인하라.
+
+**풀이.** $X,H:m\times n$에서 $DY(X)[H]=H^TX+X^TH$이다. 따라서
+
+$$
+\operatorname{vec}(DY(X)[H])
+=\big[(X^T\otimes I_n)K_{m,n}+I_n\otimes X^T\big]\operatorname{vec}H.
+$$
+
+$X^T$가 $n\times m$이므로 두 Kronecker 행렬은 각각 $n^2\times mn$이고, $K_{m,n}$은 $mn\times mn$이다. 따라서 전체 야코비안은 $n^2\times mn$이다.
+
+### 문제 3. 원문의 보간 문제
+
+1. $(0,-1),(1,2),(-1,0)$을 지나는 이차다항식을 구하라.
+2. $(-1,-2),(0,-4),(1,0),(2,16)$을 지나는 삼차다항식을 구하라.
+
+**풀이.** 첫째 문제에서 $p(t)=a+bt+ct^2$라 하면 $a=-1$, $b+c=3$, $-b+c=1$이다. 두 식을 더해 $c=2$, 대입해 $b=1$이다. 따라서 $p(t)=2t^2+t-1$이다. 둘째 문제에서 $p(t)=a+bt+ct^2+dt^3$라 두면 $a=-4$이고 $t=\pm1$의 조건은 $b+c+d=4$, $-b+c-d=2$이다. 따라서 $c=3$, $b+d=1$이다. $t=2$에서는 $-4+2b+12+8d=16$이므로 $b+4d=4$이다. 이를 빼면 $d=1,b=0$이므로 $p(t)=t^3+3t^2-4$이다.
+
+### 문제 4. 원문의 최소제곱 적합
+
+1. $(0,0),(2,-1),(3,4)$에 직선을 적합하라.
+2. $(1,6),(2,1),(-1,5),(-2,2)$에 이차다항식을 적합하라.
+
+**풀이.** 첫째 문제의 정규방정식은
+
+$$\begin{pmatrix}3&5\\5&13\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}3\\10\end{pmatrix}.$$
+
+첫 식의 $5$배를 둘째 식의 $3$배에서 빼면 $14b=15$이고 $a=-11/14$이다. $\hat p(t)=(-11+15t)/14$이고 잔차는 $(11,-33,22)^T/14$다. 잔차의 합은 $0$, 입력값과의 내적도 $(-66+66)/14=0$이다.
+
+둘째 문제의 정규방정식은
+
+$$
+\begin{pmatrix}4&0&10\\0&10&0\\10&0&34\end{pmatrix}
+\begin{pmatrix}a\\b\\c\end{pmatrix}
+=\begin{pmatrix}14\\-1\\23\end{pmatrix}.
+$$
+
+둘째 식에서 $b=-1/10$이다. 첫째 식에서 $a=(14-10c)/4$이고, 이를 셋째 식에 대입하면 $35+9c=23$이다. 따라서 $\hat p(t)=41/6-t/10-4t^2/3$이다. 적합값은 $(27/5,13/10,28/5,17/10)^T$, 잔차는 $(3/5,-3/10,-3/5,3/10)^T$이다. 이 잔차와 $1,t,t^2$ 열의 내적은 모두 $0$이다. 두 문제 모두 서로 다른 입력의 수가 요구 차원 이상이므로 계수가 유일하다.
+
+### 문제 5. 원문의 두 제약 극값 문제
+
+1. $x^2+y^2=1$에서 $4x^2+2y^2$의 극값과 극값점을 구하라.
+2. $x^2+y^2+z^2=1$에서 $x^2-3y^2+8z^2$의 극값과 극값점을 구하라.
+
+**풀이.** 첫째 식은 $2+2x^2$로 쓰인다. 최대 $4$는 $(\pm1,0)$, 최소 $2$는 $(0,\pm1)$에서 달성된다. 둘째 식의 값은 가중치 $x^2,y^2,z^2$를 갖는 $1,-3,8$의 가중평균이다. 최대 $8$이 되려면 $x=y=0$이어야 하므로 $(0,0,\pm1)$이고, 최소 $-3$이 되려면 $x=z=0$이어야 하므로 $(0,\pm1,0)$이다.
+
+## 원문 주제의 위치
+
+| 원문 내용 | 개정 위치 |
+|---|---|
+| vec, vech, 교환·복제·제거행렬과 대각합 공식 | §7.1 |
+| 성분 미분, 극좌표, 그래디언트·야코비안의 배열 | §7.2–§7.4 |
+| 역행렬, 여인수와 행렬식, 대칭 제약, log-det | §7.3–§7.4 |
+| Hessian, Newton 예제, 최소제곱 미분 | §7.5 |
+| 네 점 보간, 세 점·네 점 직선 적합, 다항식 일반화 | §7.6 |
+| 이차형식 항등식과 표현, 단위구 극값, 무제약 이차최적화 | §7.7 |
+| 기존 연습문제 전체 | 연습문제 1–5 및 풀이 |
 
 ## 참고문헌
 
-- Petersen & Pedersen, *The Matrix Cookbook* (2012), 미분·역행렬 공식. [DTU](https://www2.imm.dtu.dk/pubdb/pubs/3274-full.html).
+- Kaare Brandt Petersen and Michael Syskind Pedersen, *The Matrix Cookbook* (2012), 행렬 미분·구조화된 행렬의 미분. [DTU 공개본](https://www2.imm.dtu.dk/pubdb/pubs/3274-full.html)
+- Stephen Boyd and Lieven Vandenberghe, *Convex Optimization*, 볼록함수와 등식제약 최적화. [Stanford 공개 교재](https://web.stanford.edu/~boyd/cvxbook/)
