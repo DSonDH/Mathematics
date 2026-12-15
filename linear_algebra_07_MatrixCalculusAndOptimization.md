@@ -2,55 +2,55 @@
 
 이 장에서는 행렬의 작은 변화가 함수값에 미치는 1차 효과를 선형사상으로 구한다. 그 사상을 좌표로 적으면 야코비안이 되고, 출력이 스칼라이면 내적을 이용해 그래디언트로 나타낼 수 있다. 이 표기를 이용해 역행렬·행렬식의 미분을 구하고, 최소제곱과 제약 이차최적화를 다룬다.
 
-이 장의 변수와 행렬은 실수이고 벡터는 열벡터다. 벡터에는 유클리드 내적을, 행렬에는 $\langle A,B\rangle_{\mathrm F}=\operatorname{tr}(A^TB)$를 사용한다. $I_n$은 $n$차 항등행렬이다. 복소수 행렬도 실수부와 허수부를 독립적인 실수 좌표로 펼쳐 미분할 수 있으나, 아래 그래디언트 공식을 적용할 때에는 그 좌표 규약을 별도로 정해야 한다.
+이 장의 변수와 행렬은 실수이고 벡터는 열벡터다. 벡터에는 유클리드 내적을, 행렬에는 $\langle A,B\rangle_{\mathrm F}=\text{tr}(A^TB)$를 사용한다. $I_n$은 $n$차 항등행렬이다. 복소수 행렬도 실수부와 허수부를 독립적인 실수 좌표로 펼쳐 미분할 수 있으나, 아래 그래디언트 공식을 적용할 때에는 그 좌표 규약을 별도로 정해야 한다.
 
 ## 7.1. 열 우선 벡터화와 Kronecker 곱
 
 ### 7.1.1. 벡터화 항등식
 
-$X\in\mathbb R^{m\times n}$의 열을 순서대로 쌓은 벡터가 $\operatorname{vec}X$다. $x_{ij}$의 위치는 $i+(j-1)m$이다. 예를 들어
+$X\in\mathbb R^{m\times n}$의 열을 순서대로 쌓은 벡터가 $\text{vec}X$다. $x_{ij}$의 위치는 $i+(j-1)m$이다. 예를 들어
 
 $$
 X=\begin{pmatrix}a&b&c\\d&e&f\end{pmatrix},\quad
-\operatorname{vec}X=(a,d,b,e,c,f)^T,\quad
-\operatorname{vec}(X^T)=(a,b,c,d,e,f)^T.
+\text{vec}X=(a,d,b,e,c,f)^T,\quad
+\text{vec}(X^T)=(a,b,c,d,e,f)^T.
 $$
 
 **정리 7.1.** $A\in\mathbb R^{m\times p}$, $X\in\mathbb R^{p\times q}$, $B\in\mathbb R^{q\times n}$이면
 
-$$\operatorname{vec}(AXB)=(B^T\otimes A)\operatorname{vec}X.$$
+$$\text{vec}(AXB)=(B^T\otimes A)\text{vec}X.$$
 
 **증명.** $X=[x_1\ \cdots\ x_q]$라 하자. $AXB$의 $k$번째 열은 $\sum_{j=1}^q b_{jk}Ax_j$이다. 오른쪽에서 $B^T\otimes A$의 $(k,j)$ 블록이 $b_{jk}A$이므로 $k$번째 출력 블록도 이 열과 같다. 양쪽은 모두 $mn$차원이며 각 블록이 일치한다. $\square$
 
-$B=I_q$ 또는 $A=I_p$를 대입하면 각각 왼쪽 곱과 오른쪽 곱의 벡터화 공식을 얻는다. 또한 같은 크기의 $A,B$에 대해 $\operatorname{tr}(A^TB)=\sum_{ij}a_{ij}b_{ij}=(\operatorname{vec}A)^T\operatorname{vec}B$이다. 예를 들어 $Z$가 $m\times n$, $B$가 $m\times m$, $A,C$가 $n\times n$이면
+$B=I_q$ 또는 $A=I_p$를 대입하면 각각 왼쪽 곱과 오른쪽 곱의 벡터화 공식을 얻는다. 또한 같은 크기의 $A,B$에 대해 $\text{tr}(A^TB)=\sum_{ij}a_{ij}b_{ij}=(\text{vec}A)^T\text{vec}B$이다. 예를 들어 $Z$가 $m\times n$, $B$가 $m\times m$, $A,C$가 $n\times n$이면
 
 $$
-\operatorname{tr}(AZ^TBZC)
-=\operatorname{tr}(Z^TBZCA)
-=(\operatorname{vec}Z)^T((CA)^T\otimes B)\operatorname{vec}Z.
+\text{tr}(AZ^TBZC)
+=\text{tr}(Z^TBZCA)
+=(\text{vec}Z)^T((CA)^T\otimes B)\text{vec}Z.
 $$
 
 첫 등식은 대각합의 순환성, 두 번째는 Frobenius 내적과 정리 7.1에서 따른다. 스칼라 전체를 전치하면 가운데 행렬을 $CA\otimes B^T$로 써도 값이 같다.
 
 ### 7.1.2. 교환·복제·제거행렬
 
-교환행렬 $K_{m,n}$은 $\operatorname{vec}(X^T)=K_{m,n}\operatorname{vec}X$를 만족하는 순열행렬이다. $i+(j-1)m$번째 표준기저벡터를 $j+(i-1)n$번째 표준기저벡터로 보낸다. 전치를 두 번 하면 원래 행렬이 되므로 $K_{m,n}^{-1}=K_{n,m}$이고, 순열행렬이므로 $K_{m,n}^{-1}=K_{m,n}^T$이다. $m=n$에서는 대칭이며 제곱이 항등이다. 위의 $2\times3$ 예에서 $K_{2,3}$은 성분을 $(1,3,5,2,4,6)$의 순서로 읽으며, 되돌리는 연산은 $K_{3,2}$이다.
+교환행렬 $K_{m,n}$은 $\text{vec}(X^T)=K_{m,n}\text{vec}X$를 만족하는 순열행렬이다. $i+(j-1)m$번째 표준기저벡터를 $j+(i-1)n$번째 표준기저벡터로 보낸다. 전치를 두 번 하면 원래 행렬이 되므로 $K_{m,n}^{-1}=K_{n,m}$이고, 순열행렬이므로 $K_{m,n}^{-1}=K_{m,n}^T$이다. $m=n$에서는 대칭이며 제곱이 항등이다. 위의 $2\times3$ 예에서 $K_{2,3}$은 성분을 $(1,3,5,2,4,6)$의 순서로 읽으며, 되돌리는 연산은 $K_{3,2}$이다.
 
 $A:m\times p$, $B:n\times q$에 대해
 
 $$K_{n,m}(A\otimes B)=(B\otimes A)K_{q,p},\qquad B\otimes A=K_{n,m}(A\otimes B)K_{p,q}.$$
 
-실제로 $x\in\mathbb R^p,y\in\mathbb R^q$에 대해 $x\otimes y=\operatorname{vec}(yx^T)$이므로 $K_{q,p}(x\otimes y)=y\otimes x$이다. 첫 등식의 두 행렬을 $x\otimes y$에 적용하면 모두 $By\otimes Ax$이다. $x,y$를 각각 표준기저에서 고르면 이러한 벡터들이 전체 기저를 이루므로 두 행렬은 같다. 두 번째 등식은 오른쪽에서 역순열을 곱해 얻는다.
+실제로 $x\in\mathbb R^p,y\in\mathbb R^q$에 대해 $x\otimes y=\text{vec}(yx^T)$이므로 $K_{q,p}(x\otimes y)=y\otimes x$이다. 첫 등식의 두 행렬을 $x\otimes y$에 적용하면 모두 $By\otimes Ax$이다. $x,y$를 각각 표준기저에서 고르면 이러한 벡터들이 전체 기저를 이루므로 두 행렬은 같다. 두 번째 등식은 오른쪽에서 역순열을 곱해 얻는다.
 
-대칭행렬 $S$의 하삼각 원소를 열 우선으로 쌓은 벡터가 $\operatorname{vech}S$다. 예를 들어
+대칭행렬 $S$의 하삼각 원소를 열 우선으로 쌓은 벡터가 $\text{vech}S$다. 예를 들어
 
 $$
 S=\begin{pmatrix}a&b&c\\b&d&e\\c&e&f\end{pmatrix},
-\quad \operatorname{vech}S=(a,b,c,d,e,f)^T,\quad
-\operatorname{vec}S=(a,b,c,b,d,e,c,e,f)^T.
+\quad \text{vech}S=(a,b,c,d,e,f)^T,\quad
+\text{vec}S=(a,b,c,b,d,e,c,e,f)^T.
 $$
 
-$d=n(n+1)/2$라 하면 복제행렬 $D_n\in\mathbb R^{n^2\times d}$는 $\operatorname{vec}S=D_n\operatorname{vech}S$로 정의된다. 비대각 원소의 좌표 하나를 대칭 위치 두 곳에 넣고 대각 원소는 한 곳에 넣는다. 제거행렬 $L_n$은 하삼각 위치만 읽으므로 $L_nD_n=I_d$이다. 따라서 $D_n$의 열은 독립이다. 예를 들어
+$d=n(n+1)/2$라 하면 복제행렬 $D_n\in\mathbb R^{n^2\times d}$는 $\text{vec}S=D_n\text{vech}S$로 정의된다. 비대각 원소의 좌표 하나를 대칭 위치 두 곳에 넣고 대각 원소는 한 곳에 넣는다. 제거행렬 $L_n$은 하삼각 위치만 읽으므로 $L_nD_n=I_d$이다. 따라서 $D_n$의 열은 독립이다. 예를 들어
 
 $$D_2=\begin{pmatrix}1&0&0\\0&1&0\\0&1&0\\0&0&1\end{pmatrix}.$$
 
@@ -66,7 +66,7 @@ $$J_g(x)=(\partial g_i/\partial x_j)_{i,j}\in\mathbb R^{m\times n},\qquad dg=J_g
 
 이다. 행은 출력 성분, 열은 입력 성분이다. 행렬함수 $Y(X)$의 경우 $Y:m\times n$, $X:p\times q$이면
 
-$$d\operatorname{vec}Y=J_Y(X)d\operatorname{vec}X,\qquad J_Y(X)\in\mathbb R^{mn\times pq}.$$
+$$d\text{vec}Y=J_Y(X)d\text{vec}X,\qquad J_Y(X)\in\mathbb R^{mn\times pq}.$$
 
 **연쇄법칙.** $h$가 $x$에서, $g$가 $h(x)$에서 미분 가능하면
 
@@ -76,9 +76,9 @@ $$J_{g\circ h}(x)=J_g(h(x))J_h(x).$$
 
 **정의 7.2 (그래디언트).** 스칼라 함수의 미분은 $Df(x)[h]=(\nabla f(x))^Th$로 쓴다. $\nabla f$는 열벡터이고 스칼라 출력의 야코비안은 $(\nabla f)^T$이다. 행렬 입력에 대해서는
 
-$$Df(X)[H]=\operatorname{tr}(G^TH),\qquad G=\nabla_X f$$
+$$Df(X)[H]=\text{tr}(G^TH),\qquad G=\nabla_X f$$
 
-로 정의한다. $H=E_{ij}$를 대입하면 $G_{ij}=\partial f/\partial x_{ij}$이므로 $G$의 크기는 $X$와 같다. 미분식 $df=\operatorname{tr}(G^TdX)$는 이 관계에서 변화량을 $dX$로 표기한 것이다.
+로 정의한다. $H=E_{ij}$를 대입하면 $G_{ij}=\partial f/\partial x_{ij}$이므로 $G$의 크기는 $X$와 같다. 미분식 $df=\text{tr}(G^TdX)$는 이 관계에서 변화량을 $dX$로 표기한 것이다.
 
 **예제 7.1 (극좌표).** $g(r,\theta)=(r\cos\theta,r\sin\theta)^T$에서
 
@@ -106,11 +106,11 @@ $$A(t)=\begin{pmatrix}t^2&2t\\3t&t^3\end{pmatrix}
 | $b^TAx$ | $A^Tb$ |
 | $x^TAx$ | $(A+A^T)x$ |
 | $\|Ax-b\|^2$ | $2A^T(Ax-b)$ |
-| $\operatorname{tr}(X)$ | $I$ |
-| $\operatorname{tr}(AX)$ | $A^T$ |
-| $\operatorname{tr}(X^TAX)$ | $(A+A^T)X$ |
-| $\operatorname{tr}(XBX^T)$ | $X(B+B^T)$ |
-| $\operatorname{tr}(X^2)$ | $2X^T$ |
+| $\text{tr}(X)$ | $I$ |
+| $\text{tr}(AX)$ | $A^T$ |
+| $\text{tr}(X^TAX)$ | $(A+A^T)X$ |
+| $\text{tr}(XBX^T)$ | $X(B+B^T)$ |
+| $\text{tr}(X^2)$ | $2X^T$ |
 | $\|X\|_{\mathrm F}^2$ | $2X$ |
 
 $a^Tx$와 $b^TAx$는 선형이므로 변화량에 $dx$를 대입하면 미분이 된다. 벡터함수 $u,v:\mathbb R^n\to\mathbb R^m$에 대해서는
@@ -121,34 +121,34 @@ $$
 
 $u=x,v=Ax$를 대입하면 이차형식 공식이 나오며, $u=v=x$를 대입하면 $\nabla(x^Tx)=2x$이다. $u=v=Ax-b$를 대입하면 잔차제곱의 그래디언트를 얻는다. 벡터함수 $Ax$와 $A^Tx$의 야코비안은 각각 $A,A^T$이다. 행벡터 $x^TA$의 출력 좌표를 열로 쌓으면 $A^Tx$에 해당한다.
 
-대각합에서는 $\operatorname{tr}(dX)=\operatorname{tr}(I^TdX)$와 $\operatorname{tr}(A\,dX)=\operatorname{tr}((A^T)^TdX)$를 읽는다. 곱을 포함하면
+대각합에서는 $\text{tr}(dX)=\text{tr}(I^TdX)$와 $\text{tr}(A\,dX)=\text{tr}((A^T)^TdX)$를 읽는다. 곱을 포함하면
 
 $$
 \begin{aligned}
-d\operatorname{tr}(X^TAX)
-&=\operatorname{tr}((dX)^TAX)+\operatorname{tr}(X^T A\,dX)\\
-&=\operatorname{tr}((AX)^T dX)+\operatorname{tr}((A^TX)^T dX),\\
-d\operatorname{tr}(XBX^T)
-&=\operatorname{tr}((dX)BX^T)+\operatorname{tr}(XB(dX)^T)\\
-&=\operatorname{tr}((XB^T)^T dX)+\operatorname{tr}((XB)^T dX).
+d\text{tr}(X^TAX)
+&=\text{tr}((dX)^TAX)+\text{tr}(X^T A\,dX)\\
+&=\text{tr}((AX)^T dX)+\text{tr}((A^TX)^T dX),\\
+d\text{tr}(XBX^T)
+&=\text{tr}((dX)BX^T)+\text{tr}(XB(dX)^T)\\
+&=\text{tr}((XB^T)^T dX)+\text{tr}((XB)^T dX).
 \end{aligned}
 $$
 
-여기서는 대각합의 전치 불변성과 순환성을 사용했다. $\operatorname{tr}(X^2)$의 미분은 $\operatorname{tr}((dX)X+X dX)=2\operatorname{tr}(X dX)$이므로 $2X^T$가 나온다. $\|X\|_{\mathrm F}^2=\operatorname{tr}(X^TX)$는 $A=I$인 경우다.
+여기서는 대각합의 전치 불변성과 순환성을 사용했다. $\text{tr}(X^2)$의 미분은 $\text{tr}((dX)X+X dX)=2\text{tr}(X dX)$이므로 $2X^T$가 나온다. $\|X\|_{\mathrm F}^2=\text{tr}(X^TX)$는 $A=I$인 경우다.
 
 ### 7.3.2. 대칭 제약과 독립 좌표
 
 $X=X^T$로 제한하면 허용되는 변화량 $H$도 대칭이다. 비제약 그래디언트가 $G$일 때
 
-$$\operatorname{tr}(G^TH)=\left\langle\frac{G+G^T}{2},H\right\rangle_{\mathrm F}$$
+$$\text{tr}(G^TH)=\left\langle\frac{G+G^T}{2},H\right\rangle_{\mathrm F}$$
 
-이다. 실제로 반대칭부분은 대칭 $H$와 Frobenius 내적이 $0$이다. 따라서 대칭행렬 공간의 그래디언트는 $(G+G^T)/2$이다. 한편 $s=\operatorname{vech}X$를 유클리드 좌표로 사용하면
+이다. 실제로 반대칭부분은 대칭 $H$와 Frobenius 내적이 $0$이다. 따라서 대칭행렬 공간의 그래디언트는 $(G+G^T)/2$이다. 한편 $s=\text{vech}X$를 유클리드 좌표로 사용하면
 
-$$df=(\operatorname{vec}G)^TD_n\,ds,\qquad \nabla_s f=D_n^T\operatorname{vec}G.$$
+$$df=(\text{vec}G)^TD_n\,ds,\qquad \nabla_s f=D_n^T\text{vec}G.$$
 
 이는 $D_n$이 비대각 변화량을 두 위치에 복제하기 때문이다.
 
-**예제 7.2.** $X=\begin{pmatrix}x&z\\z&y\end{pmatrix}$, $f(X)=\operatorname{tr}(XB)$라 하면
+**예제 7.2.** $X=\begin{pmatrix}x&z\\z&y\end{pmatrix}$, $f(X)=\text{tr}(XB)$라 하면
 
 $$f=xb_{11}+z(b_{12}+b_{21})+yb_{22},\qquad
 \nabla_{(x,z,y)}f=(b_{11},b_{12}+b_{21},b_{22})^T.$$
@@ -167,7 +167,7 @@ $f(X+H)$를 전개하여 $H$에 선형인 항을 뽑고, 그 항에 정리 7.1�
 | $X^2$, $X:n\times n$ | $HX+XH$ | $X^T\otimes I_n+I_n\otimes X$, $n^2\times n^2$ |
 | $X^TX$, $X:m\times n$ | $H^TX+X^TH$ | $(X^T\otimes I_n)K_{m,n}+I_n\otimes X^T$, $n^2\times mn$ |
 
-예를 들어 $(X+H)^T(X+H)=X^TX+H^TX+X^TH+H^TH$이다. $\|H^TH\|_{\mathrm F}\le\|H\|_{\mathrm F}^2$이므로 마지막 항은 미분의 나머지다. 첫 번째 선형항을 벡터화하면 $(X^T\otimes I_n)\operatorname{vec}(H^T)=(X^T\otimes I_n)K_{m,n}\operatorname{vec}H$이고, 둘째 항을 벡터화하면 $(I_n\otimes X^T)\operatorname{vec}H$이다. 두 Kronecker 인수는 $n^2\times mn$, 교환행렬은 $mn\times mn$이다. $X^2$의 경우에도 $(X+H)^2=X^2+HX+XH+H^2$에서 같은 절차를 적용한다.
+예를 들어 $(X+H)^T(X+H)=X^TX+H^TX+X^TH+H^TH$이다. $\|H^TH\|_{\mathrm F}\le\|H\|_{\mathrm F}^2$이므로 마지막 항은 미분의 나머지다. 첫 번째 선형항을 벡터화하면 $(X^T\otimes I_n)\text{vec}(H^T)=(X^T\otimes I_n)K_{m,n}\text{vec}H$이고, 둘째 항을 벡터화하면 $(I_n\otimes X^T)\text{vec}H$이다. 두 Kronecker 인수는 $n^2\times mn$, 교환행렬은 $mn\times mn$이다. $X^2$의 경우에도 $(X+H)^2=X^2+HX+XH+H^2$에서 같은 절차를 적용한다.
 
 ### 7.4.2. 역행렬의 미분
 
@@ -184,7 +184,7 @@ $$HX^{-1}+X D(X^{-1})[H]=0.$$
 $t$에 의존하는 $A(t)$에 대해서는 $H=A'(t)$를 대입하면 $(A^{-1})'=-A^{-1}A'A^{-1}$이다. 상수벡터 $a,b$에 대해
 
 $$
-d(b^TX^{-1}a)=-b^TX^{-1}(dX)X^{-1}a =\operatorname{tr}(-X^{-1}ab^TX^{-1}dX).
+d(b^TX^{-1}a)=-b^TX^{-1}(dX)X^{-1}a =\text{tr}(-X^{-1}ab^TX^{-1}dX).
 $$
 
 따라서 $\nabla_X(b^TX^{-1}a)=-X^{-T}ba^TX^{-T}$이다.
@@ -195,24 +195,24 @@ $$
 
 **정리 7.3.** 모든 정사각행렬 $X$에서
 
-$$D(\det)(X)[H]=\operatorname{tr}(\operatorname{adj}(X)H),\qquad
-\nabla_X\det(X)=\operatorname{adj}(X)^T.$$
+$$D(\det)(X)[H]=\text{tr}(\text{adj}(X)H),\qquad
+\nabla_X\det(X)=\text{adj}(X)^T.$$
 
-**증명.** 행렬식은 모든 원소에 대한 다항식이므로 특이행렬에서도 미분 가능하다. $i$번째 행으로 라플라스 전개하면 $x_{ij}$의 편미분은 여인수 $C_{ij}$다. 따라서 $D(\det)(X)[H]=\sum_{ij}C_{ij}h_{ij}$이다. $\operatorname{adj}(X)_{ji}=C_{ij}$이므로 이 합은 $\operatorname{tr}(\operatorname{adj}(X)H)$와 같다. $\square$
+**증명.** 행렬식은 모든 원소에 대한 다항식이므로 특이행렬에서도 미분 가능하다. $i$번째 행으로 라플라스 전개하면 $x_{ij}$의 편미분은 여인수 $C_{ij}$다. 따라서 $D(\det)(X)[H]=\sum_{ij}C_{ij}h_{ij}$이다. $\text{adj}(X)_{ji}=C_{ij}$이므로 이 합은 $\text{tr}(\text{adj}(X)H)$와 같다. $\square$
 
-가역이면 $\operatorname{adj}(X)=\det(X)X^{-1}$이므로
+가역이면 $\text{adj}(X)=\det(X)X^{-1}$이므로
 
-$$d\det X=\det X\,\operatorname{tr}(X^{-1}dX),\quad
+$$d\det X=\det X\,\text{tr}(X^{-1}dX),\quad
 \nabla_X\det X=\det X\,X^{-T},\quad
-\frac{d}{dt}\det A(t)=\det A(t)\operatorname{tr}(A(t)^{-1}A'(t)).$$
+\frac{d}{dt}\det A(t)=\det A(t)\text{tr}(A(t)^{-1}A'(t)).$$
 
-마지막 식은 $A(t)$가 해당 시점에 가역인 경우다. 예를 들어 $A(t)=\operatorname{diag}(1,t)$에서 $t=0$의 역행렬은 존재하지 않지만 $\det A(t)=t$이므로 도함수는 $1$이다. 여인수 공식으로도 같은 값을 얻는다.
+마지막 식은 $A(t)$가 해당 시점에 가역인 경우다. 예를 들어 $A(t)=\text{diag}(1,t)$에서 $t=0$의 역행렬은 존재하지 않지만 $\det A(t)=t$이므로 도함수는 $1$이다. 여인수 공식으로도 같은 값을 얻는다.
 
-$\log\det X$의 실수 정의역은 $\det X>0$인 실수 행렬이다. $\log|\det X|$는 모든 가역 실수 행렬에서 정의된다. 가역행렬 근방에서는 행렬식의 부호가 일정하므로 두 함수가 각각 정의된 곳에서 미분은 $\operatorname{tr}(X^{-1}dX)$이다. 대칭 양의 정부호 원뿔에서는 대칭 방향 $H$에 대해 역행렬 미분으로
+$\log\det X$의 실수 정의역은 $\det X>0$인 실수 행렬이다. $\log|\det X|$는 모든 가역 실수 행렬에서 정의된다. 가역행렬 근방에서는 행렬식의 부호가 일정하므로 두 함수가 각각 정의된 곳에서 미분은 $\text{tr}(X^{-1}dX)$이다. 대칭 양의 정부호 원뿔에서는 대칭 방향 $H$에 대해 역행렬 미분으로
 
 $$
 D^2(\log\det)(X)[H,H]
-=-\operatorname{tr}(X^{-1}HX^{-1}H)
+=-\text{tr}(X^{-1}HX^{-1}H)
 =-\|X^{-1/2}HX^{-1/2}\|_{\mathrm F}^2
 $$
 
@@ -234,7 +234,7 @@ $$f(x+h)=f(x)+\nabla f(x)^Th+\tfrac12h^TH_f(x)h+o(\|h\|^2)$$
 
 정지점에서 $H_f(x_*)\succ0$이면 $c=\lambda_{\min}(H_f(x_*))>0$에 대해 이차항은 $c\|h\|^2/2$ 이상이다. 충분히 작은 $h$에서 나머지항의 절댓값은 $c\|h\|^2/4$ 이하이므로 $h\ne0$에서 $f(x_*+h)>f(x_*)$이다. 음의 정부호는 $-f$로 얻는다. 부정치이면 $v_+^TH_fv_+>0$, $v_-^TH_fv_-<0$인 방향을 택한다. $h=tv_+$와 $h=tv_-$를 각각 대입하면 충분히 작은 $t\ne0$에서 함수값의 차이가 서로 반대 부호다. $\square$
 
-특이한 Hessian만으로는 결과를 결정하기 어렵다. $x^4,-x^4,x^3$은 원점에서 도함수와 이계 도함수가 모두 $0$이며 각각 엄격한 극소, 엄격한 극대, 극값이 없는 정지점을 준다. 또한 $\det H>0$만으로는 양의 정부호를 판단할 수 없다. $-I_2$와 $\operatorname{diag}(1,-1,-1)$의 행렬식은 둘 다 $1$이다. 반면 $H=\begin{pmatrix}2&1\\1&3\end{pmatrix}$는 선도 주행렬식 $2,5$가 양수여서 06의 Sylvester 판정에 의해 양의 정부호다.
+특이한 Hessian만으로는 결과를 결정하기 어렵다. $x^4,-x^4,x^3$은 원점에서 도함수와 이계 도함수가 모두 $0$이며 각각 엄격한 극소, 엄격한 극대, 극값이 없는 정지점을 준다. 또한 $\det H>0$만으로는 양의 정부호를 판단할 수 없다. $-I_2$와 $\text{diag}(1,-1,-1)$의 행렬식은 둘 다 $1$이다. 반면 $H=\begin{pmatrix}2&1\\1&3\end{pmatrix}$는 선도 주행렬식 $2,5$가 양수여서 06의 Sylvester 판정에 의해 양의 정부호다.
 
 ### 7.5.2. 볼록성과 전역 최적성
 
@@ -410,7 +410,7 @@ $$x^TSx=\sum_i\lambda_i w_i^2,\qquad \sum_i w_i^2=1.$$
 
 이 가중평균의 최대와 최소는 최대·최소 고윳값이다. 최대를 달성하려면 최대 고윳값보다 작은 고윳값에 해당하는 좌표가 모두 $0$이어야 한다. 따라서 최대점은 최대 고유공간의 모든 단위벡터다. 최소점도 같은 방식으로 판정한다.
 
-라그랑주 조건도 같은 고유방정식을 준다. 단위구 위에서 가능한 접선 방향은 $v$ 중 $x^Tv=0$인 방향들이다. 실제로 $\gamma(t)=(x+tv)/\|x+tv\|$는 구 위에 있고 $\gamma'(0)=v$이다. 제약 극값에서는 $2v^TSx=0$이 모든 접선 방향에서 성립하므로 $Sx\in\operatorname{span}(x)$이다. 즉, 어떤 $\lambda$에 대해 $Sx=\lambda x$이고 이 식에 $x^T$를 곱하면 목적함수값이 $\lambda$이다. 이는 $\mathcal L=x^TSx-\lambda(x^Tx-1)$의 정지조건과 일치한다. 후보 중 전역 최댓값·최솟값의 판정은 위 가중평균으로 얻는다.
+라그랑주 조건도 같은 고유방정식을 준다. 단위구 위에서 가능한 접선 방향은 $v$ 중 $x^Tv=0$인 방향들이다. 실제로 $\gamma(t)=(x+tv)/\|x+tv\|$는 구 위에 있고 $\gamma'(0)=v$이다. 제약 극값에서는 $2v^TSx=0$이 모든 접선 방향에서 성립하므로 $Sx\in\text{span}(x)$이다. 즉, 어떤 $\lambda$에 대해 $Sx=\lambda x$이고 이 식에 $x^T$를 곱하면 목적함수값이 $\lambda$이다. 이는 $\mathcal L=x^TSx-\lambda(x^Tx-1)$의 정지조건과 일치한다. 후보 중 전역 최댓값·최솟값의 판정은 위 가중평균으로 얻는다.
 
 **예제 7.6 (원문의 제약 극값).** $x^2+y^2=1$에서 $5x^2+4xy+5y^2$를 최적화한다. $S=\begin{pmatrix}5&2\\2&5\end{pmatrix}$의 고유방정식은 $(5-\lambda)^2-4=0$이므로 고윳값은 $7,3$이다. 각각 $(1,1)^T/\sqrt2$, $(-1,1)^T/\sqrt2$가 단위 고유벡터다. 따라서 최대값은 $7$, 최대점은 $\pm(1,1)^T/\sqrt2$이고, 최소값은 $3$, 최소점은 $\pm(-1,1)^T/\sqrt2$이다. 예를 들어 최대점에서는 $xy=1/2$이므로 $5+4(1/2)=7$이다.
 
@@ -420,14 +420,14 @@ $$x^TSx=\sum_i\lambda_i w_i^2,\qquad \sum_i w_i^2=1.$$
 
 **정리 7.7.** $S=S^T$에 대해 $f(x)=\tfrac12x^TSx-b^Tx+c$라 하자.
 
-- $S\succeq0$이고 $b\in\operatorname{im}S$이면 최소점의 집합은 $\{x:Sx=b\}$이다. 특히 $S\succ0$이면 유일한 최소점은 $S^{-1}b$이다.
-- $S\succeq0$이고 $b\notin\operatorname{im}S$이거나, $S$가 음의 고윳값을 가지면 $f$는 아래로 유계가 아니다.
+- $S\succeq0$이고 $b\in\text{im}S$이면 최소점의 집합은 $\{x:Sx=b\}$이다. 특히 $S\succ0$이면 유일한 최소점은 $S^{-1}b$이다.
+- $S\succeq0$이고 $b\notin\text{im}S$이거나, $S$가 음의 고윳값을 가지면 $f$는 아래로 유계가 아니다.
 
 **증명.** $Sx_0=b$이면 $x=x_0+h$를 대입해 교차항 $h^TSx_0-b^Th$를 소거할 수 있다. 따라서
 
 $$f(x_0+h)=f(x_0)+\tfrac12h^TSh.$$
 
-$S\succeq0$이면 이 값이 최소가 될 조건은 $S^{1/2}h=0$, 즉 $Sh=0$이다. 따라서 모든 최소점은 $Sx=b$를 만족한다. $b\notin\operatorname{im}S=(\ker S)^\perp$이면 $b^Tv>0$인 $v\in\ker S$를 택할 수 있고, $f(tv)=c-tb^Tv\to-\infty$이다. 음의 고윳값의 고유벡터 $v$가 있으면 $f(tv)=\tfrac12t^2v^TSv-tb^Tv+c$에서 음의 이차항이 지배하므로 역시 $-\infty$로 간다. $\square$
+$S\succeq0$이면 이 값이 최소가 될 조건은 $S^{1/2}h=0$, 즉 $Sh=0$이다. 따라서 모든 최소점은 $Sx=b$를 만족한다. $b\notin\text{im}S=(\ker S)^\perp$이면 $b^Tv>0$인 $v\in\ker S$를 택할 수 있고, $f(tv)=c-tb^Tv\to-\infty$이다. 음의 고윳값의 고유벡터 $v$가 있으면 $f(tv)=\tfrac12t^2v^TSv-tb^Tv+c$에서 음의 이차항이 지배하므로 역시 $-\infty$로 간다. $\square$
 
 ### 7.7.4. 선형 등식제약과 KKT 선형계
 
@@ -441,7 +441,7 @@ $$
 
 가 성립하는 것이다. $h\in\ker C\setminus\{0\}$에서 $h^TSh>0$이면 위 계수행렬이 가역이므로 해가 존재하고 최소점이 유일하다.
 
-**증명.** 가능점 $x$에서 모든 $h\in\ker C$에 대해 직선 $x+th$ 전체가 제약을 만족한다. 최소점이라면 이 직선에서 $t=0$의 도함수가 $0$이므로 $(Sx-b)^Th=0$이다. 따라서 $Sx-b\in(\ker C)^\perp=\operatorname{im}C^T$이고, $Sx-b=-C^T\lambda$로 쓸 수 있다. 이 식과 $Cx=d$를 합치면 위 선형계다.
+**증명.** 가능점 $x$에서 모든 $h\in\ker C$에 대해 직선 $x+th$ 전체가 제약을 만족한다. 최소점이라면 이 직선에서 $t=0$의 도함수가 $0$이므로 $(Sx-b)^Th=0$이다. 따라서 $Sx-b\in(\ker C)^\perp=\text{im}C^T$이고, $Sx-b=-C^T\lambda$로 쓸 수 있다. 이 식과 $Cx=d$를 합치면 위 선형계다.
 
 역으로 그 선형계의 해 $x$에 대해 다른 가능점은 $x+h$, $h\in\ker C$로 표현된다. 정확한 이차 전개를 사용하면
 
@@ -462,9 +462,9 @@ $$Z^TSZz=Z^T(b-Sx_0).$$
 
 ### 문제 1. 역행렬과 로그행렬식
 
-$d(X^{-1})$와 $d\log\det X$의 정의역과 공식을 구하고 $X(t)=\operatorname{diag}(2+t,3)$에서 $t=0$일 때 검산하라.
+$d(X^{-1})$와 $d\log\det X$의 정의역과 공식을 구하고 $X(t)=\text{diag}(2+t,3)$에서 $t=0$일 때 검산하라.
 
-**풀이.** 역행렬의 미분은 가역행렬에서 $d(X^{-1})=-X^{-1}(dX)X^{-1}$이다. 실수 로그행렬식은 $\det X>0$인 곳에서 $d\log\det X=\operatorname{tr}(X^{-1}dX)$이다. $X'(0)=\operatorname{diag}(1,0)$이므로 첫 공식은 $\operatorname{diag}(-1/4,0)$을, 둘째 공식은 $1/2$를 준다. 각각 $\operatorname{diag}((2+t)^{-1},1/3)$과 $\log(3(2+t))$를 직접 미분해도 같다.
+**풀이.** 역행렬의 미분은 가역행렬에서 $d(X^{-1})=-X^{-1}(dX)X^{-1}$이다. 실수 로그행렬식은 $\det X>0$인 곳에서 $d\log\det X=\text{tr}(X^{-1}dX)$이다. $X'(0)=\text{diag}(1,0)$이므로 첫 공식은 $\text{diag}(-1/4,0)$을, 둘째 공식은 $1/2$를 준다. 각각 $\text{diag}((2+t)^{-1},1/3)$과 $\log(3(2+t))$를 직접 미분해도 같다.
 
 ### 문제 2. Gram 함수의 야코비안
 
@@ -473,8 +473,8 @@ $Y=X^TX$에서 열 우선 야코비안을 구하고 각 인수의 크기를 확�
 **풀이.** $X,H:m\times n$에서 $DY(X)[H]=H^TX+X^TH$이다. 따라서
 
 $$
-\operatorname{vec}(DY(X)[H])
-=\big[(X^T\otimes I_n)K_{m,n}+I_n\otimes X^T\big]\operatorname{vec}H.
+\text{vec}(DY(X)[H])
+=\big[(X^T\otimes I_n)K_{m,n}+I_n\otimes X^T\big]\text{vec}H.
 $$
 
 $X^T$가 $n\times m$이므로 두 Kronecker 행렬은 각각 $n^2\times mn$이고, $K_{m,n}$은 $mn\times mn$이다. 따라서 전체 야코비안은 $n^2\times mn$이다.
