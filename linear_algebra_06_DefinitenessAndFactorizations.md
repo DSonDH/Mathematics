@@ -78,7 +78,7 @@ $L$의 열은 $r$개이며 독립이다. $A=0$이면 빈 열을 갖는 인수의
 
 첨자 집합 $J$에 대해 $A[J,J]$는 같은 첨자의 행·열을 고른 **주부분행렬 (principal submatrix)**, 그 행렬식은 **주행렬식(principal minor)** 이다. $J=\{1,\ldots,k\}$로 고른 행렬을 $A_k$, 선도 주부분행렬(leading principal submatrix) 이라하고, 그 행렬식을 $D_k$라 한다. $D_k$는 **선도 주행렬식 (leading principal minor)** 이다.
 
-**정리 6.3. 주행렬식에 의한 정부호 판정**
+**정리 6.3. 주행렬식에 의한 정부호 판정 (Sylvester 판정법)**
 
 $A=A^*\in F^{n\times n}$에서 다음이 성립한다.
 
@@ -254,11 +254,12 @@ $$
 
 **증명.**
 
+두 공간의 차원이 같음으로 논리가 완성되는게 아니라, 직접 양의 고윳값 갯수를 비교해야한다. 이에 1단계를 먼저 증명한다.
+
 **1. 양의 고윳값의 개수를 부분공간의 차원으로 표현한다.** 스펙트럼 정리에 의해 $A$에는 정규직교 고유기저 $q_1,\ldots,q_n$이 존재한다. 대응하는 고윳값을 $\lambda_1,\ldots,\lambda_n$이라 하자. 양의 고윳값에 대응하는 기저벡터들이 생성하는 공간과 나머지 기저벡터들이 생성하는 공간을 각각
 
 $$
-E_+=\text{span}\{q_i:\lambda_i>0\},\qquad
-E_{\le0}=\text{span}\{q_i:\lambda_i\le0\}
+E_+=\text{span}\{q_i:\lambda_i>0\},\qquad E_{\le0}=\text{span}\{q_i:\lambda_i\le0\}
 $$
 
 로 둔다. 이 벡터들은 전체 고유기저를 둘로 나눈 것이므로 $\dim E_+=n_+(A)$이고 $\dim E_{\le0}=n-n_+(A)$이다.
@@ -282,7 +283,9 @@ $$
 \end{aligned}
 $$
 
-따라서 $S\cap E_{\le0}$에 비영벡터 $x$가 존재한다. 이 벡터는 $S$에 속하면서 $q_A(x)\le0$을 만족하므로, $S$의 모든 비영벡터에서 $q_A$가 양수일 수는 없다. 반면 $E_+$에서는 그 조건이 성립한다. 그러므로
+따라서 $S\cap E_{\le0}$에 비영벡터 $x$가 존재한다. 이 벡터는 $S$에 속하면서 $q_A(x)\le0$을 만족하므로, $S$의 모든 비영벡터에서 $q_A$가 양수일 수는 없다. 반면 $E_+$에서는 그 조건이 성립한다. 그러므로,
+
+양의 고윳값 갯수는 모든 비영벡터 $x$에 대해 $q_A(x)>0$을 만족하는 부분공간 $S\le F^n$의 최대 차원으로 표현할 수 있다:
 
 $$
 n_+(A)=\max\bigl\{\dim S:S\le F^n,\ 
@@ -324,12 +327,12 @@ $$
 
 합동변환을 거치며 양의 고윳값은 $2$에서 $1$로, 음의 고윳값은 $-3$에서 $-1$로 바뀌지만, 두 행렬의 관성은 모두 $(1,1,1)$이다.
 
-## 6.2. 제곱근과 삼각분해
+## 6.2. 제곱근과 LU 분해
 ### 6.2.1. 자기수반 제곱근
 
 #### 양의 준정부호 제곱근의 존재와 유일성
 
-$A\in F^{n\times n}$에 대해 $H^2=A$를 만족하는 행렬 $H\in F^{n\times n}$을 **$A$의 제곱근**이라 한다. 여기서 $H^2=HH$는 행렬곱이다.
+$A\in F^{n\times n}$에 대해 $H^2=A$를 만족하는 행렬 $H\in F^{n\times n}$을 **$A$의 제곱근(square root)** 이라 한다. 여기서 $H^2=H^*H$는 행렬곱이다.
 
 **정리.** $A$가 양의 준정부호이면, $H^2=A$를 만족하는 양의 준정부호행렬 $H$가 유일하게 존재한다. 이 행렬을 $A^{1/2}$로 쓴다.
 
@@ -338,14 +341,14 @@ $A\in F^{n\times n}$에 대해 $H^2=A$를 만족하는 행렬 $H\in F^{n\times n
 $$
 A=Q\Lambda Q^*,\qquad
 Q^*Q=QQ^*=I,\qquad
-\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n),\quad \lambda_i\ge0
+\Lambda=\text{diag}(\lambda_1,\ldots,\lambda_n),\quad \lambda_i\ge0
 $$
 
 로 쓸 수 있다. 각 $\sqrt{\lambda_i}$는 음이 아닌 실수 제곱근으로 택하고, 다음과 같이 둔다.
 
 $$
 H=Q\Lambda^{1/2}Q^*,\qquad
-\Lambda^{1/2}=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n}).
+\Lambda^{1/2}=\text{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n}).
 $$
 
 $\Lambda^{1/2}$가 실수 대각행렬이므로 $H^*=H$이다. 또한 임의의 $x\in F^n$에 대해 $z=Q^*x$로 놓으면
@@ -358,8 +361,7 @@ $$
 이므로 $H\succeq0$이다. 마지막으로 $Q^*Q=I$를 이용하면
 
 $$
-H^2=Q\Lambda^{1/2}(Q^*Q)\Lambda^{1/2}Q^*
-=Q\Lambda Q^*=A
+H^2=Q\Lambda^{1/2}(Q^*Q)\Lambda^{1/2}Q^* =Q\Lambda Q^*=A
 $$
 
 이다.
@@ -387,16 +389,15 @@ $$
 $A\succ0$이면 모든 $\lambda_i>0$이므로, 임의의 $\alpha\in\mathbb R$에 대해 다음과 같이 정의할 수 있다.
 
 $$
-A^\alpha=Q\operatorname{diag}(\lambda_1^\alpha,\ldots,\lambda_n^\alpha)Q^*,
-\qquad
-\log A=Q\operatorname{diag}(\log\lambda_1,\ldots,\log\lambda_n)Q^*.
+A^\alpha=Q\text{diag}(\lambda_1^\alpha,\ldots,\lambda_n^\alpha)Q^*, \qquad
+\log A=Q\text{diag}(\log\lambda_1,\ldots,\log\lambda_n)Q^*.
 $$
 
 각 고유공간 $E_\lambda(A)$에서 $A^\alpha$와 $\log A$는 각각 $\lambda^\alpha$와 $\log\lambda$를 곱한다. 따라서 중복 고윳값의 고유공간에서 정규직교기저를 바꾸어도 두 행렬은 그대로다. 특히 역행렬을 취하면 각 대각원소가 역수로 바뀌므로
 
 $$
 (A^{1/2})^{-1}
-=Q\operatorname{diag}(\lambda_1^{-1/2},\ldots,\lambda_n^{-1/2})Q^*
+=Q\text{diag}(\lambda_1^{-1/2},\ldots,\lambda_n^{-1/2})Q^*
 =(A^{-1})^{1/2}
 $$
 
@@ -421,14 +422,14 @@ $$
 **모든 단계에서 역행렬이 존재하는 이유.** $A=Q\Lambda Q^*$라 하자. $Q^*X_0Q=I$이므로 첫 단계에서 $X_0$는 $A$의 고유기저에서 양의 대각행렬로 표현된다. 이제
 
 $$
-Q^*X_jQ=\operatorname{diag}(s_{j,1},\ldots,s_{j,n}),\qquad s_{j,i}>0
+Q^*X_jQ=\text{diag}(s_{j,1},\ldots,s_{j,n}),\qquad s_{j,i}>0
 $$
 
 이라고 가정하자. 모든 대각원소가 양수이므로 $X_j$는 가역이다. 반복식의 양변에 왼쪽에서 $Q^*$, 오른쪽에서 $Q$를 곱하면, $Q^*X_j^{-1}AQ=(Q^*X_jQ)^{-1}\Lambda$이므로
 
 $$
 Q^*X_{j+1}Q
-=\operatorname{diag}\left(
+=\text{diag}\left(
 \frac{s_{j,1}+\lambda_1/s_{j,1}}2,\ldots,
 \frac{s_{j,n}+\lambda_n/s_{j,n}}2
 \right).
@@ -607,9 +608,9 @@ $$
 A=L_0DL_0^*
 $$
 
-이다. $D=L_0^{-1}A(L_0^{-1})^*$는 $A$의 가역 합동변환이므로 $D\succ0$이다. 따라서 $D=\operatorname{diag}(d_1,\ldots,d_n)$의 대각원소는 모두 양수다. 실제로 $d_i=e_i^*De_i>0$이다.
+이다. $D=L_0^{-1}A(L_0^{-1})^*$는 $A$의 가역 합동변환이므로 $D\succ0$이다. 따라서 $D=\text{diag}(d_1,\ldots,d_n)$의 대각원소는 모두 양수다. 실제로 $d_i=e_i^*De_i>0$이다.
 
-이제 $D^{1/2}=\operatorname{diag}(\sqrt{d_1},\ldots,\sqrt{d_n})$으로 놓고 $L=L_0D^{1/2}$로 둔다. 오른쪽에서 대각행렬을 곱하는 것은 $L_0$의 각 열에 해당 대각원소를 곱하는 연산이다. 따라서 $L$은 하삼각이고, $L_0$의 대각원소가 모두 $1$이므로 $L$의 대각원소는 $\sqrt{d_i}>0$이다. 또한
+이제 $D^{1/2}=\text{diag}(\sqrt{d_1},\ldots,\sqrt{d_n})$으로 놓고 $L=L_0D^{1/2}$로 둔다. 오른쪽에서 대각행렬을 곱하는 것은 $L_0$의 각 열에 해당 대각원소를 곱하는 연산이다. 따라서 $L$은 하삼각이고, $L_0$의 대각원소가 모두 $1$이므로 $L$의 대각원소는 $\sqrt{d_i}>0$이다. 또한
 
 $$
 LL^*=L_0D^{1/2}(D^{1/2})^*L_0^*=L_0DL_0^*=A
@@ -617,7 +618,7 @@ $$
 
 이므로 분해가 존재한다.
 
-유일성을 보이기 위해, 양의 대각을 갖는 임의의 하삼각 인수 $L$이 $A=LL^*$를 만족한다고 하자. $E=\operatorname{diag}(\ell_{11},\ldots,\ell_{nn})$로 두면 $LE^{-1}$은 $L$의 각 열을 그 열의 대각원소로 나눈 행렬이므로 단위 하삼각이다. $T=LE^{-1}$로 쓰면 $L=TE$이고, 따라서
+유일성을 보이기 위해, 양의 대각을 갖는 임의의 하삼각 인수 $L$이 $A=LL^*$를 만족한다고 하자. $E=\text{diag}(\ell_{11},\ldots,\ell_{nn})$로 두면 $LE^{-1}$은 $L$의 각 열을 그 열의 대각원소로 나눈 행렬이므로 단위 하삼각이다. $T=LE^{-1}$로 쓰면 $L=TE$이고, 따라서
 
 $$
 A=TE^2T^*
@@ -720,9 +721,7 @@ $$
 \quad(s,t\in\mathbb R,\ s^2+t^2=1,\ t\ge0).
 $$
 
-앞 답변에서 일부 블록 수식 앞뒤의 빈 줄을 빠뜨렸다. 아래에서는 인라인 수식에 `$`를 쓰고, 블록 수식은 `$$`를 각각 독립된 줄에 놓으며 수식 블록 앞뒤에 빈 줄을 한 줄씩 둔다.
-
-### 6.2.4. 축소 QR과 최소제곱
+### 6.2.4. 축소 QR (Reduced QR)과 최소제곱
 
 #### 축소 QR의 구성과 두 사영 관련 행렬
 
@@ -749,7 +748,7 @@ $$
 
 이다. $R$은 상삼각이고 모든 대각원소가 양수이므로 가역이다. 이것이 **축소 QR 분해**다.
 
-$Q$의 열들이 정규직교하므로 $(Q^*Q)_{ij}=q_i^*q_j=\delta_{ij}$이고, 따라서 $Q^*Q=I_n$이다. 또 $A=QR$에서 $A$의 각 열은 $Q$의 열들의 선형결합이고, $Q=AR^{-1}$에서 $Q$의 각 열은 $A$의 열들의 선형결합이다. 따라서 $W=\operatorname{Col}A=\operatorname{Col}Q$이다.
+$Q$의 열들이 정규직교하므로 $(Q^*Q)_{ij}=q_i^*q_j=\delta_{ij}$이고, 따라서 $Q^*Q=I_n$이다. 또 $A=QR$에서 $A$의 각 열은 $Q$의 열들의 선형결합이고, $Q=AR^{-1}$에서 $Q$의 각 열은 $A$의 열들의 선형결합이다. 따라서 $W=\text{Col}A=\text{Col}Q$이다.
 
 $QQ^*$는 $W$로의 정사영이다. 실제로 임의의 $b\in F^m$에 대해 $QQ^*b\in W$이고,
 
@@ -818,7 +817,7 @@ $s=\min(m,n)$이라 하자. $j=1,\ldots,s$에서 다음과 같이 $q_j$를 선�
 1. 이미 선택한 $q_1,\ldots,q_{j-1}$의 생성공간에 $a_j$를 정사영하고 그 잔차를 구한다.
 2. 잔차가 비영이면 정규화하여 $q_j$로 삼는다. 잔차가 $0$이면 $a_j$가 이미 앞선 벡터들의 생성공간에 속하므로, 그 공간의 직교여공간에서 임의의 단위벡터를 $q_j$로 고른다. 이때 앞선 공간의 차원은 $j-1<m$이므로 그런 단위벡터가 존재한다.
 
-두 경우 모두 $a_j\in\operatorname{span}(q_1,\ldots,q_j)$이다. 따라서 $i>j$인 정규직교 기저벡터 $q_i$는 $a_j$에 직교한다. $s<m$이면 선택한 목록을 $F^m$의 정규직교기저로 확장한다. 이 기저를 열로 갖는 $Q_f$에 대해 $R_f=Q_f^*A$로 정하면 $(R_f)_{ij}=q_i^*a_j=0$ ($i>j$)이고, $Q_fQ_f^*=I_m$이므로 $Q_fR_f=A$이다. $n>m$일 때 $j>m$인 열에는 $i>j$를 만족하는 행 번호가 없으므로 별도의 영 조건이 없다.
+두 경우 모두 $a_j\in\text{span}(q_1,\ldots,q_j)$이다. 따라서 $i>j$인 정규직교 기저벡터 $q_i$는 $a_j$에 직교한다. $s<m$이면 선택한 목록을 $F^m$의 정규직교기저로 확장한다. 이 기저를 열로 갖는 $Q_f$에 대해 $R_f=Q_f^*A$로 정하면 $(R_f)_{ij}=q_i^*a_j=0$ ($i>j$)이고, $Q_fQ_f^*=I_m$이므로 $Q_fR_f=A$이다. $n>m$일 때 $j>m$인 열에는 $i>j$를 만족하는 행 번호가 없으므로 별도의 영 조건이 없다.
 
 완전 QR에서도 유니터리성에 의해 $\|Ax-b\|=\|R_fx-Q_f^*b\|$이다. 앞에서 사용한 **유일한 후진대입 해**는 축소 인수 $R$이 정사각 가역이라는 조건에서 나온다. 열들이 종속이면 최소제곱해의 계수는 여러 개일 수 있으며, 이 경우 SVD를 이용한 최소노름해 계산은 §6.5에서 다룬다.
 
@@ -854,18 +853,109 @@ $Q^Tb=(1/\sqrt2,1/\sqrt6)^T$이므로 둘째 식에서 $x_2=1/3$, 첫째 식에�
 
 ## 6.3. 특잇값 분해와 극분해
 
-**정리 6.7 (SVD).** $A\in F^{m\times n}$, $s=\min(m,n)$라 하자. 유니터리 $U\in F^{m\times m}$, $V\in F^{n\times n}$와 직사각 대각행렬 $\Sigma\in\mathbb R^{m\times n}$가 존재하여
+행렬 $A\in F^{m\times n}$은 입력공간 $F^n$에서 출력공간 $F^m$으로 가는 선형사상이다. 두 공간에는 표준내적을 사용하며, $A^*$는 $A$의 켤레전치다. 실수에서는 $A^*=A^T$이고, 아래의 유니터리행렬은 직교행렬이다.
 
-$$A=U\Sigma V^*,\qquad \sigma_1\ge\cdots\ge\sigma_s\ge0$$
+### 6.3.1. 특잇값 분해
 
-이다. $\sigma_i$는 $\Sigma$의 대각성분이며 $A$의 특잇값이다.
+특잇값 분해에서는 **입력공간의 정규직교기저 $(v_i)$와 출력공간의 정규직교기저 $(u_i)$를 각각** 선택한다. 사라지지 않는 입력 방향에서는 $Av_i=\sigma_i u_i$이고, 핵에 속하는 입력 방향에서는 $Av_i=0$이다. 따라서 직사각행렬에도 이 분해를 적용할 수 있다.
 
-**증명.** $A^*A$의 정규직교 고유기저 $v_1,\ldots,v_n$을 양의 고윳값이 먼저 오도록 배열한다. 정리 6.2에 의해 양의 고윳값은 중복도를 세어 $r=r(A)$개다. 이 값들을 $\sigma_i^2$라 하고 $i\le r$에서 $u_i=Av_i/\sigma_i$로 정의한다. 그러면
+**정리 6.7 (특잇값 분해, SVD).** $A\in F^{m\times n}$이고 $s=\min(m,n)$이라 하자. 유니터리행렬 $U\in F^{m\times m}$, $V\in F^{n\times n}$와 직사각 대각행렬 $\Sigma\in\mathbb R^{m\times n}$가 존재하여
 
-$$u_i^*u_j=\frac{v_i^*A^*Av_j}{\sigma_i\sigma_j}
-=\frac{\sigma_j^2}{\sigma_i\sigma_j}\delta_{ij}=\delta_{ij}.$$
+$$
+A=U\Sigma V^*,\qquad
+\sigma_1\ge\cdots\ge\sigma_s\ge0
+$$
 
-$i>r$이면 $\|Av_i\|^2=v_i^*A^*Av_i=0$이어서 $Av_i=0$이다. $u_1,\ldots,u_r$를 $F^m$의 정규직교기저로 확장한다. $U,V$에 각 기저를 열로 모으면 $AV$의 $i$번째 열은 $i\le r$에서 $\sigma_i u_i$, 그 밖에서는 $0$이다. 이 열들은 $U\Sigma$의 열들과 일치한다. 따라서 $AV=U\Sigma$에 $V^*$를 오른쪽에서 곱하면 된다. $\square$
+이다. 여기서 $\Sigma_{ii}=\sigma_i$ ($1\le i\le s$)이고, 그 밖의 원소는 모두 $0$이다. 이 $\sigma_i$를 $A$의 **특잇값**이라 한다. 양의 특잇값의 개수는 대수적 중복도를 포함하여 $r(A)=\operatorname{rank}A$와 같다.
+
+**증명.**
+
+**1. $A^*A$에서 입력 방향과 특잇값을 구한다**
+
+$A^*A$는 $F^n$에서 작용하는 자기수반행렬이고, 모든 $x\in F^n$에 대해
+
+$$
+x^*A^*Ax=(Ax)^*(Ax)=\|Ax\|^2\ge0
+$$
+
+이므로 양의 준정부호다. 또한 $Ax=0$이면 $A^*Ax=0$이고, 역으로 $A^*Ax=0$이면 위 등식에 의해 $\|Ax\|^2=0$이어서 $Ax=0$이다. 따라서 $\ker(A^*A)=\ker A$이다. 두 사상의 정의역이 모두 $F^n$이므로 차원정리에 의해 $r(A^*A)=r(A)$이다.
+
+$r=r(A)$라 두자. 스펙트럼 정리에 의해 $A^*A$의 정규직교 고유기저 $v_1,\ldots,v_n$을 잡을 수 있다. $A^*A$는 양의 준정부호이므로 고윳값은 모두 음이 아니고, 대각화했을 때 비영 대각원소의 개수가 계수와 같으므로 양의 고윳값은 정확히 $r$개다. 양의 고윳값을 내림차순으로 놓으면
+
+$$
+A^*Av_i=
+\begin{cases}
+\sigma_i^2v_i,&1\le i\le r,\\
+0,&r<i\le n,
+\end{cases}
+\qquad
+\sigma_1\ge\cdots\ge\sigma_r>0.
+$$
+
+$r\le s$이므로 $r<i\le s$에서는 $\sigma_i=0$으로 둔다. $n>m$이라면 $A^*A$에는 직사각 대각선의 길이 $s$에 반영되는 고윳값 외에도 $n-s$개의 영 고윳값이 더 있다.
+
+**2. 양의 특잇값에 대응하는 출력 방향을 구한다**
+
+$i\le r$이면 $\|Av_i\|^2=v_i^*A^*Av_i=\sigma_i^2$이다. 따라서 $Av_i$는 길이가 $\sigma_i$인 비영벡터이고, 이를 정규화하여
+
+$$
+u_i=\frac{Av_i}{\sigma_i}
+$$
+
+로 둔다. 이 벡터들이 정규직교한다는 것은 다음 계산에서 확인된다.
+
+$$
+u_i^*u_j
+=\frac{(Av_i)^*(Av_j)}{\sigma_i\sigma_j}
+=\frac{v_i^*A^*Av_j}{\sigma_i\sigma_j}
+=\frac{\sigma_j^2}{\sigma_i\sigma_j}v_i^*v_j.
+$$
+
+$i\ne j$이면 $v_i^*v_j=0$이고, $i=j$이면 분수와 내적이 각각 $1$이다. 따라서 $u_1,\ldots,u_r$는 정규직교한다.
+
+한편 $i>r$이면 $\|Av_i\|^2=v_i^*A^*Av_i=0$이므로 $Av_i=0$이다. 출력공간에서 아직 필요한 벡터 $u_{r+1},\ldots,u_m$은 $u_1,\ldots,u_r$의 직교여공간에서 골라 전체 정규직교기저를 완성한다. $r=0$이면 $A=0$이므로 입력공간과 출력공간에서 각각 임의의 정규직교기저를 택할 수 있다.
+
+**3. 두 기저를 행렬로 모은다**
+
+$U=[u_1\ \cdots\ u_m]$, $V=[v_1\ \cdots\ v_n]$으로 두면 두 행렬은 유니터리다. $AV$의 $i$번째 열은 $Av_i$이고, $U\Sigma$의 $i$번째 열은 $i\le r$이면 $\sigma_i u_i$, $i>r$이면 $0$이다. 따라서 모든 열이 일치하여 $AV=U\Sigma$이다. 오른쪽에서 $V^*$를 곱하면 $A=U\Sigma V^*$를 얻는다. $\square$
+
+#### 분해가 주는 좌표 표현과 부분공간
+
+$U_r=[u_1\ \cdots\ u_r]$, $V_r=[v_1\ \cdots\ v_r]$, $\Sigma_r=\operatorname{diag}(\sigma_1,\ldots,\sigma_r)$로 두면, 양의 특잇값에 해당하는 항만 모아 **compact SVD**를 얻는다.
+
+$$
+A=U_r\Sigma_rV_r^*
+=\sum_{i=1}^r \sigma_i u_i v_i^*.
+$$
+
+임의의 $x\in F^n$에 적용하면
+
+$$
+Ax=\sum_{i=1}^r \sigma_i(v_i^*x)u_i.
+$$
+
+여기서 $v_i^*x$는 입력의 $v_i$ 방향 좌표이고, $\sigma_i(v_i^*x)$는 출력의 $u_i$ 방향 좌표다. $i>r$에 해당하는 입력 성분은 $A$를 적용하면 사라진다.
+
+$i\le r$에서는 $Av_i=\sigma_i u_i$와 함께
+
+$$
+A^*u_i
+=\frac{A^*Av_i}{\sigma_i}
+=\sigma_i v_i
+$$
+
+도 성립한다. 따라서 $AA^*u_i=\sigma_i^2u_i$이다. 이로써 같은 양의 특잇값 제곱 $\sigma_i^2$가 $A^*A$에서는 입력 방향 $v_i$에, $AA^*$에서는 출력 방향 $u_i$에 대응함을 확인할 수 있다.
+
+예를 들어 $\ker A$에 속하려면 독립인 $u_i$의 계수 $\sigma_i(v_i^*x)$가 모두 $0$이어야 한다. 즉 $V$ 좌표의 첫 $r$개가 $0$이다. $A$가 자기수반이면 고윳값 $\lambda_i$의 절댓값이 특잇값이며, 이는 $A^*A=A^2$에서 따른다. 양의 준정부호이면 $U=V$로 스펙트럼 분해와 일치시킬 수 있다. 정사각 $A$에서는 유니터리행렬의 행렬식 절댓값이 $1$이므로 $|\det A|=\prod_{i=1}^n\sigma_i$이다. 이 곱에는 영 특잇값도 포함한다.
+
+| 공간 | 정규직교기저 | 근거 |
+|---|---|---|
+| $\operatorname{im}A$ | $u_1,\ldots,u_r$ | $Ax$의 전개식과 $u_i=Av_i/\sigma_i$ |
+| $\ker A$ | $v_{r+1},\ldots,v_n$ | $Ax=0$일 조건은 $v_i^*x=0$ ($i\le r$)이라는 것 |
+| $\operatorname{im}A^*=(\ker A)^\perp$ | $v_1,\ldots,v_r$ | compact SVD의 수반과 $A^*u_i=\sigma_i v_i$ |
+| $\ker A^*=(\operatorname{im}A)^\perp$ | $u_{r+1},\ldots,u_m$ | 출력공간의 정규직교기저 확장 |
+
+한편, $A$의 특잇값 분해는 여러 가지 형태로 나타낼 수 있다. 각 형태에서 포함하는 성분은 위 표와 같다.
 
 | 형태 | 세 인수의 크기 | 포함하는 성분 |
 |---|---|---|
@@ -873,21 +963,6 @@ $i>r$이면 $\|Av_i\|^2=v_i^*A^*Av_i=0$이어서 $Av_i=0$이다. $u_1,\ldots,u_r
 | economy | $m\times s$, $s\times s$, $s\times n$ | $s$개 대각성분 |
 | compact | $m\times r$, $r\times r$, $r\times n$ | 양의 특잇값 $r$개 |
 | 절단 | $m\times k$, $k\times k$, $k\times n$ | 앞의 $k$개 성분 |
-
-문헌에서 reduced SVD의 뜻은 달라질 수 있으므로 인수의 차원을 함께 적는다. compact SVD에서
-
-$$A=\sum_{i=1}^r \sigma_i u_i v_i^*,\qquad A^*u_i=\frac{A^*Av_i}{\sigma_i}=\sigma_i v_i.$$
-
-$A^*A=V\Sigma^*\Sigma V^*$와 $AA^*=U\Sigma\Sigma^*U^*$를 얻으므로 양쪽의 비영 고윳값은 모두 $\sigma_i^2$다. $Ax=\sum_{i\le r}\sigma_i(v_i^*x)u_i$와 그 수반 공식을 이용하면 네 부분공간의 정규직교기저를 읽을 수 있다.
-
-| 부분공간 | 기저 |
-|---|---|
-| $\text{im}A$ | $u_1,\ldots,u_r$ |
-| $\ker A^*$ | $u_{r+1},\ldots,u_m$ |
-| $\text{im}A^*$ | $v_1,\ldots,v_r$ |
-| $\ker A$ | $v_{r+1},\ldots,v_n$ |
-
-예를 들어 $\ker A$에 속하려면 독립인 $u_i$의 계수 $\sigma_i(v_i^*x)$가 모두 $0$이어야 한다. 즉 $V$ 좌표의 첫 $r$개가 $0$이다. $A$가 자기수반이면 고윳값 $\lambda_i$의 절댓값이 특잇값이며, 이는 $A^*A=A^2$에서 따른다. 양의 준정부호이면 $U=V$로 스펙트럼 분해와 일치시킬 수 있다. 정사각 $A$에서는 유니터리행렬의 행렬식 절댓값이 $1$이므로 $|\det A|=\prod_{i=1}^n\sigma_i$이다. 이 곱에는 영 특잇값도 포함한다.
 
 **예제 6.5.** 예제 6.4의 $A$에 대해
 
@@ -902,11 +977,91 @@ $$
 
 $A^Tu_3=0$의 두 식은 $u_{31}+u_{33}=u_{31}+u_{32}=0$이므로 $u_3=(1,-1,-1)^T/\sqrt3$을 택할 수 있다. $U=[u_1\ u_2\ u_3]$, $V=[v_1\ v_2]$, $\Sigma=\begin{pmatrix}\sqrt3&0\\0&1\\0&0\end{pmatrix}$이다. $AV=[\sqrt3 u_1\ u_2]=U\Sigma$로 검산된다. 특잇값이 양수일 때 $u_i,v_i$에 같은 단위 절댓값의 스칼라를 곱해도 $u_iv_i^*$는 같다.
 
-**극분해.** $H=(A^*A)^{1/2}=V_r\Sigma_r V_r^*$, $J=U_rV_r^*$로 두면
+### 6.3.2. 오른쪽 극분해
 
-$$A=JH,\qquad J^*J=V_rV_r^*,\qquad JJ^*=U_rU_r^*.$$
+SVD에서는 입력의 $v_i$ 방향이 $\sigma_i$배로 조정되어 출력의 $u_i$ 방향으로 옮겨진다. **오른쪽 극분해**는 이 작용을 두 사상의 합성으로 표현한다. $H$가 입력공간 안에서 각 방향의 길이를 조정하고, $J$가 살아남는 입력 방향을 출력공간으로 옮긴다.
 
-첫 식은 $V_r^*V_r=I_r$를 곱에 적용하면 얻는다. $J$는 $\text{im}A^*$에서 길이를 보존하고 $\ker A$에서는 $0$으로 작용한다. 이 성질을 갖는 사상을 부분등거리사상이라 한다. $J$는 $Hv_i=\sigma_i v_i$ ($i\le r$)에서 $Jv_i=Av_i/\sigma_i$로 결정되고, 나머지 $v_i$에서는 $0$으로 정해지므로 이 조건 아래 유일하다. 정사각 가역행렬에서는 $J$가 유니터리이며, 특이 정사각행렬에서도 $U V^*$를 사용해 유니터리 인수를 택할 수 있다. 이 확장에서는 핵 위의 작용을 선택할 수 있다.
+**정리 (오른쪽 극분해).** $A\in F^{m\times n}$에 대해
+
+$$
+H=(A^*A)^{1/2}\in F^{n\times n},\qquad
+J=U_rV_r^*\in F^{m\times n}
+$$
+
+로 두면 $A=JH$이다. 여기서 제곱근은 §6.2.1에서 정의한 유일한 양의 준정부호 제곱근이다. $J$는 $(\ker A)^\perp$에서 길이를 보존하고 $\ker A$에서 $0$으로 작용한다. $H$를 위와 같이 정하고 **$\ker A$에서 $J=0$**을 요구하면 $J$는 유일하다. $r=0$이면 $H=0$, $J=0$이다.
+
+**증명.** SVD에서 $A^*A=V_r\Sigma_r^2V_r^*$이므로, 그 양의 준정부호 제곱근은
+
+$$
+H=V_r\Sigma_rV_r^*
+$$
+
+이다. 실제로 $H$는 $v_i$에 $i\le r$이면 $\sigma_i$를 곱하고 $i>r$이면 $0$으로 보낸다. 따라서 $H$는 양의 준정부호이고, 제곱하면 각 $v_i$에서 $A^*A$와 같은 작용을 한다. 특히 $\ker H=\ker A$이다.
+
+이제 $V_r^*V_r=I_r$를 사용하면
+
+$$
+JH=(U_rV_r^*)(V_r\Sigma_rV_r^*)
+=U_r\Sigma_rV_r^*=A
+$$
+
+이다. 또 $U_r^*U_r=V_r^*V_r=I_r$이므로
+
+$$
+J^*J=V_rV_r^*,\qquad JJ^*=U_rU_r^*.
+$$
+
+첫 행렬은 입력공간에서 $(\ker A)^\perp$로의 정사영이고, 둘째 행렬은 출력공간에서 $\operatorname{im}A$로의 정사영이다. 따라서 $x\in(\ker A)^\perp$이면 $J^*Jx=x$이므로
+
+$$
+\|Jx\|^2=x^*J^*Jx=x^*x=\|x\|^2
+$$
+
+이다. $x\in\ker A$이면 $V_r^*x=0$이므로 $Jx=0$이다. 또한 $Jv_i=u_i$ ($i\le r$)이므로 $J$는 $(\ker A)^\perp$를 $\operatorname{im}A$ 위로 보낸다. 이처럼 자신의 핵의 직교여공간에서 길이를 보존하는 선형사상을 **부분등거리사상**이라 한다.
+
+유일성을 보이기 위해 다른 행렬 $\widetilde J$가 $A=\widetilde JH$를 만족하고 $\ker A$에서 $0$으로 작용한다고 하자. $i\le r$에서는
+
+$$
+\sigma_i\widetilde Jv_i
+=\widetilde JHv_i
+=Av_i
+=\sigma_i u_i
+$$
+
+이고 $\sigma_i>0$이므로 $\widetilde Jv_i=u_i=Jv_i$이다. $i>r$에서는 $v_i\in\ker A$이므로 $\widetilde Jv_i=0=Jv_i$이다. 두 사상이 입력공간의 전체 기저에서 일치하므로 $\widetilde J=J$이다. $\square$
+
+#### 정사각행렬에서 유니터리 인수를 택하는 경우
+
+$A$가 정사각 가역이면 $\ker A=\{0\}$이고 $r=n$이므로 $J=UV^*$는 유니터리다. 이때 $H$도 가역이어서 $J=AH^{-1}$로 유일하게 결정된다.
+
+$A$가 특이한 정사각행렬이면 위에서 구성한 $J=U_rV_r^*$는 $\ker A$를 $0$으로 보낸다. 한편 완전 SVD의 $U,V$를 이용해 $Q=UV^*$로 두면, $Q$는 유니터리이고 $A=QH$도 성립한다. 실제로 $i\le r$에서는 $QHv_i=\sigma_i Qv_i=\sigma_i u_i=Av_i$이고, $i>r$에서는 $Hv_i=0$이어서 $QHv_i=0=Av_i$이다.
+
+이 경우 $Q$는 $J$가 $(\ker A)^\perp$에서 하는 작용을 그대로 유지하면서, **$\ker A$를 $(\operatorname{im}A)^\perp$로 등거리 동형이 되도록** 확장한다. 두 공간의 차원이 모두 $n-r$이므로 각각의 정규직교기저를 대응시키면 된다. $H$가 $\ker A$를 먼저 $0$으로 보내므로, 이 확장에서 핵 위의 작용을 어떻게 택하더라도 곱 $QH$는 같다.
+
+**예제**
+
+다음 $3\times2$ 실수행렬을 생각하자.
+
+$$
+A=\begin{pmatrix}1&1\\0&0\\0&0\end{pmatrix},
+\qquad
+A^TA=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+$$
+
+직접 곱해 보면 $v_1=(1,1)^T/\sqrt2$와 $v_2=(1,-1)^T/\sqrt2$는 $A^TA$의 정규직교 고유벡터이고, 대응 고윳값은 각각 $2,0$이다. 따라서 특잇값은 $\sqrt2,0$이다. $Av_1=\sqrt2(1,0,0)^T$이므로 $u_1=(1,0,0)^T$이고, $Av_2=0$이다. 따라서 compact SVD는 $A=\sqrt2\,u_1v_1^T$이다.
+
+오른쪽 극분해의 두 인수는
+
+$$
+H=\sqrt2\,v_1v_1^T
+=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\qquad
+J=u_1v_1^T
+=\frac1{\sqrt2}\begin{pmatrix}1&1\\0&0\\0&0\end{pmatrix}
+$$
+
+이다. 임의의 입력 $x=\alpha v_1+\beta v_2$에 대해 $Hx=\sqrt2\,\alpha v_1$이고, $J$는 단위벡터 $v_1$을 단위벡터 $u_1$로 보낸다. 따라서 $JHx=\sqrt2\,\alpha u_1=Ax$이다. 이 예에서 $H$는 살아남는 방향의 배율 $\sqrt2$를 담당하고, $J$는 그 방향을 $\mathbb R^2$의 $\operatorname{span}(v_1)$에서 $\mathbb R^3$의 $\operatorname{span}(u_1)$로 옮긴다.
+
 
 ## 6.4. 행렬 노름, 조건수와 저계수 근사
 
@@ -984,7 +1139,7 @@ $$A_1=\sqrt3u_1v_1^T=\begin{pmatrix}1&1\\1/2&1/2\\1/2&1/2\end{pmatrix}.$$
 
 차이행렬은 $\begin{pmatrix}0&0\\-1/2&1/2\\1/2&-1/2\end{pmatrix}=u_2v_2^T$이므로 두 노름의 오차는 모두 $1$이다. 특잇값이 경계에서 같으면 서로 다른 최적 근사가 나올 수 있다. 예를 들어 $I_2$의 계수 $1$ 근사에서 $\text{diag}(1,0)$과 $\text{diag}(0,1)$은 각각 두 노름에서 오차 $1$을 달성한다.
 
-### 6.4.3. 특잇값의 섭동(과 수치적 계수
+### 6.4.3. 특잇값의 섭동(perturbation)과 수치적 계수
 
 **정리 6.9.** $A,E\in F^{m\times n}$이고 $1\le k\le\min(m,n)$이면
 
@@ -1013,7 +1168,7 @@ $$
 AGA=A
 $$
 
-를 만족하면 $G$를 **$A$의 일반화역행렬**이라 한다. 이 조건이 뜻하는 바는 $\operatorname{im}A$의 임의의 벡터 $y=Ax$에 대해 $Gy$가 $y$의 원상 하나를 준다는 것이다. 실제로 $A(Gy)=AGAx=Ax=y$이다.
+를 만족하면 $G$를 **$A$의 일반화역행렬**이라 한다. 이 조건이 뜻하는 바는 $\text{im}A$의 임의의 벡터 $y=Ax$에 대해 $Gy$가 $y$의 원상 하나를 준다는 것이다. 실제로 $A(Gy)=AGAx=Ax=y$이다.
 
 $AG$는 $F^m$에서, $GA$는 $F^n$에서 작용하는 사상이다. 두 사상은 모두 멱등이다.
 
@@ -1024,7 +1179,7 @@ $$
 
 따라서 두 사상은 각각 자신의 상으로의 사영이다. 이때 **$AG$의 상**과 **$GA$의 핵**은 다음과 같이 결정된다.
 
-- **$\operatorname{im}(AG)=\operatorname{im}A$.** 임의의 $y\in F^m$에 대해 $AGy=A(Gy)\in\operatorname{im}A$이다. 반대로 $y\in\operatorname{im}A$이면 $y=Ax$로 쓸 수 있고 $AGy=AGAx=Ax=y$이다. 따라서 $\operatorname{im}A$의 모든 벡터가 $AG$의 출력으로도 나타난다.
+- **$\text{im}(AG)=\text{im}A$.** 임의의 $y\in F^m$에 대해 $AGy=A(Gy)\in\text{im}A$이다. 반대로 $y\in\text{im}A$이면 $y=Ax$로 쓸 수 있고 $AGy=AGAx=Ax=y$이다. 따라서 $\text{im}A$의 모든 벡터가 $AG$의 출력으로도 나타난다.
 - **$\ker(GA)=\ker A$.** $Ax=0$이면 $GAx=G0=0$이다. 반대로 $GAx=0$이면 왼쪽에서 $A$를 곱하여 $Ax=AGAx=0$을 얻는다.
 
 $A$가 정사각 가역행렬이면 $AGA=A$의 양쪽에 각각 $A^{-1}$을 곱해 $G=A^{-1}$을 얻는다. 일반화역행렬은 여러 개일 수 있고, 그에 따라 사영의 방향도 달라질 수 있다. 예를 들어
@@ -1035,7 +1190,7 @@ A=\begin{pmatrix}1&0\\0&0\end{pmatrix},
 G=\begin{pmatrix}g_{11}&g_{12}\\g_{21}&g_{22}\end{pmatrix}
 $$
 
-이면 $AGA=\operatorname{diag}(g_{11},0)$이다. 따라서 $g_{11}=1$인 모든 $G$가 일반화역행렬이다. 이 가운데 $G=\begin{pmatrix}1&1\\0&0\end{pmatrix}$를 택하면 $AG=G$이고, $(AG)^*\ne AG$이다. 이 경우 $AG$는 $(y_1,y_2)^T$를 $(y_1+y_2,0)^T$로 보내는 사영이다. 상은 첫째 좌표축이고, 그 축으로의 정사영은 $(y_1,y_2)^T$를 $(y_1,0)^T$로 보낸다.
+이면 $AGA=\text{diag}(g_{11},0)$이다. 따라서 $g_{11}=1$인 모든 $G$가 일반화역행렬이다. 이 가운데 $G=\begin{pmatrix}1&1\\0&0\end{pmatrix}$를 택하면 $AG=G$이고, $(AG)^*\ne AG$이다. 이 경우 $AG$는 $(y_1,y_2)^T$를 $(y_1+y_2,0)^T$로 보내는 사영이다. 상은 첫째 좌표축이고, 그 축으로의 정사영은 $(y_1,y_2)^T$를 $(y_1,0)^T$로 보낸다.
 
 ### Moore–Penrose 역행렬의 존재와 유일성
 
@@ -1047,7 +1202,7 @@ $$
 
 이 네 조건을 **Penrose 조건**이라 한다. 이를 만족하는 유일한 행렬을 **Moore–Penrose 역행렬**이라 하며 $A^+$로 표기한다.
 
-$r=\operatorname{rank}A>0$이고 $A=U_r\Sigma_r V_r^*$가 compact SVD이면
+$r=\text{rank}A>0$이고 $A=U_r\Sigma_r V_r^*$가 compact SVD이면
 
 $$
 A^+=V_r\Sigma_r^{-1}U_r^*
@@ -1093,9 +1248,9 @@ $r=0$이면 $A=0$이다. 이때 $G=0$은 네 조건을 모두 만족하고, $GAG
 2. 유일성  
 네 조건을 만족하는 행렬을 $G,H$라 하자. 먼저 $AG=AH$와 $GA=HA$를 각각 보인다.
 
-**$AG$와 $AH$는 같은 상을 갖는 정사영이다.** 일반화역행렬의 성질에 의해 둘 다 멱등이고, 세 번째 Penrose 조건에 의해 자기수반이다. 따라서 둘 다 정사영이다. 앞에서 $\operatorname{im}(AG)=\operatorname{im}A$임을 보였고, $H$에도 같은 논리를 적용하면 $\operatorname{im}(AH)=\operatorname{im}A$이다. 같은 부분공간에 대한 정사영은 유일하므로 $AG=AH$이다.
+**$AG$와 $AH$는 같은 상을 갖는 정사영이다.** 일반화역행렬의 성질에 의해 둘 다 멱등이고, 세 번째 Penrose 조건에 의해 자기수반이다. 따라서 둘 다 정사영이다. 앞에서 $\text{im}(AG)=\text{im}A$임을 보였고, $H$에도 같은 논리를 적용하면 $\text{im}(AH)=\text{im}A$이다. 같은 부분공간에 대한 정사영은 유일하므로 $AG=AH$이다.
 
-**$GA$와 $HA$는 같은 핵을 갖는 정사영이다.** 둘 다 멱등이고, 네 번째 Penrose 조건에 의해 자기수반이다. 또한 $\ker(GA)=\ker(HA)=\ker A$이다. 정사영 $P$는 임의의 $x$를 $Px\in\operatorname{im}P$와 $x-Px\in\ker P$로 직교분해하므로 $\operatorname{im}P=(\ker P)^\perp$이다. 따라서 $GA$와 $HA$의 상은 모두 $(\ker A)^\perp$이고, 정사영의 유일성에 의해 $GA=HA$이다.
+**$GA$와 $HA$는 같은 핵을 갖는 정사영이다.** 둘 다 멱등이고, 네 번째 Penrose 조건에 의해 자기수반이다. 또한 $\ker(GA)=\ker(HA)=\ker A$이다. 정사영 $P$는 임의의 $x$를 $Px\in\text{im}P$와 $x-Px\in\ker P$로 직교분해하므로 $\text{im}P=(\ker P)^\perp$이다. 따라서 $GA$와 $HA$의 상은 모두 $(\ker A)^\perp$이고, 정사영의 유일성에 의해 $GA=HA$이다.
 
 이제 $GAG=G$에서 시작하여 방금 얻은 두 등식을 차례로 사용하면
 
@@ -1105,7 +1260,7 @@ $$
 
 이다. 두 번째 등식에서는 $AG=AH$를, 네 번째 등식에서는 $GA=HA$를 사용했다. 마지막 등식은 $H$의 두 번째 Penrose 조건이다. 따라서 네 조건을 만족하는 행렬은 유일하다. $\square$
 
-이 증명에서 두 정사영의 역할도 드러난다. **$AA^+$는 출력공간 $F^m$을 $\operatorname{im}A$로 정사영하고, $A^+A$는 입력공간 $F^n$을 $(\ker A)^\perp$로 정사영한다.** 따라서 임의의 $b\in F^m$에 대해 $A(A^+b)$는 $b$를 $A$의 열공간에 정사영한 벡터다.
+이 증명에서 두 정사영의 역할도 드러난다. **$AA^+$는 출력공간 $F^m$을 $\text{im}A$로 정사영하고, $A^+A$는 입력공간 $F^n$을 $(\ker A)^\perp$로 정사영한다.** 따라서 임의의 $b\in F^m$에 대해 $A(A^+b)$는 $b$를 $A$의 열공간에 정사영한 벡터다.
 
 **따름정리 (공식과 최소노름해).** SVD에서 $A^*A=V_r\Sigma_r^2 V_r^*$이고 $AA^*=U_r\Sigma_r^2 U_r^*$이므로
 
@@ -1265,17 +1420,6 @@ $$
 **문제 3. 합동과 관성.** $A=\text{diag}(2,-3,0)$에 대해 가역 대각행렬 $C$를 골라 $C^TAC=\text{diag}(1,-1,0)$으로 만들고 관성을 확인하라.
 
 **풀이.** $C=\text{diag}(1/\sqrt2,1/\sqrt3,1)$로 두면 대각곱은 $(2/2,-3/3,0)=(1,-1,0)$이다. 두 행렬의 양·음·영 고윳값 개수는 모두 $(1,1,1)$이다.
-
-## 원문에 있던 주요 주제의 위치
-
-| 원문의 주제 | 개정 위치 |
-|---|---|
-| Gram 행렬의 계수와 정부호성, 주행렬식 판정 | §6.1 |
-| 제곱근과 Newton 반복, LU·LDU·Cholesky·QR | §6.2 |
-| 특잇값 분해의 차원·네 기본 부분공간·행렬식 | §6.3 |
-| 행렬 노름, Schur 삼각화, 절단 SVD | §6.4 |
-| 일반화역행렬과 Moore–Penrose 역행렬, 최소노름해 | §6.5 |
-| Rayleigh 몫, Loewner 순서, Hadamard·Minkowski 부등식과 등호 조건 | §6.6 |
 
 ## 참고문헌
 
