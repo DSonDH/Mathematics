@@ -866,7 +866,7 @@ A=U\Sigma V^*,\qquad
 \sigma_1\ge\cdots\ge\sigma_s\ge0
 $$
 
-이다. 여기서 $\Sigma_{ii}=\sigma_i$ ($1\le i\le s$)이고, 그 밖의 원소는 모두 $0$이다. 이 $\sigma_i$를 $A$의 **특잇값**이라 한다. 양의 특잇값의 개수는 대수적 중복도를 포함하여 $r(A)=\operatorname{rank}A$와 같다.
+이다. 여기서 $\Sigma_{ii}=\sigma_i$ ($1\le i\le s$)이고, 그 밖의 원소는 모두 $0$이다. 이 $\sigma_i$를 $A$의 **특잇값**이라 한다. 양의 특잇값의 개수는 대수적 중복도를 포함하여 $r(A)=\text{rank}A$와 같다.
 
 **증명.**
 
@@ -921,7 +921,7 @@ $U=[u_1\ \cdots\ u_m]$, $V=[v_1\ \cdots\ v_n]$으로 두면 두 행렬은 유니
 
 #### 분해가 주는 좌표 표현과 부분공간
 
-$U_r=[u_1\ \cdots\ u_r]$, $V_r=[v_1\ \cdots\ v_r]$, $\Sigma_r=\operatorname{diag}(\sigma_1,\ldots,\sigma_r)$로 두면, 양의 특잇값에 해당하는 항만 모아 **compact SVD**를 얻는다.
+$U_r=[u_1\ \cdots\ u_r]$, $V_r=[v_1\ \cdots\ v_r]$, $\Sigma_r=\text{diag}(\sigma_1,\ldots,\sigma_r)$로 두면, 양의 특잇값에 해당하는 항만 모아 **compact SVD**를 얻는다.
 
 $$
 A=U_r\Sigma_rV_r^*
@@ -950,10 +950,10 @@ $$
 
 | 공간 | 정규직교기저 | 근거 |
 |---|---|---|
-| $\operatorname{im}A$ | $u_1,\ldots,u_r$ | $Ax$의 전개식과 $u_i=Av_i/\sigma_i$ |
+| $\text{im}A$ | $u_1,\ldots,u_r$ | $Ax$의 전개식과 $u_i=Av_i/\sigma_i$ |
 | $\ker A$ | $v_{r+1},\ldots,v_n$ | $Ax=0$일 조건은 $v_i^*x=0$ ($i\le r$)이라는 것 |
-| $\operatorname{im}A^*=(\ker A)^\perp$ | $v_1,\ldots,v_r$ | compact SVD의 수반과 $A^*u_i=\sigma_i v_i$ |
-| $\ker A^*=(\operatorname{im}A)^\perp$ | $u_{r+1},\ldots,u_m$ | 출력공간의 정규직교기저 확장 |
+| $\text{im}A^*=(\ker A)^\perp$ | $v_1,\ldots,v_r$ | compact SVD의 수반과 $A^*u_i=\sigma_i v_i$ |
+| $\ker A^*=(\text{im}A)^\perp$ | $u_{r+1},\ldots,u_m$ | 출력공간의 정규직교기저 확장 |
 
 한편, $A$의 특잇값 분해는 여러 가지 형태로 나타낼 수 있다. 각 형태에서 포함하는 성분은 위 표와 같다.
 
@@ -1011,13 +1011,13 @@ $$
 J^*J=V_rV_r^*,\qquad JJ^*=U_rU_r^*.
 $$
 
-첫 행렬은 입력공간에서 $(\ker A)^\perp$로의 정사영이고, 둘째 행렬은 출력공간에서 $\operatorname{im}A$로의 정사영이다. 따라서 $x\in(\ker A)^\perp$이면 $J^*Jx=x$이므로
+첫 행렬은 입력공간에서 $(\ker A)^\perp$로의 정사영이고, 둘째 행렬은 출력공간에서 $\text{im}A$로의 정사영이다. 따라서 $x\in(\ker A)^\perp$이면 $J^*Jx=x$이므로
 
 $$
 \|Jx\|^2=x^*J^*Jx=x^*x=\|x\|^2
 $$
 
-이다. $x\in\ker A$이면 $V_r^*x=0$이므로 $Jx=0$이다. 또한 $Jv_i=u_i$ ($i\le r$)이므로 $J$는 $(\ker A)^\perp$를 $\operatorname{im}A$ 위로 보낸다. 이처럼 자신의 핵의 직교여공간에서 길이를 보존하는 선형사상을 **부분등거리사상**이라 한다.
+이다. $x\in\ker A$이면 $V_r^*x=0$이므로 $Jx=0$이다. 또한 $Jv_i=u_i$ ($i\le r$)이므로 $J$는 $(\ker A)^\perp$를 $\text{im}A$ 위로 보낸다. 이처럼 자신의 핵의 직교여공간에서 길이를 보존하는 선형사상을 **부분등거리사상**이라 한다.
 
 유일성을 보이기 위해 다른 행렬 $\widetilde J$가 $A=\widetilde JH$를 만족하고 $\ker A$에서 $0$으로 작용한다고 하자. $i\le r$에서는
 
@@ -1036,7 +1036,7 @@ $A$가 정사각 가역이면 $\ker A=\{0\}$이고 $r=n$이므로 $J=UV^*$는 �
 
 $A$가 특이한 정사각행렬이면 위에서 구성한 $J=U_rV_r^*$는 $\ker A$를 $0$으로 보낸다. 한편 완전 SVD의 $U,V$를 이용해 $Q=UV^*$로 두면, $Q$는 유니터리이고 $A=QH$도 성립한다. 실제로 $i\le r$에서는 $QHv_i=\sigma_i Qv_i=\sigma_i u_i=Av_i$이고, $i>r$에서는 $Hv_i=0$이어서 $QHv_i=0=Av_i$이다.
 
-이 경우 $Q$는 $J$가 $(\ker A)^\perp$에서 하는 작용을 그대로 유지하면서, **$\ker A$를 $(\operatorname{im}A)^\perp$로 등거리 동형이 되도록** 확장한다. 두 공간의 차원이 모두 $n-r$이므로 각각의 정규직교기저를 대응시키면 된다. $H$가 $\ker A$를 먼저 $0$으로 보내므로, 이 확장에서 핵 위의 작용을 어떻게 택하더라도 곱 $QH$는 같다.
+이 경우 $Q$는 $J$가 $(\ker A)^\perp$에서 하는 작용을 그대로 유지하면서, **$\ker A$를 $(\text{im}A)^\perp$로 등거리 동형이 되도록** 확장한다. 두 공간의 차원이 모두 $n-r$이므로 각각의 정규직교기저를 대응시키면 된다. $H$가 $\ker A$를 먼저 $0$으로 보내므로, 이 확장에서 핵 위의 작용을 어떻게 택하더라도 곱 $QH$는 같다.
 
 **예제**
 
@@ -1060,7 +1060,7 @@ J=u_1v_1^T
 =\frac1{\sqrt2}\begin{pmatrix}1&1\\0&0\\0&0\end{pmatrix}
 $$
 
-이다. 임의의 입력 $x=\alpha v_1+\beta v_2$에 대해 $Hx=\sqrt2\,\alpha v_1$이고, $J$는 단위벡터 $v_1$을 단위벡터 $u_1$로 보낸다. 따라서 $JHx=\sqrt2\,\alpha u_1=Ax$이다. 이 예에서 $H$는 살아남는 방향의 배율 $\sqrt2$를 담당하고, $J$는 그 방향을 $\mathbb R^2$의 $\operatorname{span}(v_1)$에서 $\mathbb R^3$의 $\operatorname{span}(u_1)$로 옮긴다.
+이다. 임의의 입력 $x=\alpha v_1+\beta v_2$에 대해 $Hx=\sqrt2\,\alpha v_1$이고, $J$는 단위벡터 $v_1$을 단위벡터 $u_1$로 보낸다. 따라서 $JHx=\sqrt2\,\alpha u_1=Ax$이다. 이 예에서 $H$는 살아남는 방향의 배율 $\sqrt2$를 담당하고, $J$는 그 방향을 $\mathbb R^2$의 $\text{span}(v_1)$에서 $\mathbb R^3$의 $\text{span}(u_1)$로 옮긴다.
 
 
 ## 6.4. 행렬 노름, 조건수와 저계수 근사
