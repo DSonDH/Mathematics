@@ -350,9 +350,9 @@ $$
 **풀이.** $A$는 상삼각행렬이므로 고윳값은 $2,3$이다. $(A-2I)v=0$과 $(A-3I)v=0$을 각각 풀면
 
 $$
-E_2(A)=\operatorname{span}\left\{\begin{pmatrix}1\\0\end{pmatrix}\right\},
+E_2(A)=\text{span}\left\{\begin{pmatrix}1\\0\end{pmatrix}\right\},
 \qquad
-E_3(A)=\operatorname{span}\left\{\begin{pmatrix}1\\1\end{pmatrix}\right\}
+E_3(A)=\text{span}\left\{\begin{pmatrix}1\\1\end{pmatrix}\right\}
 $$
 
 이다. 두 생성벡터는 독립이므로 $\mathbb R^2=E_2(A)\oplus E_3(A)$이다. 다항식 공식을 적용하면
@@ -697,7 +697,7 @@ $$
 
 위 계산은 모두 역으로 할 수 있다. 즉, $Cq=\lambda q$인 비영벡터 $q$를 구했다면 $v=A^{-1/2}q$로 돌려놓아 원래 방정식의 해를 얻는다. 이렇게 하면 두 행렬이 들어가는 문제를 **자기수반행렬 $C$ 하나의 고윳값 문제**로 풀 수 있다.
 
-**정리 5.13에서 구한 $P$와 $D$는 무엇을 담는가?** $Q=[q_1\ \cdots\ q_n]$을 $C$의 정규직교 고유기저로 두고 $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$이라 하자. $P=A^{-1/2}Q$의 제 $i$열은 $v_i=A^{-1/2}q_i$이므로, 위 동치에 따라 $Bv_i=\lambda_iAv_i$이다. 이를 열별로 모으면
+**정리 5.13에서 구한 $P$와 $D$는 무엇을 담는가?** $Q=[q_1\ \cdots\ q_n]$을 $C$의 정규직교 고유기저로 두고 $D=\text{diag}(\lambda_1,\ldots,\lambda_n)$이라 하자. $P=A^{-1/2}Q$의 제 $i$열은 $v_i=A^{-1/2}q_i$이므로, 위 동치에 따라 $Bv_i=\lambda_iAv_i$이다. 이를 열별로 모으면
 
 $$
 BP=APD.
@@ -763,7 +763,7 @@ $$
 따라서 $Bv_i\in E_{\lambda_i}(A)$이다. **$A$의 두 고유공간은 각각 1차원**이므로 $Bv_1=\mu_1v_1$, $Bv_2=\mu_2v_2$인 실수 $\mu_1,\mu_2$가 존재한다. 즉, $P$의 열벡터들이 $A$와 $B$의 공통 고유기저이며,
 
 $$
-P^{-1}BP=\operatorname{diag}(\mu_1,\mu_2).
+P^{-1}BP=\text{diag}(\mu_1,\mu_2).
 $$
 
 $B$의 특성다항식이 $(t-1)(t+1)$이므로, $(\mu_1,\mu_2)$는 $(1,-1)$ 또는 $(-1,1)$이다. 이 순서는 **$A$의 고유벡터 $v_1,v_2$에 $B$의 고윳값을 어떻게 대응시키는지**를 나타낸다.

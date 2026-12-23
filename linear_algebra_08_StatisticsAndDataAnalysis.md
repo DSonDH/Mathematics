@@ -240,38 +240,416 @@ $\Sigma\succ0$이고 $U$의 평균이 $\mu$이면 $Z=\Sigma^{-1/2}(U-\mu)$는 �
 
 ## 8.6. PCA, 저계수 압축과 Ridge
 
+PCA에서는 자료의 변동을 가장 많이 보존하는 방향을 찾아 저차원으로 표현한다. Ridge 회귀에서는 작은 특잇값을 갖는 방향에서 회귀계수가 지나치게 커지는 현상을 억제한다. 두 방법에서 특잇값이 어떤 역할을 하는지는 자료행렬과 회귀계수를 특이벡터 방향으로 나누어 보면 드러난다.
+
 ### 8.6.1. 설명분산과 복원오차
+TODO:
+#### 중심화한 자료와 표본공분산
 
-$X_c=M_1X=U\Sigma V^T$이면 표본공분산은
-
-$$S=V(\Sigma^T\Sigma)V^T/(n-1).$$
-
-따라서 주성분 방향은 오른쪽 특이벡터 $v_i$이고 주성분 점수 $X_cv_i$의 표본분산은 $\sigma_i^2/(n-1)$이다. 단위 방향 $v$의 점수분산은 $v^TSv$이다. 고유기저에서 이 값은 고윳값들의 가중평균이므로 첫 축은 최대 고윳값의 단위 고유벡터로 택한다. 이전 축들에 직교하는 조건을 붙이면 해당 좌표가 $0$이므로 나머지 중 가장 큰 고윳값에 대응하는 축을 택한다. 경계에서 고윳값이 같으면 최적 방향을 여러 방식으로 택할 수 있다.
-
-$Q\in\mathbb R^{p\times k}$, $Q^TQ=I_k$라 하자. 점수행렬은 $X_cQ$이고 설명분산의 합은 $\text{tr}(Q^TSQ)$이다. 각 행의 사영과 잔차가 직교하므로
+$n>1$이고, 자료행렬 $X\in\mathbb R^{n\times p}$의 $i$번째 행이 관측벡터 $x_i^T$라고 하자. 평균벡터 $\bar x$와 중심화행렬 $M_1$을
 
 $$
+\bar x=\frac1n X^T\mathbf1_n,\qquad
+M_1=I_n-\frac1n\mathbf1_n\mathbf1_n^T
+$$
+
+로 두면 중심화 자료행렬은
+
+$$
+X_c=M_1X=X-\mathbf1_n\bar x^T
+$$
+
+이다. 따라서 $X_c$의 $i$번째 행은 $(x_i-\bar x)^T$이고, 각 열의 평균은 $0$이다. 표본공분산행렬은
+
+$$
+S=\frac{1}{n-1}X_c^TX_c
+=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)(x_i-\bar x)^T
+$$
+
+이다.
+
+$X_c$의 완전 SVD를 $X_c=U\Sigma V^T$라 하자. $U^TU=I_n$이므로
+
+$$
+\begin{aligned}
+S
+&=\frac{1}{n-1}(U\Sigma V^T)^T(U\Sigma V^T)\\
+&=\frac{1}{n-1}V\Sigma^TU^TU\Sigma V^T\\
+&=V\left(\frac{\Sigma^T\Sigma}{n-1}\right)V^T.
+\end{aligned}
+$$
+
+$V=[v_1\ \cdots\ v_p]$의 열은 $S$의 정규직교 고유기저다. 특잇값을 내림차순으로 놓고, 필요한 경우 뒤에 $0$을 붙여 $\sigma_1,\ldots,\sigma_p$로 쓰면
+
+$$
+Sv_j=\lambda_jv_j,
+\qquad
+\lambda_j=\frac{\sigma_j^2}{n-1},
+\qquad
+\lambda_1\ge\cdots\ge\lambda_p\ge0.
+$$
+
+#### 한 방향에 대한 점수와 분산
+
+단위벡터 $v\in\mathbb R^p$를 하나 고르자. $i$번째 중심화 관측값의 $v$ 방향 좌표는 $(x_i-\bar x)^Tv$이다. 이 좌표를 모든 관측에 대해 모은 벡터가 **점수벡터** $z=X_cv$이다. $X_c$의 각 열이 중심화되어 있으므로 $z$의 평균도 $0$이다. 따라서 점수의 표본분산은
+
+$$
+\frac{1}{n-1}z^Tz
+=\frac{1}{n-1}(X_cv)^T(X_cv)
+=v^TSv
+$$
+
+이다. 특히 $v=v_j$이면 그 분산은 $\lambda_j=\sigma_j^2/(n-1)$이다.
+
+이제 $v=\sum_{j=1}^p c_jv_j$로 쓰자. $v$가 단위벡터이고 고유기저가 정규직교하므로 $\sum_jc_j^2=1$이다. 따라서
+
+$$
+v^TSv
+=\sum_{i=1}^p\sum_{j=1}^p c_ic_j\lambda_j v_i^Tv_j
+=\sum_{j=1}^p\lambda_jc_j^2
+\le\lambda_1\sum_{j=1}^pc_j^2
+=\lambda_1.
+$$
+
+이 상계는 $v=v_1$에서 달성된다. 따라서 첫 번째 주성분 방향은 최대 고윳값에 대응하는 단위 고유벡터로 택할 수 있다. 이미 $v_1,\ldots,v_{j-1}$을 골랐다면 다음 방향은 이들과 직교해야 하므로 $c_1=\cdots=c_{j-1}=0$이다. 남은 좌표의 가중평균은 $\lambda_j$ 이하이며, $v=v_j$에서 그 값을 달성한다.
+
+고윳값이 중복되면 해당 고유공간 안에서 여러 정규직교 방향을 고를 수 있다. 특히 절단 경계에서 $\lambda_k=\lambda_{k+1}$이면 **보존하는 $k$차원 부분공간 자체도** 여러 가지일 수 있다.
+
+#### 여러 방향의 설명분산과 최대화
+
+$1\le k\le p$라 하고, 정규직교 방향 $q_1,\ldots,q_k$를 모아 $Q=[q_1\ \cdots\ q_k]$로 두자. $Q^TQ=I_k$이고 점수행렬은 $Z=X_cQ\in\mathbb R^{n\times k}$이다. 이 점수들의 표본공분산행렬은
+
+$$
+\frac{Z^TZ}{n-1}
+=\frac{Q^TX_c^TX_cQ}{n-1}
+=Q^TSQ.
+$$
+
+대각성분이 각 점수의 분산이므로 설명분산의 합은 $\text{tr}(Q^TSQ)$이다. 이 값이 상위 $k$개 축에서 최대가 되는 이유를 직접 확인하자. $S=\sum_{i=1}^p\lambda_i v_iv_i^T$를 대입하면
+
+$$
+\text{tr}(Q^TSQ)
+=\sum_{i=1}^p\lambda_i\text{tr}\bigl((Q^Tv_i)(Q^Tv_i)^T\bigr)
+=\sum_{i=1}^p\lambda_i w_i,
+\qquad
+w_i=\|Q^Tv_i\|^2.
+$$
+
+$w_i$는 단위벡터 $v_i$를 $\text{Col}(Q)$에 정사영한 벡터의 길이 제곱이다. 실제로 $\|QQ^Tv_i\|^2=\|Q^Tv_i\|^2$이므로 $0\le w_i\le1$이다. 또한
+
+$$
+\sum_{i=1}^p w_i
+=\text{tr}\left(Q^T\left(\sum_{i=1}^p v_iv_i^T\right)Q\right)
+=\text{tr}(Q^TQ)=k.
+$$
+
+따라서 상위 $k$개에서 사용하지 않은 가중치의 합 $\sum_{i\le k}(1-w_i)$는 나머지 축에 배정한 가중치의 합 $\sum_{i>k}w_i$와 같다. 나머지 축의 고윳값은 모두 $\lambda_k$ 이하이고 상위 축의 고윳값은 모두 $\lambda_k$ 이상이므로
+
+$$
+\sum_{i>k}\lambda_iw_i
+\le\lambda_k\sum_{i>k}w_i
+=\lambda_k\sum_{i\le k}(1-w_i)
+\le\sum_{i\le k}\lambda_i(1-w_i).
+$$
+
+따라서 $\text{tr}(Q^TSQ)\le\sum_{i=1}^k\lambda_i$이다. $Q=V_k=[v_1\ \cdots\ v_k]$로 두면 $i\le k$에서 $w_i=1$, $i>k$에서 $w_i=0$이므로 등호가 성립한다.
+
+#### 정사영으로 복원하기
+
+하나의 중심화 관측벡터 $r_i=x_i-\bar x$를 보자. 저차원 좌표는 $Q^Tr_i$이고, 이 좌표로 원래 $p$차원 공간에서 복원한 벡터는 $QQ^Tr_i$이다. 따라서 전체 자료를 행렬로 모으면 **점수는 $X_cQ$**, **중심화 자료의 복원은 $X_cQQ^T$** 이다.
+
+각 관측에서 사영벡터 $QQ^Tr_i$와 잔차 $r_i-QQ^Tr_i$는 서로 직교한다. 피타고라스 정리를 적용하고 모든 관측에 대해 합하면
+
+$$
+\begin{aligned}
 \|X_c-X_cQQ^T\|_{\mathrm F}^2
-=\|X_c\|_{\mathrm F}^2-\|X_cQ\|_{\mathrm F}^2
-=\|X_c\|_{\mathrm F}^2-(n-1)\text{tr}(Q^TSQ).
+&=\|X_c\|_{\mathrm F}^2-\sum_{i=1}^n\|QQ^Tr_i\|^2\\
+&=\|X_c\|_{\mathrm F}^2-\|X_cQ\|_{\mathrm F}^2\\
+&=\|X_c\|_{\mathrm F}^2-(n-1)\text{tr}(Q^TSQ).
+\end{aligned}
 $$
 
-따라서 최대 설명분산과 최소 복원오차는 동치다. 06의 절단 SVD 정리에 의해 $Q=V_k$에서 $X_cV_kV_k^T=U_k\Sigma_kV_k^T$가 계수 $k$ 이하의 모든 행렬 중 최소 오차를 달성한다. 고유기저로 직접 확인하면 $\text{tr}(Q^TSQ)=\sum_i\lambda_i w_i$, $w_i=\|Q^Tv_i\|^2\in[0,1]$, $\sum_iw_i=k$이다. 내림차순 $\lambda_i$에 대해 $\sum_{i>k}\lambda_iw_i\le\lambda_k\sum_{i>k}w_i=\lambda_k\sum_{i\le k}(1-w_i)\le\sum_{i\le k}\lambda_i(1-w_i)$이므로 상위 축의 선택이 최대다 ($1\le k\le p$).
+첫 항 $\|X_c\|_{\mathrm F}^2$은 $Q$와 무관하다. 따라서 **정사영으로 보존하는 설명분산을 최대화하는 것과 제곱 복원오차를 최소화하는 것은 같은 문제**다.
 
-점수는 $U_k\Sigma_k$이고 원래 공간으로 복원할 때에는 평균행을 다시 더한다. 총분산이 양수이면 누적 설명분산 비율은 $\sum_{i\le k}\sigma_i^2/\sum_i\sigma_i^2$이다. 버린 성분의 제곱합 $\sum_{i>k}\sigma_i^2$는 Frobenius 복원오차 제곱이다.
+$Q=V_k$이면 중심화 자료의 복원은 절단 SVD와 일치한다.
+
+$$
+X_cV_kV_k^T=\sum_{i=1}^{\min(k,r)}\sigma_i u_iv_i^T,
+\qquad r=\text{rank}(X_c).
+$$
+
+06장의 Eckart–Young–Mirsky 정리에 따르면 이 행렬은 정사영으로 얻는 근사뿐 아니라 **계수 $k$ 이하인 모든 행렬** 중에서 Frobenius 복원오차를 최소화한다. $k\le\min(n,p)$이면 점수행렬은 $X_cV_k=U_k\Sigma_k$로도 쓸 수 있다. $k>r$일 때 추가로 보존한 방향의 점수는 모두 $0$이다.
+
+원래 자료의 단위와 위치로 복원하려면 평균행을 다시 더한다.
+
+$$
+\widehat X=X_cV_kV_k^T+\mathbf1_n\bar x^T.
+$$
+
+총분산 $\text{tr}S$가 양수이면 누적 설명분산 비율과 제곱 복원오차는 각각 다음과 같다.
+
+$$
+\frac{\sum_{i=1}^k\lambda_i}{\sum_{i=1}^p\lambda_i}
+=
+\frac{\sum_{i=1}^k\sigma_i^2}{\sum_{i=1}^p\sigma_i^2},
+\qquad
+\|X-\widehat X\|_{\mathrm F}^2
+=\sum_{i>k}\sigma_i^2.
+$$
+
+총분산이 $0$이면 모든 관측은 평균벡터와 같고, 평균행만으로 정확히 복원된다. 이 경우 설명분산 비율은 분모가 $0$이므로 정의되지 않는다.
 
 ### 8.6.2. 저장량과 작은 특잇값
+TODO:
+#### 절단 SVD의 저장량
 
-일반 $m\times n$ 행렬의 원소 수는 $mn$이고, 절단 인수의 저장량은 $km+k+kn$이다. $1000\times800$에서 $k=20$이면 $800000$개 대신 $36020$개를 저장하므로 원소 수 기준 약 $4.50\%$, 약 $22.2:1$이다. 중심화 자료의 복원에는 평균벡터도 필요하다. 실제 파일 크기에는 자료형과 부가정보가 반영된다. 모든 양의 특잇값 $r$개를 보관한 compact SVD는 정확한 복원이고, $k<r$에서는 손실이 생긴다. 이러한 근사는 이미지·신호 압축, 추천시스템, PCA에서 사용된다.
-
-**Ridge 추정량.** $\alpha>0$에서 $\|y-X\beta\|^2+\alpha\|\beta\|^2$의 Hessian은 $2(X^TX+\alpha I)\succ0$이므로 정지점이 유일한 전역 최소점이다. compact SVD $X=U_r\Sigma_rV_r^T$를 대입하면
+일반 $m\times n$ 행렬을 원소 단위로 저장하면 $mn$개가 필요하다. 절단 SVD $U_k\Sigma_kV_k^T$를 저장할 때는 $U_k$의 $mk$개, $V_k$의 $nk$개, $\Sigma_k$의 대각성분 $k$개만 필요하다. 따라서 같은 자료형을 쓴다는 조건에서 저장하는 스칼라의 수는
 
 $$
-\hat\beta_\alpha=(X^TX+\alpha I)^{-1}X^Ty
+mk+k+nk=k(m+n+1)
+$$
+
+이다. 예를 들어 $1000\times800$ 행렬을 $k=20$으로 절단하면
+
+$$
+20(1000+800+1)=36\,020
+$$
+
+개를 저장한다. 원래 $800\,000$개의 약 $4.50\%$이며, 원소 수 기준 압축비는 약 $22.2:1$이다. 중심화 자료라면 복원을 위해 평균벡터도 저장해야 한다. 실제 파일 크기에는 자료형과 부가정보가 반영된다. 양의 특잇값 $r$개를 모두 담은 compact SVD는 정확히 복원하고, $k<r$이면 버린 특잇값의 제곱합만큼 제곱 복원오차가 생긴다.
+
+#### Ridge 추정량을 특이벡터 방향별로 계산하기
+
+$X\in\mathbb R^{n\times p}$와 $y\in\mathbb R^n$에 대해 다음 목적함수를 최소화하자.
+
+$$
+f_\alpha(\beta)=\|y-X\beta\|^2+\alpha\|\beta\|^2,
+\qquad \alpha>0.
+$$
+
+이 식은 절편이 없는 모형에 적용할 수 있고, 절편을 따로 추정할 때는 중심화한 $X,y$에 적용한다. 목적함수를 전개하면
+
+$$
+f_\alpha(\beta)
+=y^Ty-2\beta^TX^Ty+\beta^T(X^TX+\alpha I_p)\beta.
+$$
+
+따라서 그래디언트와 Hessian은
+
+$$
+\nabla f_\alpha(\beta)=2(X^TX+\alpha I_p)\beta-2X^Ty,
+\qquad
+H_{f_\alpha}=2(X^TX+\alpha I_p)
+$$
+
+이다. 임의의 $h\ne0$에서 $h^T(X^TX+\alpha I_p)h=\|Xh\|^2+\alpha\|h\|^2>0$이므로 Hessian은 양의 정부호다. 따라서 정규방정식의 해가 유일한 전역 최소점이다.
+
+$$
+(X^TX+\alpha I_p)\widehat\beta_\alpha=X^Ty.
+$$
+
+이제 $X=U_r\Sigma_rV_r^T$를 compact SVD라 하고, 양의 특잇값과 대응하는 특이벡터를 $\sigma_i,u_i,v_i$라 하자. $Xv_i=\sigma_i u_i$, $X^Tu_i=\sigma_i v_i$이므로
+
+$$
+X^TXv_i=\sigma_i^2v_i,
+\qquad
+X^Ty=\sum_{i=1}^r\sigma_i(u_i^Ty)v_i.
+$$
+
+$\widehat\beta_\alpha=\sum_{i=1}^r c_iv_i+w$, $w\in\ker X$로 분해하여 정규방정식에 대입하면
+
+$$
+\sum_{i=1}^r(\sigma_i^2+\alpha)c_iv_i+\alpha w
+=\sum_{i=1}^r\sigma_i(u_i^Ty)v_i.
+$$
+
+우변은 $\ker X$에 직교하므로 핵 방향의 식은 $\alpha w=0$이다. 따라서 $w=0$이다. 나머지 방향에서는 $(\sigma_i^2+\alpha)c_i=\sigma_i(u_i^Ty)$이므로
+
+$$
+\boxed{
+\widehat\beta_\alpha
 =\sum_{i=1}^r\frac{\sigma_i}{\sigma_i^2+\alpha}(u_i^Ty)v_i.
+}
 $$
 
-$X^Ty=\sum_{i\le r}\sigma_i(u_i^Ty)v_i$이고 $X^TX+\alpha I$가 $v_i$에 $\sigma_i^2+\alpha$를 곱하기 때문이다. 핵 공간에는 우변 성분이 없다. 절단 의사역행렬은 기준 아래 방향을 제거하고 유지한 방향에서 $1/\sigma_i$를 사용한다. Ridge는 각 방향에 $\sigma_i/(\sigma_i^2+\alpha)$를 사용한다. 예를 들어 $X=\text{diag}(1,1/100)$, $y=(0,1)^T$, $\alpha=1/100$이면 통상역 해의 둘째 좌표는 $100$, Ridge 해의 둘째 좌표는 $100/101$이다. $\alpha\downarrow0$이면 위 유한합은 $X^+y$로 수렴한다.
+#### 작은 특잇값에 대한 절단과 Ridge의 효과
+
+$u_i^Ty$는 관측벡터 $y$의 $u_i$ 방향 좌표다. 이 좌표가 회귀계수의 $v_i$ 방향 좌표로 바뀔 때 곱해지는 값은 다음과 같다.
+
+| 방법 | 양의 특잇값 $\sigma_i$에 곱해지는 계수 |
+|---|---|
+| Moore–Penrose 의사역행렬 | $1/\sigma_i$ |
+| 절단 의사역행렬 | 유지한 방향에서 $1/\sigma_i$, 버린 방향에서 $0$ |
+| Ridge | $\sigma_i/(\sigma_i^2+\alpha)$ |
+
+의사역행렬에서는 $\sigma_i$가 작을수록 $u_i$ 방향의 관측 오차가 크게 증폭된다. Ridge의 계수를
+
+$$
+\frac{\sigma_i}{\sigma_i^2+\alpha}
+=
+\frac{\sigma_i^2}{\sigma_i^2+\alpha}\cdot\frac1{\sigma_i}
+$$
+
+로 쓰면, 의사역행렬 해에 방향별 축소율 $\sigma_i^2/(\sigma_i^2+\alpha)$을 적용한다는 점이 보인다. $\sigma_i^2$가 $\alpha$보다 훨씬 작으면 축소율은 $0$에 가깝고, 훨씬 크면 $1$에 가깝다. 이 계산이 다음 티호노프 정칙화 절에서 다루는 **원본 신호 복원에서 잡음 증폭을 줄이는 원리**와 같다.
+
+**예제.** $X=\text{diag}(1,1/100)$, $y=(0,1)^T$, $\alpha=1/100$이라 하자. 역행렬을 적용한 해는 $X^{-1}y=(0,100)^T$이다. Ridge에서는
+
+$$
+X^TX+\alpha I_2
+=\begin{pmatrix}101/100&0\\0&101/10000\end{pmatrix},
+\qquad
+X^Ty=\begin{pmatrix}0\\1/100\end{pmatrix}.
+$$
+
+따라서 첫째 좌표는 $0$이고, 둘째 좌표는 $(1/100)/(101/10000)=100/101$이다. 관측값의 둘째 좌표가 $\delta$만큼 변하면 역행렬 해의 둘째 좌표는 $100\delta$만큼, Ridge 해에서는 $(100/101)\delta$만큼 변한다.
+
+마지막으로 $X,y$를 고정하고 $\alpha\downarrow0$으로 보내면, 각 양의 특잇값에 대해 $\sigma_i/(\sigma_i^2+\alpha)\to1/\sigma_i$이다. 합은 유한하고 핵 방향의 성분은 모든 $\alpha>0$에서 $0$이므로 $\widehat\beta_\alpha\to X^+y$이다. 따라서 이 극한은 **최소제곱해 중 유클리드 노름이 가장 작은 해**다.
+
+### 티호노프 정칙화 (Tikhonov regularization)
+TODO:
+#### 원본 신호 복원과 작은 특잇값의 문제
+
+초점이 맞지 않은 사진에서 원래 장면을 복원한다고 하자. 원본 영상의 픽셀값을 벡터 $x$, 센서가 기록한 픽셀값을 벡터 $y$로 나타내면, 관측 과정을 다음과 같이 모델링할 수 있다.
+
+$$
+y=Ax+\varepsilon.
+$$
+
+여기서 $A$는 원본 신호가 센서에 전달되는 과정을 나타내는 행렬이고, $\varepsilon$은 센서 잡음이나 측정 오차다. 원본과 관측의 좌표가 같고, 신호가 변형 없이 전달되며 잡음이 없는 이상적인 경우에는 $A=I_n$, $\varepsilon=0$이므로 $y=x$이다. 초점이 맞지 않으면 원본의 한 지점에서 나온 빛이 센서의 여러 픽셀에 퍼진다. 이 경우 $A$는 주변 픽셀의 값을 섞는 **흐림 연산**을 나타낸다.
+
+$A$가 가역이고 잡음이 없다면 $A^{-1}y=x$로 원본을 정확히 복원할 수 있다. 그러나 잡음이 있는 관측값에 같은 계산을 적용하면
+
+$$
+A^{-1}y=A^{-1}(Ax+\varepsilon)=x+A^{-1}\varepsilon
+$$
+
+이므로 복원 오차는 $A^{-1}\varepsilon$이다. 이 오차가 커지는 이유는 특잇값 분해에서 확인할 수 있다. $Av_i=\sigma_i u_i$이면 $A^{-1}u_i=v_i/\sigma_i$이다. 따라서 센서 잡음에 $u_i$ 방향의 성분 $\eta u_i$가 섞여 있으면, 복원 결과에는 $(\eta/\sigma_i)v_i$가 더해진다. **$\sigma_i$가 매우 작으면 작은 측정 오차도 역변환에서 크게 증폭된다.**
+
+흐린 영상에서는 가까운 픽셀 사이의 급격한 밝기 변화가 약해질 수 있다. 그런 변화를 나타내는 원본 방향 $v_i$에서 $\sigma_i$가 작다면, 원본을 그 방향으로 크게 바꾸어도 센서 기록은 조금만 변한다. 따라서 관측값의 작은 차이가 원본의 세부 구조에서 비롯되었는지, 센서 잡음에서 비롯되었는지 구별하기 어렵다.
+
+이에 **티호노프 정칙화**는 센서 기록과의 차이 $\|Ax-y\|^2$에 복원 신호에 대한 벌점 $\lambda\|Lx\|^2$을 더하여 다음 문제를 푼다.
+
+$$
+\widehat x_\lambda
+=\text*{arg\,min}_x
+\bigl\{\|Ax-y\|^2+\lambda\|Lx\|^2\bigr\},
+\qquad \lambda>0.
+$$
+
+$L=I_n$이면 복원 벡터의 크기 자체에 벌점을 주며, 앞에서 다룬 Ridge와 같은 형태다. 영상 복원에서 $L$을 **인접 픽셀값의 차이를 계산하는 행렬**로 택하면, 이웃한 픽셀 사이에 큰 변화가 많은 복원에 더 큰 벌점이 붙는다. $\lambda$는 관측값을 얼마나 가깝게 맞출지와 벌점을 얼마나 강하게 적용할지를 조절한다. 이렇게 하면 작은 특잇값 방향에서 잡음을 크게 증폭시키는 복원을 억제할 수 있다. 벌점이 강해지면 실제 윤곽이나 질감도 함께 약해질 수 있다.
+
+#### 티호노프 정칙화
+
+표준 티호노프 정칙화는 $\|x\|^2$에 벌점을 준다. 더 일반적으로는 행렬 $L\in F^{q\times n}$을 정하여, $x$에서 벌점을 줄 성분이나 선형결합을 $Lx$로 지정할 수 있다. $A\in F^{m\times n}$, $b\in F^m$, $\lambda>0$에 대해 다음 문제를 생각하자.
+
+$$
+\min_{x\in F^n}\bigl\{\|Ax-b\|^2+\lambda\|Lx\|^2\bigr\}.
+$$
+
+$L=I_n$이면 표준형이다. 일반형도 두 항을 하나의 노름으로 묶으면 최소제곱문제가 된다.
+
+$$
+\|Ax-b\|^2+\lambda\|Lx\|^2
+=
+\left\|
+\underbrace{\begin{pmatrix}A\\ \sqrt{\lambda}\,L\end{pmatrix}}_{\widetilde A}
+x-
+\underbrace{\begin{pmatrix}b\\0\end{pmatrix}}_{\widetilde b}
+\right\|^2.
+$$
+
+따라서 최소제곱해는 항상 존재한다. 정규방정식 $\widetilde A^*\widetilde A x=\widetilde A^*\widetilde b$의 양변을 계산하면
+
+$$
+\begin{aligned}
+\widetilde A^*\widetilde A
+&=
+\begin{pmatrix}A^*&\sqrt{\lambda}\,L^*\end{pmatrix}
+\begin{pmatrix}A\\ \sqrt{\lambda}\,L\end{pmatrix}
+=A^*A+\lambda L^*L,\\
+\widetilde A^*\widetilde b&=A^*b.
+\end{aligned}
+$$
+
+그러므로 일반형의 정규방정식은
+
+$$
+\boxed{(A^*A+\lambda L^*L)x=A^*b.}
+$$
+
+**해가 언제 유일한가?** 최소제곱해가 유일할 필요충분조건은 $\ker\widetilde A=\{0\}$이다. 그런데 $\lambda>0$이므로
+
+$$
+\widetilde A h=0
+\iff
+\begin{pmatrix}Ah\\\sqrt{\lambda}\,Lh\end{pmatrix}=0
+\iff Ah=0\ \text{이고}\ Lh=0.
+$$
+
+따라서 $\ker\widetilde A=\ker A\cap\ker L$이고, **해가 유일할 필요충분조건은 $\ker A\cap\ker L=\{0\}$**이다.
+
+이를 목적함수에서 직접 해석할 수도 있다. $0\ne h\in\ker A\cap\ker L$이면 모든 $t\in F$에 대해 $A(x+th)=Ax$이고 $L(x+th)=Lx$이다. 따라서 $x$가 최소해라면 $x+th$도 모두 최소해다. 표준형에서는 $L=I_n$이어서 $\ker L=\{0\}$이므로 $A$의 열이 종속이어도 해가 유일하다.
+
+#### 정칙화 목적함수의 Hessian
+
+실수행렬에 대해 티호노프 정칙화의 목적함수를
+
+$$
+f_\lambda(x)=\|Ax-b\|^2+\lambda\|Lx\|^2,\qquad \lambda>0
+$$
+
+이라 하자. $\|Lx\|^2=x^TL^TLx$이고 $L^TL$은 대칭행렬이므로
+
+$$
+\begin{aligned}
+\nabla f_\lambda(x)
+&=2A^T(Ax-b)+2\lambda L^TLx,\\
+H_{f_\lambda}
+&=2(A^TA+\lambda L^TL).
+\end{aligned}
+$$
+
+$\nabla f_\lambda(x)=0$을 정리하면 06에서 얻은 정규방정식이 나온다. 또한 임의의 방향 $h$에 대해
+
+$$
+h^TH_{f_\lambda}h
+=2\|Ah\|^2+2\lambda\|Lh\|^2\ge0
+$$
+
+이므로 목적함수는 볼록하다. 이 값이 $0$이 되려면 두 제곱항이 모두 $0$이어야 한다. 따라서 **Hessian이 양의 정부호일 필요충분조건은 $\ker A\cap\ker L=\{0\}$** 이다. 이 조건에서는 목적함수가 엄격볼록하고, 정규방정식의 해가 유일한 전역 최소점이다.
+
+특히 $L=I_n$이면 헤시안의 이차형식에 $2\lambda\|h\|^2$가 더해진다. 따라서 기존 최소제곱이 평평했던 방향, 즉 $Ah=0$인 비영 방향에서도 정칙화 후에는 양의 곡률이 생긴다.
+
+#### 절편을 벌점에서 제외하는 경우
+
+Ridge 회귀는 티호노프 정칙화를 회귀계수 추정에 적용한 것이다. 관측이 $n\ge1$개이고 설명변수 행렬이 $X\in\mathbb R^{n\times p}$라고 하자. 절편을 $\alpha$, 기울기 계수벡터를 $\beta$라 하면, **기울기 계수에만 벌점을 주는 Ridge 회귀**는
+
+$$
+\min_{\alpha,\beta}
+\bigl\{\|y-\alpha\mathbf1_n-X\beta\|^2+\lambda\|\beta\|^2\bigr\},
+\qquad \lambda>0
+$$
+
+이다. 이를 06의 일반형으로 쓰려면
+
+$$
+A=[\,\mathbf1_n\ \ X\,],
+\qquad x=\begin{pmatrix}\alpha\\\beta\end{pmatrix},
+\qquad L=[\,0_{p\times1}\ \ I_p\,]
+$$
+
+로 두면 된다. $Lx=\beta$이므로 벌점에는 $\alpha$가 들어가지 않는다.
+
+절편에 벌점을 주지 않아도 이 문제의 해는 유일하다. 실제로 $h=(a,u^T)^T$에 대해 $Lh=0$이면 $u=0$이다. 이때 $Ah=a\mathbf1_n$이므로 $Ah=0$까지 만족하려면 $a=0$이어야 한다. 따라서 $\ker A\cap\ker L=\{0\}$이다. **절편을 바꾸면 $Lx$는 그대로지만 예측값이 바뀌므로, 절편 방향도 데이터 적합항에서 결정된다.**
+
+계산할 때는 $\bar y=\mathbf1_n^Ty/n$, $\bar x=X^T\mathbf1_n/n$으로 두고, $y_c=y-\bar y\mathbf1_n$, $X_c=X-\mathbf1_n\bar x^T$로 중심화할 수 있다. $\beta$를 고정하면 잔차합이 $0$이 되는 $\alpha=\bar y-\bar x^T\beta$에서 잔차제곱합이 최소다. 이를 대입하면 $\|y_c-X_c\beta\|^2+\lambda\|\beta\|^2$가 남으므로
+
+$$
+(X_c^TX_c+\lambda I_p)\widehat\beta_\lambda=X_c^Ty_c,
+\qquad
+\widehat\alpha_\lambda=\bar y-\bar x^T\widehat\beta_\lambda
+$$
+
+를 얻는다. 즉, **중심화한 자료에서 기울기 계수를 Ridge로 구하고, 원래 자료의 평균으로 절편을 복원한다.**
 
 ## 8.7. 인접행렬과 HITS
 
