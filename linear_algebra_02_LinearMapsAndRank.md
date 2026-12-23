@@ -359,6 +359,10 @@ $$P=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad AP=\begin{pmatrix}2&3\\0&3\end{pm
 
 $$\boxed{n=r(T)+\nu(T).}$$
 
+- $\text{im}T \oplus \ker T$ 인가?
+  - 아니다. 커널은 입력벡터의 집합, image는 출력벡터의 집합이다.
+  - $\ker T=\{v\in V:T(v)=0_W\}, \quad \text{im}T=\{T(v):v\in V\}.$
+
 **증명.** $k=\dim\ker T$라 하고 핵의 기저를 $(u_1,\ldots,u_k)$로 선택한다. 01장의 기저 확장 정리에 의해
 
 $$B=(u_1,\ldots,u_k,v_1,\ldots,v_{n-k})$$
@@ -513,6 +517,8 @@ $$x_{p_i}+\sum_{j=1}^{n-r}R_{i,f_j}x_{f_j}=c_i\quad(i=1,\ldots,r)$$
 **정리 5.2 (Rouché–Capelli 정리).** $A\in F^{m\times n}$, $b\in F^m$에 대해
 
 $$\boxed{Ax=b\text{ 가해}\iff b\in\text{Col}(A)\iff r(A)=r([A\mid b]).}$$
+
+- $A$의 칼럼공간으로 $b$를 만들 수 있는지를 표현한것
 
 **증명.** $A=[a_1\ \cdots\ a_n]$이면 $Ax=\sum_j x_ja_j$이다. 따라서 해의 존재성은 $b$가 열들의 선형결합이라는 것과 동치다. 한편 $\text{Col}([A\mid b])=\text{Col}(A)+\text{span}(b)$이고 $\text{Col}(A)$가 그 부분공간이다. $b\in\text{Col}(A)$이면 두 공간이 같다. 반대로 차원이 같으면 포함관계와 유한차원 차원정리에 의해 같은 공간이므로 추가된 열 $b$도 $\text{Col}(A)$에 속한다. $\square$
 

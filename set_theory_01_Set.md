@@ -92,6 +92,7 @@ $A=\varnothing$이면 전칭명제는 공허하게 참(vacuously true)이고, �
 - 서로소(disjoint): $A\cap B=\varnothing$인 두 집합을 서로소라 한다.
 
 소속관계 $\in$과 포함관계 $\subseteq$는 서로 다른 관계이다. 예를 들어 $1\in\{1,2\}$이고 $\{1\}\subseteq\{1,2\}$이다.
+- 즉, 포함은 한 원소가 포함되는것, 속함은 한 집합이 포함되는것.
 
 모든 집합 $A$에 대해 $\varnothing\subseteq A$이며, 외연성에 의해 다음이 성립한다.
 
