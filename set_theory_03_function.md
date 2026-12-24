@@ -57,9 +57,9 @@ $$f|_A:A\to Y,\qquad x\mapsto f(x)$$
 
 | 성질 | 영어 | 필요충분조건 |
 |---|---|---|
-| 단사 | Injection, injective, one-to-one | $\forall x_1,x_2\in X,\ (f(x_1)=f(x_2)\to x_1=x_2)$ |
+| 단사 | Injection, injective, 일대일, one-to-one | $\forall x_1,x_2\in X,\ (f(x_1)=f(x_2)\to x_1=x_2)$ |
 | 전사 | Surjection, surjective, onto | $\forall y\in Y,\ \exists x\in X,\ (f(x)=y)$ |
-| 전단사 | Bijection, bijective | 단사이면서 전사이다. |
+| 전단사 | Bijection, bijective, 일대일대응 | 단사이면서 전사이다. |
 
 전사성은 $f(X)=Y$와 동치이다. 단사성은 서로 다른 입력의 출력이 서로 다르다는 조건과 동치이다. 전단사성은 다음과 같이 표현할 수 있다.
 
@@ -262,18 +262,134 @@ y\in f(f^{-1}(B))
 \end{aligned}
 $$
 
-**정리 4.** 단사성과 전사성은 다음 조건들로 특징지어진다.
+**정리 4.** 상과 역상으로 단사성·전사성 판정하기
 
-$$\begin{aligned}
-f\text{가 단사}&\Leftrightarrow\forall A\subseteq X,\ (f^{-1}(f(A))=A),\\
-f\text{가 전사}&\Leftrightarrow\forall B\subseteq Y,\ (f(f^{-1}(B))=B).
-\end{aligned}$$
+함수 $f\colon X\to Y$에 대해 다음이 성립한다.
 
-단사성 증명: $f$가 단사이고 $x\in f^{-1}(f(A))$이면 어떤 $a\in A$에 대해 $f(x)=f(a)$이다. 단사성에 의해 $x=a\in A$이므로 반대 포함관계도 성립한다. 역으로 모든 $A$에 대해 등호가 성립한다면, $f(x_1)=f(x_2)$일 때 $x_1\in f^{-1}(f(\{x_2\}))=\{x_2\}$이므로 $x_1=x_2$이다.
+$$
+\begin{aligned}
+f\text{가 단사}
+&\iff (\forall A\subseteq X)\,[f^{-1}(f(A))=A],\\
+f\text{가 전사}
+&\iff (\forall B\subseteq Y)\,[f(f^{-1}(B))=B].
+\end{aligned}
+$$
 
-전사성 증명: $f$가 전사이면 $f(X)=Y$이므로 정리 3의 항등식에서 $f(f^{-1}(B))=B$이다. 역으로 모든 $B$에 대해 등호가 성립하면 $B=Y$를 택하여 $f(X)=f(f^{-1}(Y))=Y$를 얻는다.
+따라서 $f$가 **전단사**일 필요충분조건은 두 등식이 각각 모든 $A\subseteq X$와 모든 $B\subseteq Y$에 대해 성립하는 것이다. 전단사인 경우에는 원소에 대한 역함수도 존재하며, $f$와 역함수를 어느 순서로 합성하든 해당 집합의 항등함수가 된다.
 
-여기서 모든 부분집합에 대한 전칭조건은 필수적이다. 하나의 고정된 $A$ 또는 $B$에서 등호가 성립한다고 단사성이나 전사성을 결론낼 수 없다. 예를 들어 $A=\varnothing$과 $B=\varnothing$에서는 항상 등호가 성립한다.
+1. 상과 역상의 정의
+
+$A\subseteq X$, $B\subseteq Y$에 대해
+
+$$
+\begin{aligned}
+f(A)&=\{y\in Y:(\exists a\in A)\,[f(a)=y]\},\\
+f^{-1}(B)&=\{x\in X:f(x)\in B\}.
+\end{aligned}
+$$
+
+여기서 $f^{-1}(B)$는 **집합 $B$의 역상**이다. 이 연산은 임의의 함수 $f$에 대해 정의된다. 아래에서는 원소를 입력받는 역함수를 $g$로 표기한다.
+
+2. 단사성 $\iff$ 모든 $A\subseteq X$에 대해 $f^{-1}(f(A))=A$
+
+먼저 임의의 $x\in X$에 대해 두 정의를 차례로 펼치면
+
+$$
+\begin{aligned}
+x\in f^{-1}(f(A))
+&\iff f(x)\in f(A)\\
+&\iff (\exists a\in A)\,[f(x)=f(a)].
+\end{aligned}
+\tag{1}
+$$
+
+즉, $f^{-1}(f(A))$에는 **$A$ 안의 '어떤 원소'와 '함숫값이 같은 모든 입력'** 이 들어간다. 특히 $x\in A$이면 $a=x$를 택할 수 있으므로 항상 $A\subseteq f^{-1}(f(A))$이다.
+
+**정방향.** $f$가 단사라고 하자. 임의의 $A\subseteq X$와 $x\in X$에 대해
+
+$$
+\begin{aligned}
+x\in f^{-1}(f(A))
+&\iff (\exists a\in A)\,[f(x)=f(a)]\\
+&\iff (\exists a\in A)\,[x=a]\\
+&\iff x\in A.
+\end{aligned}
+$$
+
+두 번째 동치의 정방향은 단사성이고, 역방향은 $x=a$이면 $f(x)=f(a)$라는 사실이다. 모든 $x\in X$에서 소속 조건이 동치이므로 $f^{-1}(f(A))=A$이다.
+
+**역방향.** 모든 $A\subseteq X$에 대해 $f^{-1}(f(A))=A$라고 가정한다. 단사성을 보이기 위해 임의의 $x_1,x_2\in X$에 대해 $f(x_1)=f(x_2)$라고 하자. $A=\{x_2\}$를 택하면
+
+$$
+f(x_1)=f(x_2)
+\iff f(x_1)\in f(\{x_2\})
+\iff x_1\in f^{-1}(f(\{x_2\})).
+$$
+
+첫 번째 동치는 $f(\{x_2\})=\{f(x_2)\}$에서 따르고, 두 번째 동치는 역상의 정의에서 따른다. 이제 가정에 의해 $f^{-1}(f(\{x_2\}))=\{x_2\}$이므로 $x_1\in\{x_2\}$이다. 따라서 $x_1=x_2$이고 $f$는 단사다.
+
+3. 전사성 $\iff$ 모든 $B\subseteq Y$에 대해 $f(f^{-1}(B))=B$
+
+먼저 임의의 $y\in Y$에 대해 정의를 펼치면
+
+$$
+\begin{aligned}
+y\in f(f^{-1}(B))
+&\iff (\exists x\in f^{-1}(B))\,[f(x)=y]\\
+&\iff (\exists x\in X)\,[f(x)\in B\land f(x)=y]\\
+&\iff (y\in B)\land(\exists x\in X)\,[f(x)=y]\\
+&\iff y\in B\cap f(X).
+\end{aligned}
+$$
+
+세 번째 동치에서는 $f(x)=y$이므로 $f(x)\in B$와 $y\in B$가 같은 조건이라는 사실을 썼다. 따라서 **임의의 함수에 대해** 다음 식이 성립한다.
+
+$$
+f(f^{-1}(B))=B\cap f(X).
+\tag{2}
+$$
+
+즉, $B$에서 역상을 취한 뒤 다시 상을 취하면 $B$의 원소 중 **실제로 $f$의 함숫값으로 나오는 원소**가 남는다.
+
+**정방향.** $f$가 전사이면 $f(X)=Y$이다. 따라서 임의의 $B\subseteq Y$에 대해 (2)로부터
+$$
+f(f^{-1}(B))=B\cap Y=B
+$$
+이다.
+
+**역방향.** 모든 $B\subseteq Y$에 대해 $f(f^{-1}(B))=B$라고 가정한다. 특히 $B=Y$를 택하면
+$$
+Y=f(f^{-1}(Y))=f(X).
+$$
+마지막 등식은 모든 $x\in X$에 대해 $f(x)\in Y$이므로 $f^{-1}(Y)=X$라는 사실에서 따른다. 따라서 $f$는 전사다.
+
+4. 전단사일 때의 역함수와 항등함수
+
+$f$가 전단사라고 하자. 임의의 $y\in Y$에 대해 $f(x)=y$를 만족하는 $x\in X$가 **전사성에 의해 존재**하고 **단사성에 의해 유일**하다. 그러므로 그 유일한 원소를 $g(y)$로 두면 함수 $g\colon Y\to X$가 정의된다.
+
+$$
+g(y)=x\iff f(x)=y
+\qquad(x\in X,\ y\in Y).
+$$
+
+임의의 $x\in X$에 대해 $f(x)$의 유일한 원상은 $x$이므로
+$$
+(g\circ f)(x)=g(f(x))=x.
+$$
+따라서 $g\circ f=\operatorname{id}_X$이다. 또한 임의의 $y\in Y$에 대해 $g(y)$를 정의할 때 $f(g(y))=y$가 되도록 정했으므로
+$$
+(f\circ g)(y)=f(g(y))=y.
+$$
+따라서 $f\circ g=\operatorname{id}_Y$이다. 이 $g$가 $f$의 **역함수**다.
+
+역으로, 어떤 $g\colon Y\to X$가 두 항등식을 만족한다고 하자. $f(x_1)=f(x_2)$이면 양변에 $g$를 적용하여 $x_1=x_2$를 얻으므로 $f$는 단사다. 또 모든 $y\in Y$에 대해 $f(g(y))=y$이므로 $g(y)$가 $y$의 원상이다. 따라서 $f$는 전사다.
+
+| 적용 대상 | 전단사일 때 성립하는 항등식 |
+|---|---|
+| 원소 $x\in X$, $y\in Y$ | $g(f(x))=x$, $f(g(y))=y$ |
+| 부분집합 $A\subseteq X$, $B\subseteq Y$ | $f^{-1}(f(A))=A$, $f(f^{-1}(B))=B$ |
+
+두 수준의 관계는 $f^{-1}(B)=g(B)$로 표현된다. 실제로 $x\in f^{-1}(B)$이면 $f(x)\in B$이고 $x=g(f(x))$이므로 $x\in g(B)$이다. 반대로 $x=g(y)$인 $y\in B$가 있으면 $f(x)=y\in B$이므로 $x\in f^{-1}(B)$이다. 이처럼 전단사인 경우 **집합의 역상은 역함수로 취한 그 집합의 상**과 같다.
 
 ### 상–역상 사이의 수반 관계
 
