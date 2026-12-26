@@ -62,7 +62,7 @@ $$
 
 ## (3) 유리수의 구성
 ### Def 1. (유리수의 구성적 정의)
-$\mathbb{Z}\times(\mathbb{Z}-\{0\})$의 동치관계
+$\mathbb{Z}\times (\mathbb{Z}-\{0\})$의 동치관계
 
 $$
 E : (a,b)E(a',b') \iff a b' = a' b

@@ -1982,7 +1982,7 @@ $f$가 $D$의 점$(x_0, t_0)$에서 연속이라는 것의 판단은 거리(dist
 $$\|(x,t)-(x_0,t) \| < \delta \Rightarrow |f(x,t)-f(x_0,t_0)| < \epsilon $$
 
 ### 예제.
-함수 $f:D\to\mathbb R,\quad D=[a,b]\times[c,d]$ 가 직사각형 $D$에서 연속이라고 하자. 모든 $x\in[a,b]$에 대해
+함수 $f:D\to\mathbb R,\quad D=[a,b]\times [c,d]$ 가 직사각형 $D$에서 연속이라고 하자. 모든 $x\in[a,b]$에 대해
 
 $$
 F(x)=\int_c^d f(x,t)\,dt

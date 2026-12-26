@@ -769,7 +769,7 @@ $$(x,y) \in B \subset B_1 \cap B_2$$
 ### 정리 1.20: 곱집합의 폐포 (closure in product)
 $$\overline{A \times B} = \overline{A} \times \overline{B}$$
 
-따라서 C가 $X \times Y$의 닫힌집합이라면, $C\timesD$는 $X \times Y$의 닫힌집합이다.
+따라서 C가 $X \times Y$의 닫힌집합이라면, $C\times D$는 $X \times Y$의 닫힌집합이다.
 
 #### 증명
 

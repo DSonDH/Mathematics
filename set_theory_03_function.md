@@ -180,18 +180,106 @@ $$(g\circ f)^{-1}=f^{-1}\circ g^{-1}$$
 
 ### 왼쪽 역함수와 오른쪽 역함수
 
-함수 $f:X\to Y$에 대해 다음 조건을 정의한다.
+함수 $f\colon X\to Y$를 고정하자. 집합 $S$의 항등함수는 $\operatorname{id}_S\colon S\to S$, $\operatorname{id}_S(s)=s$로 정의한다.
 
-- 왼쪽 역함수(left inverse): $h:Y\to X$이고 $h\circ f=\text{id}_X$이다. 존재하면 $f$는 단사이다.
-- 오른쪽 역함수(right inverse): $k:Y\to X$이고 $f\circ k=\text{id}_Y$이다. 존재하면 $f$는 전사이다.
+- **왼쪽 역함수** 또는 **좌역원**은 $h\circ f=\operatorname{id}_X$를 만족하는 함수 $h\colon Y\to X$이다. 이 등식은 $(\forall x\in X)\,[h(f(x))=x]$를 뜻한다.
+- **오른쪽 역함수** 또는 **우역원**은 $f\circ k=\operatorname{id}_Y$를 만족하는 함수 $k\colon Y\to X$이다. 이 등식은 $(\forall y\in Y)\,[f(k(y))=y]$를 뜻한다.
 
-이는 정리 1에서 항등함수가 단사와 전사라는 사실을 이용해 증명할 수 있다.
+좌역원의 존재는 **하나의 함수 $h$가 모든 $x\in X$에서** 위 조건을 만족한다는 뜻이다. 우역원의 존재도 마찬가지로 **하나의 함수 $k$가 모든 $y\in Y$에서** 위 조건을 만족한다는 뜻이다.
 
-역으로 단사함수는 $X\ne\varnothing$이면 왼쪽 역함수를 갖는다. 치역에서는 유일한 원상을 대응시키고 치역 밖에서는 고정된 $x_0\in X$를 대응시키면 된다. $X=\varnothing$, $Y\ne\varnothing$일 때는 단사이지만 왼쪽 역함수가 존재하지 않는다.
+#### 1. 단사성과 왼쪽 역함수
 
-전사함수는 각 $y\in Y$에 대해 원상에서 하나씩 원소를 선택할 수 있다면 오른쪽 역함수를 갖는다. 모든 전사함수가 오른쪽 역함수를 갖는다는 일반적인 명제는 ZF에서 선택공리와 동치이다.
+**정리.** $f$가 좌역원을 가질 필요충분조건은 $f$가 단사이고, $X\ne\varnothing$이거나 $Y=\varnothing$인 것이다. 특히 $X\ne\varnothing$이면 단사성과 좌역원의 존재가 동치다.
 
-왼쪽과 오른쪽 역함수가 모두 존재하면 $h=h\circ(f\circ k)=(h\circ f)\circ k=k$이다. 이때 $f$는 전단사이며 두 함수는 역함수와 일치한다.
+**증명.** 먼저 좌역원 $h\colon Y\to X$가 존재한다고 하자. 임의의 $x_1,x_2\in X$에 대해 $f(x_1)=f(x_2)$이면
+
+$$
+x_1=h(f(x_1))=h(f(x_2))=x_2.
+$$
+
+양 끝의 등식은 좌역원 조건에서, 가운데 등식은 $f(x_1)=f(x_2)$에서 따른다. 따라서 $f$는 단사다. 또한 $Y\ne\varnothing$이면 임의의 $y\in Y$에 대해 $h(y)\in X$이므로 $X\ne\varnothing$이다.
+
+역으로 $f$가 단사이고 $X\ne\varnothing$이라고 하자. $x_0\in X$를 하나 고정하고 $h\colon Y\to X$를 다음과 같이 정의한다.
+
+$$
+h(y)=
+\begin{cases}
+f(u)=y\text{를 만족하는 유일한 }u\in X, & y\in f(X),\\
+x_0, & y\in Y\setminus f(X).
+\end{cases}
+$$
+
+첫째 경우에는 $y\in f(X)$이므로 원상이 존재하고, $f$가 단사이므로 그 원상이 유일하다. 따라서 $h$는 $Y$의 각 원소에 정확히 하나의 값을 배정한다. 이제 임의의 $x\in X$에 대해 $f(x)\in f(X)$이고, $f(u)=f(x)$를 만족하는 유일한 $u$는 $x$이다. 그러므로
+
+$$
+(h\circ f)(x)=h(f(x))=x.
+$$
+
+따라서 $h\circ f=\operatorname{id}_X$이다. 이 구성에서 $f(X)$ 위의 $h$ 값은 좌역원 조건에 의해 정해지고, $Y\setminus f(X)$ 위의 값은 $X$ 안에서 자유롭게 정할 수 있다.
+
+$Y=\varnothing$이면 $f\colon X\to Y$가 존재한다는 가정에 의해 $X=\varnothing$이다. 이때 빈 함수 $h\colon\varnothing\to\varnothing$가 좌역원이다. 반면 $X=\varnothing$, $Y\ne\varnothing$이면 빈 함수 $f$는 단사이지만 $h\colon Y\to X$ 자체가 존재하지 않는다. $\square$
+
+#### 2. 전사성과 오른쪽 역함수
+
+**정리.** 우역원을 가진 함수는 전사다. 선택공리를 가정하면 모든 전사함수는 우역원을 가진다.
+
+**증명.** 우역원 $k\colon Y\to X$가 존재한다고 하자. 임의의 $y\in Y$에 대해 $x=k(y)$로 두면
+
+$$
+f(x)=f(k(y))=y.
+$$
+
+따라서 모든 $y\in Y$가 원상을 가지므로 $f$는 전사다.
+
+역으로 $f$가 전사라 하자. 각 $y\in Y$에 대해 집합
+
+$$
+F_y=f^{-1}(\{y\})=\{x\in X:f(x)=y\}
+$$
+
+는 비어 있지 않다. 이 집합족의 **선택함수**, 즉 모든 $y\in Y$에 대해 $k(y)\in F_y$를 만족하는 하나의 함수 $k\colon Y\to X$를 취할 수 있다면
+
+$$
+(\forall y\in Y)\quad (f\circ k)(y)=f(k(y))=y
+$$
+
+이므로 $k$는 우역원이다. 역으로 $k$가 우역원이면 $f(k(y))=y$이므로 $k(y)\in F_y$이다. 따라서 주어진 전사함수의 우역원이 존재한다는 것은 그 원상 집합족에 선택함수가 존재한다는 것과 동치다. $\square$
+
+**선택공리와의 관계.** ZF 위에서 “모든 전사함수가 우역원을 갖는다”는 명제는 선택공리와 동치다. 선택공리에서 우역원의 존재가 따르는 방향은 위에서 증명했다. 반대로 모든 전사함수가 우역원을 갖는다고 가정하고, 공집합이 아닌 집합들의 임의의 색인족 $\{S_i:i\in I\}$를 취하자. 집합
+
+$$
+D=\{(i,s):i\in I,\ s\in S_i\}
+$$
+
+위의 사영 $\pi\colon D\to I$, $\pi(i,s)=i$는 각 $S_i$가 비어 있지 않으므로 전사다. $\pi$의 우역원 $r$은 $\pi(r(i))=i$를 만족하므로 $r(i)=(i,s_i)$이고 $s_i\in S_i$이다. 따라서 $i\mapsto s_i$가 이 집합족의 선택함수다.
+
+#### 3. 양쪽 역함수와 전단사성
+
+**정리.** $f$가 전단사일 필요충분조건은 좌역원과 우역원이 모두 존재하는 것이다. 이때 두 함수는 일치하며, 그 공통 함수가 $f$의 유일한 역함수이다.
+
+**증명.** 좌역원 $h$와 우역원 $k$가 존재한다고 하자. 앞의 두 결과에 의해 $f$는 단사이면서 전사다. 또한 항등함수의 성질과 합성의 결합법칙에 의해
+
+$$
+\begin{aligned}
+h
+&=h\circ\operatorname{id}_Y\\
+&=h\circ(f\circ k)\\
+&=(h\circ f)\circ k\\
+&=\operatorname{id}_X\circ k\\
+&=k.
+\end{aligned}
+$$
+
+따라서 하나의 함수 $h=k$가 두 항등식을 모두 만족한다.
+
+역으로 $f$가 전단사이면, 각 $y\in Y$에 대해 $f(x)=y$를 만족하는 $x\in X$가 전사성에 의해 존재하고 단사성에 의해 유일하다. 이 유일한 원소를 $g(y)$로 정의한다. 정의에 의해 모든 $y\in Y$에서 $f(g(y))=y$이다. 또한 모든 $x\in X$에 대해 $x$가 $f(x)$의 유일한 원상이므로 $g(f(x))=x$이다. 따라서
+
+$$
+f\circ g=\operatorname{id}_Y,\qquad
+g\circ f=\operatorname{id}_X.
+$$
+
+이 두 식을 만족하는 임의의 함수는 각 $y$를 그 유일한 원상으로 보내야 하므로 $g$와 일치한다. 이 유일한 함수를 $f^{-1}$로 쓴다. $\square$
 
 ### 취소법칙 (Cancellation laws)
 
@@ -229,7 +317,7 @@ f(X)&\subseteq Y, & f^{-1}(Y)&=X,\\
 f^{-1}(\varnothing)&=\varnothing.&&
 \end{aligned}$$
 
-예를 들어 $y\in f(\{x\})\Leftrightarrow\exists t\in\{x\},\ (y=f(t))\Leftrightarrow y=f(x)$이므로 $f(\{x\})=\{f(x)\}$이다.
+$y\in f(\{x\})\Leftrightarrow\exists t\in\{x\},\ (y=f(t))\Leftrightarrow y=f(x)$이므로 $f(\{x\})=\{f(x)\}$
 
 상과 역상 연산은 포함관계에 대해 단조적이다.
 
@@ -237,6 +325,10 @@ $$\begin{aligned}
 A_1\subseteq A_2&\Rightarrow f(A_1)\subseteq f(A_2),\\
 B_1\subseteq B_2&\Rightarrow f^{-1}(B_1)\subseteq f^{-1}(B_2).
 \end{aligned}$$
+
+증명: $A_1\subseteq A_2$라고 하면 임의의 $y\in f(A_1)$에 대해 어떤 $x\in A_1$가 존재하여 $y=f(x)$이다. 이때 $x\in A_2$이므로 $y=f(x)\in f(A_2)$이다. 따라서 $f(A_1)\subseteq f(A_2)$이다.
+
+또한 $B_1\subseteq B_2$라고 하면 임의의 $x\in f^{-1}(B_1)$에 대해 $f(x)\in B_1$이다. $B_1\subseteq B_2$이므로 $f(x)\in B_2$, 따라서 $x\in f^{-1}(B_2)$이다. 그러므로 $f^{-1}(B_1)\subseteq f^{-1}(B_2)$이다.
 
 이는 원래 함수 $f$가 순서에 대해 단조함수라는 조건과 무관하게 항상 성립한다.
 
@@ -352,12 +444,15 @@ $$
 즉, $B$에서 역상을 취한 뒤 다시 상을 취하면 $B$의 원소 중 **실제로 $f$의 함숫값으로 나오는 원소**가 남는다.
 
 **정방향.** $f$가 전사이면 $f(X)=Y$이다. 따라서 임의의 $B\subseteq Y$에 대해 (2)로부터
+
 $$
 f(f^{-1}(B))=B\cap Y=B
 $$
+
 이다.
 
 **역방향.** 모든 $B\subseteq Y$에 대해 $f(f^{-1}(B))=B$라고 가정한다. 특히 $B=Y$를 택하면
+
 $$
 Y=f(f^{-1}(Y))=f(X).
 $$
@@ -368,18 +463,21 @@ $$
 $f$가 전단사라고 하자. 임의의 $y\in Y$에 대해 $f(x)=y$를 만족하는 $x\in X$가 **전사성에 의해 존재**하고 **단사성에 의해 유일**하다. 그러므로 그 유일한 원소를 $g(y)$로 두면 함수 $g\colon Y\to X$가 정의된다.
 
 $$
-g(y)=x\iff f(x)=y
-\qquad(x\in X,\ y\in Y).
+g(y)=x\iff f(x)=y \qquad (x\in X,\ y\in Y).
 $$
 
 임의의 $x\in X$에 대해 $f(x)$의 유일한 원상은 $x$이므로
+
 $$
 (g\circ f)(x)=g(f(x))=x.
 $$
+
 따라서 $g\circ f=\operatorname{id}_X$이다. 또한 임의의 $y\in Y$에 대해 $g(y)$를 정의할 때 $f(g(y))=y$가 되도록 정했으므로
+
 $$
 (f\circ g)(y)=f(g(y))=y.
 $$
+
 따라서 $f\circ g=\operatorname{id}_Y$이다. 이 $g$가 $f$의 **역함수**다.
 
 역으로, 어떤 $g\colon Y\to X$가 두 항등식을 만족한다고 하자. $f(x_1)=f(x_2)$이면 양변에 $g$를 적용하여 $x_1=x_2$를 얻으므로 $f$는 단사다. 또 모든 $y\in Y$에 대해 $f(g(y))=y$이므로 $g(y)$가 $y$의 원상이다. 따라서 $f$는 전사다.
@@ -412,6 +510,7 @@ f(A_1\setminus A_2)&\supseteq f(A_1)\setminus f(A_2).
 \end{aligned}$$
 
 첫 번째 식의 증명: 임의의 $y\in Y$ 에 대해
+
 $$
 \begin{aligned}
 y\in f\left(\bigcup_{i\in I}A_i\right)
@@ -447,7 +546,7 @@ y\in f\left(\bigcap_{i\in I}A_i\right)
 \exists x\in X,\ \left(x\in\bigcap_{i\in I}A_i\land y=f(x)\right)\\
 &\Leftrightarrow
 \exists x\in X,\ \left((\forall i\in I,\ x\in A_i)\land y=f(x)\right)\\
-&\Rightarrow
+&\Leftrightarrow
 \exists x\in X,\ \forall i\in I,\ (x\in A_i\land y=f(x))\\
 &\Rightarrow
 \forall i\in I,\ \exists x\in X,\ (x\in A_i\land y=f(x))\\
@@ -459,6 +558,8 @@ y\in f\left(\bigcap_{i\in I}A_i\right)
 y\in\bigcap_{i\in I}f(A_i).
 \end{aligned}
 $$
+
+- $I$가 공집합이면 네번째 동치는 성립하지않고, $\Rightarrow$가 된다.
 
 세 번째 식의 증명: $y\in f(A_1)\setminus f(A_2)$라면 $f(x)=y$인 $x\in A_1$가 존재한다. $y\notin f(A_2)$이므로 $x\notin A_2$이다. 따라서 $x\in A_1\setminus A_2$이며 $y\in f(A_1\setminus A_2)$이다.
 
@@ -533,7 +634,18 @@ x\in f^{-1}\left(\bigcap_{i\in I}B_i\right)
 &\Leftrightarrow x\in\bigcap_{i\in I}f^{-1}(B_i).
 \end{aligned}$$
 
-나머지 식은 각각 존재기호, 논리곱과 부정, 부정의 정의를 사용하여 같은 방식으로 증명한다. 빈 첨수족에서도 $f^{-1}(\varnothing)=\varnothing$, $f^{-1}(Y)=X$이므로 성립한다.
+여집합의 경우 $x\in X$ 에 대해 $f(x)\in Y$ 이므로
+
+$$
+x\in f^{-1}(Y\setminus B)
+\iff f(x)\notin B
+\iff x\notin f^{-1}(B)
+\iff x\in X\setminus f^{-1}(B).
+$$
+
+빈 첨수족에서도 $f^{-1}(\varnothing)=\varnothing$, $f^{-1}(Y)=X$이므로 성립한다.
+
+나머지 식은 각각 존재기호, 논리곱과 부정, 부정의 정의를 사용하여 같은 방식으로 증명한다.
 
 ### 합성함수의 상과 역상
 

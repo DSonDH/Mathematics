@@ -239,7 +239,15 @@ flowchart BT
 
 ### 정의
 
-집합 $X$ 위의 관계 $E\subseteq X\times X$가 반사적, 대칭적, 추이적이면 동치관계라 한다. 일반적으로 $xEy$ 또는 $x\sim y$로 표기한다.
+집합 $X$ 위의 관계 $E\subseteq X\times X$가 반사적, 대칭적, 추이적이면 동치관계라 한다. 일반적으로 $xEy$ 또는 $x\sim y$로 표기한다. (또는 $\equiv$나 $\approx$)
+
+
+| 성질 | 정의 |
+|---|---|
+| 반사성 (Reflexivity) | $\forall a\in A,\ (aRa)$ |
+| 대칭성 (Symmetry) | $\forall a,b\in A,\ (aRb\to bRa)$ |
+| 추이성 (Transitivity) | $\forall a,b,c\in A,\ ((aRb\land bRc)\to aRc)$ |
+
 
 각 $x\in X$에 대한 동치류(equivalence class)는 다음과 같다.
 
